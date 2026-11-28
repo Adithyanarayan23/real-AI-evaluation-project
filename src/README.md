@@ -14,17 +14,19 @@ Centralizing executable logic in `src/` ensures that every number cited in `anal
 
 Scripts follow clear single-responsibility boundaries and read-only access to `data/` and `evaluation/`:
 
+- **`integrity.py` *(Shared Helper)***
+  - Provides `sha256_normalized(path)` and `EXPECTED_SOURCE_SHA256`, normalizing `\r\n` to `\n` before hashing so source integrity checks succeed identically on both CRLF and LF checkouts while rejecting any content modification.
 - **`audit_datasets.py` *(Phase 2 — Implemented)***
   - Organized into six self-documented sections: (1) Dataset Loading, (2) Data Quality Analysis, (3) Model Tag Analysis, (4) Vocabulary Comparison, (5) File Integrity, and (6) Report Generation.
-  - Performs a strictly read-only inspection of `data/job-descriptions-tagged.csv` and `data/skill-list.csv`, verifying SHA-256 hashes before and after execution.
+  - Performs a strictly read-only inspection of `data/job-descriptions-tagged.csv` and `data/skill-list.csv`, verifying line-ending-normalized SHA-256 hashes before and after execution and refusing to overwrite outputs if integrity fails.
   - Run from the repository root via `python src/audit_datasets.py` (or `python src/audit_datasets.py --no-json`) to deterministically generate `analysis/dataset-audit.md` and `results/audit_summary.json`.
 - **`validate_annotations.py` *(Phase 4 — Implemented)***
   - Read-only, model-blind validator checking `data/gold-standard-annotations.json` and `data/gold-standard-annotations.csv` against `data/job-descriptions-tagged.csv` (`jd_id`, `title`, `description`) and `data/skill-list.csv`.
-  - Verifies 50 unique JDs (`JD001`–`JD050`), canonical taxonomy membership, non-empty verbatim `evidence_span` traceability, valid `requirement_tier` and `annotation_basis` values, per-JD uniqueness, JSON/CSV agreement, and unchanged source SHA-256 digests without silently modifying annotations.
+  - Verifies 50 unique JDs (`JD001`–`JD050`), canonical taxonomy membership, non-empty verbatim `evidence_span` traceability, valid `requirement_tier` and `annotation_basis` values, per-JD uniqueness, JSON/CSV agreement, and unchanged line-ending-normalized source SHA-256 digests without silently modifying annotations.
 - **`evaluate_model.py` *(Phase 5 — Implemented)***
   - Organized into five self-documented sections: (1) Input Integrity & Data Loading, (2) Tag Normalization & Set Preparation, (3) Metric Calculation (Primary & Supplemental), (4) Error Pattern Classification & Quantification, and (5) Artifact & Report Generation.
-  - Compares `model_tags` against `data/gold-standard-annotations.json` under `evaluation/evaluation-rubric.md` and `evaluation/normalization-map.json`, verifying upstream SHA-256 hashes before and after execution.
-  - Run via `python src/evaluate_model.py` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/error_examples.csv`, `results/error_analysis.md`, and `analysis/evaluation-report.md`.
+  - Compares `model_tags` against `data/gold-standard-annotations.json` under `evaluation/evaluation-rubric.md` and `evaluation/normalization-map.json`, verifying line-ending-normalized upstream SHA-256 hashes before and after execution.
+  - Run via `python src/evaluate_model.py` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/labels.csv`, `results/error_examples.csv`, `results/error_analysis.md`, and `analysis/evaluation-report.md`.
 
 ---
 

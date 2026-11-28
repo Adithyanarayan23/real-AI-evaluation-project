@@ -7,11 +7,12 @@ Does not modify or silently repair any file.
 """
 
 import csv
-import hashlib
 import json
 import sys
 from collections import Counter
 from pathlib import Path
+
+from integrity import EXPECTED_SOURCE_SHA256, sha256_normalized
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
@@ -19,10 +20,6 @@ SKILLS_CSV_PATH = REPO_ROOT / "data" / "skill-list.csv"
 ANNOTATIONS_JSON_PATH = REPO_ROOT / "data" / "gold-standard-annotations.json"
 ANNOTATIONS_CSV_PATH = REPO_ROOT / "data" / "gold-standard-annotations.csv"
 
-EXPECTED_SOURCE_SHA256 = {
-    "job-descriptions-tagged.csv": "7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d",
-    "skill-list.csv": "9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2",
-}
 VALID_TIERS = {"required", "optional"}
 VALID_BASES = {"explicit", "functional_entailment"}
 
@@ -31,18 +28,18 @@ VALID_BASES = {"explicit", "functional_entailment"}
 # SECTION 1: SOURCE INTEGRITY & INPUT LOADING
 #
 # Purpose:
-# Verify that original source CSVs remain byte-for-byte unchanged
-# and load model-blind JD text, the approved skill taxonomy, and
-# both ground-truth annotation files in read-only mode.
+# Verify that original source CSVs remain unchanged (via line-ending-
+# normalized SHA-256) and load model-blind JD text, the approved skill
+# taxonomy, and both ground-truth annotation files in read-only mode.
 # ============================================================
 
 def check_source_integrity(errors: list[str]) -> None:
-    """Verify SHA-256 digests of both original CSV datasets against Phase 2 baselines."""
+    """Verify line-ending-normalized SHA-256 digests of both original CSV datasets."""
     for path in (JD_CSV_PATH, SKILLS_CSV_PATH):
         if not path.is_file():
             errors.append(f"Missing required source file: {path.name}")
             continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = sha256_normalized(path)
         expected = EXPECTED_SOURCE_SHA256[path.name]
         if digest != expected:
             errors.append(f"Source file SHA-256 mismatch for {path.name}: expected {expected}, got {digest}")

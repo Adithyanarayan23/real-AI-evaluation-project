@@ -7,7 +7,6 @@ modifying source files, then generates `analysis/dataset-audit.md` and
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import re
@@ -16,6 +15,8 @@ import sys
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
+
+from integrity import EXPECTED_SOURCE_SHA256, normalized_bytes, sha256_normalized
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
@@ -51,8 +52,6 @@ def load_csv_dataset(path: Path, required_columns: list[str]) -> tuple[list[dict
         raise ValueError(f"Unable to decode {path.name} as UTF-8: {exc}") from exc
 
     encoding = "ASCII (valid UTF-8, no BOM)" if raw.isascii() else ("UTF-8 with BOM" if has_bom else "UTF-8")
-    crlf, lf = raw.count(b"\r\n"), raw.count(b"\n")
-    line_endings = "CRLF (\\r\\n)" if crlf and crlf == lf else ("LF (\\n)" if lf and not crlf else "mixed/none")
 
     try:
         rows = list(csv.reader(io.StringIO(text, newline="")))
@@ -72,7 +71,7 @@ def load_csv_dataset(path: Path, required_columns: list[str]) -> tuple[list[dict
     meta = {
         "file_name": path.name, "relative_path": path.relative_to(REPO_ROOT).as_posix(),
         "num_rows": len(records), "num_columns": len(header), "column_names": header,
-        "encoding": encoding, "line_endings": line_endings,
+        "encoding": encoding, "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
     }
     return records, meta
 
@@ -285,22 +284,37 @@ def compare_vocabularies(tag_analysis: dict, approved_skills: list[str], jd_rows
 # SECTION 5: FILE INTEGRITY
 #
 # Purpose:
-# Compute SHA-256 hashes of both source CSV files and verify that
-# the audit leaves them untouched. Recording cryptographic digests
-# anchors reproducibility and proves read-only execution.
+# Compute line-ending-normalized SHA-256 hashes of both source CSV
+# files, verify them against locked baselines, and assert that the
+# audit leaves them untouched before and after writing outputs.
 # ============================================================
 
 def snapshot_hashes(paths: list[Path]) -> dict[str, dict]:
-    """Compute byte sizes and SHA-256 hex digests for source files."""
+    """Compute normalized byte sizes and line-ending-normalized SHA-256 digests for source files."""
     hashes = {}
     for p in paths:
-        raw = p.read_bytes()
-        hashes[p.name] = {"relative_path": p.relative_to(REPO_ROOT).as_posix(), "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        if not p.is_file():
+            rel = p.relative_to(REPO_ROOT).as_posix() if p.is_relative_to(REPO_ROOT) else str(p)
+            raise FileNotFoundError(f"Required dataset missing: {rel}")
+        norm = normalized_bytes(p)
+        hashes[p.name] = {
+            "relative_path": p.relative_to(REPO_ROOT).as_posix(),
+            "normalized_size_bytes": len(norm),
+            "sha256": sha256_normalized(p),
+        }
     return hashes
 
 
+def verify_source_hashes(hashes: dict[str, dict]) -> None:
+    """Refuse execution if source CSV normalized SHA-256 digests do not match expected baselines."""
+    for fname, expected in EXPECTED_SOURCE_SHA256.items():
+        observed = hashes.get(fname, {}).get("sha256")
+        if observed != expected:
+            raise RuntimeError(f"Integrity mismatch for {fname}: expected {expected}, got {observed}")
+
+
 def assert_unmodified(before: dict[str, dict], paths: list[Path]) -> dict[str, dict]:
-    """Verify post-audit SHA-256 hashes match pre-audit hashes byte-for-byte."""
+    """Verify post-audit normalized SHA-256 hashes match pre-audit hashes."""
     after = snapshot_hashes(paths)
     for name, pre in before.items():
         if after[name]["sha256"] != pre["sha256"]:
@@ -348,10 +362,10 @@ def render_markdown_report(audit: dict) -> str:
 > **Scope Notice:** Generated deterministically by [`src/audit_datasets.py`](../src/audit_datasets.py). All findings are descriptive, read-only observations. No source files were modified, no ground-truth labels were assigned, and no model tags were judged correct or incorrect.
 
 ## 1. File Integrity & Dataset Structure
-| File | Path | Rows | Columns | Encoding | Line Endings | Size (Bytes) | SHA-256 |
+| File | Path | Rows | Columns | Encoding | Hash Basis | Normalized Size (Bytes) | SHA-256 (LF-Normalized) |
 | :--- | :--- | ---: | ---: | :--- | :--- | ---: | :--- |
-| `{jd_s['file_name']}` | `{jd_s['relative_path']}` | {jd_s['num_rows']} | {jd_s['num_columns']} | {jd_s['encoding']} | `{jd_s['line_endings']}` | {integ[jd_s['file_name']]['size_bytes']:,} | `{integ[jd_s['file_name']]['sha256']}` |
-| `{sk_s['file_name']}` | `{sk_s['relative_path']}` | {sk_s['num_rows']} | {sk_s['num_columns']} | {sk_s['encoding']} | `{sk_s['line_endings']}` | {integ[sk_s['file_name']]['size_bytes']:,} | `{integ[sk_s['file_name']]['sha256']}` |
+| `{jd_s['file_name']}` | `{jd_s['relative_path']}` | {jd_s['num_rows']} | {jd_s['num_columns']} | {jd_s['encoding']} | `{jd_s['hash_normalization']}` | {integ[jd_s['file_name']]['normalized_size_bytes']:,} | `{integ[jd_s['file_name']]['sha256']}` |
+| `{sk_s['file_name']}` | `{sk_s['relative_path']}` | {sk_s['num_rows']} | {sk_s['num_columns']} | {sk_s['encoding']} | `{sk_s['hash_normalization']}` | {integ[sk_s['file_name']]['normalized_size_bytes']:,} | `{integ[sk_s['file_name']]['sha256']}` |
 
 **`data/job-descriptions-tagged.csv` columns**
 {jd_types}
@@ -429,19 +443,24 @@ def main() -> int:
 
     source_paths = [JD_CSV_PATH, SKILLS_CSV_PATH]
     try:
+        pre_hashes = snapshot_hashes(source_paths)
+        verify_source_hashes(pre_hashes)
         jd_rows, jd_meta = load_csv_dataset(JD_CSV_PATH, ["jd_id", "title", "company", "description", "model_tags"])
         skill_rows, skill_meta = load_csv_dataset(SKILLS_CSV_PATH, ["skill"])
-    except (FileNotFoundError, ValueError) as exc:
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"AUDIT STOPPED: {exc}", file=sys.stderr)
         return 1
 
-    pre_hashes = snapshot_hashes(source_paths)
     approved_skills = [r["skill"] for r in skill_rows if r["skill"].strip()]
 
-    data_quality = analyze_data_quality(jd_rows, jd_meta, skill_rows, skill_meta)
-    tag_stats = analyze_model_tags(jd_rows)
-    vocab_comparison = compare_vocabularies(tag_stats, approved_skills, jd_rows)
-    verified_hashes = assert_unmodified(pre_hashes, source_paths)
+    try:
+        data_quality = analyze_data_quality(jd_rows, jd_meta, skill_rows, skill_meta)
+        tag_stats = analyze_model_tags(jd_rows)
+        vocab_comparison = compare_vocabularies(tag_stats, approved_skills, jd_rows)
+        verified_hashes = assert_unmodified(pre_hashes, source_paths)
+    except RuntimeError as exc:
+        print(f"AUDIT STOPPED: {exc}", file=sys.stderr)
+        return 1
 
     audit = {
         "file_integrity": verified_hashes,
@@ -451,12 +470,16 @@ def main() -> int:
     }
 
     REPORT_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_MD_PATH.write_text(render_markdown_report(audit), encoding="utf-8")
+    REPORT_MD_PATH.write_text(render_markdown_report(audit), encoding="utf-8", newline="\n")
     if not args.no_json:
         SUMMARY_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-        SUMMARY_JSON_PATH.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8")
+        SUMMARY_JSON_PATH.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    assert_unmodified(pre_hashes, source_paths)
+    try:
+        assert_unmodified(pre_hashes, source_paths)
+    except RuntimeError as exc:
+        print(f"AUDIT STOPPED: {exc}", file=sys.stderr)
+        return 1
     print(f"Audit complete: {jd_meta['num_rows']} JDs, {len(approved_skills)} skills, {tag_stats['total_tag_instances']} tag instances.")
     return 0
 

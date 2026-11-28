@@ -3,10 +3,10 @@
 > **Scope Notice:** Generated deterministically by [`src/audit_datasets.py`](../src/audit_datasets.py). All findings are descriptive, read-only observations. No source files were modified, no ground-truth labels were assigned, and no model tags were judged correct or incorrect.
 
 ## 1. File Integrity & Dataset Structure
-| File | Path | Rows | Columns | Encoding | Line Endings | Size (Bytes) | SHA-256 |
+| File | Path | Rows | Columns | Encoding | Hash Basis | Normalized Size (Bytes) | SHA-256 (LF-Normalized) |
 | :--- | :--- | ---: | ---: | :--- | :--- | ---: | :--- |
-| `job-descriptions-tagged.csv` | `data/job-descriptions-tagged.csv` | 50 | 5 | ASCII (valid UTF-8, no BOM) | `CRLF (\r\n)` | 18,779 | `7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d` |
-| `skill-list.csv` | `data/skill-list.csv` | 54 | 1 | ASCII (valid UTF-8, no BOM) | `CRLF (\r\n)` | 597 | `9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2` |
+| `job-descriptions-tagged.csv` | `data/job-descriptions-tagged.csv` | 50 | 5 | ASCII (valid UTF-8, no BOM) | `LF-normalized (\r\n -> \n)` | 18,728 | `9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753` |
+| `skill-list.csv` | `data/skill-list.csv` | 54 | 1 | ASCII (valid UTF-8, no BOM) | `LF-normalized (\r\n -> \n)` | 542 | `e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767` |
 
 **`data/job-descriptions-tagged.csv` columns**
 - `jd_id`: string (structured ID, `JD###`)

@@ -8,19 +8,21 @@ normalization policy (`evaluation/normalization-map.json`).
 Generates deterministic outputs:
 - `results/metrics.json`
 - `results/per_jd_metrics.csv`
+- `results/labels.csv`
 - `results/error_examples.csv`
 - `results/error_analysis.md`
 - `analysis/evaluation-report.md`
 """
 
 import csv
-import hashlib
 import json
 import re
 import statistics
 import sys
 from collections import Counter
 from pathlib import Path
+
+from integrity import EXPECTED_SOURCE_SHA256, sha256_normalized
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
@@ -32,13 +34,18 @@ NORM_MAP_PATH = REPO_ROOT / "evaluation" / "normalization-map.json"
 
 METRICS_JSON_OUT = REPO_ROOT / "results" / "metrics.json"
 PER_JD_CSV_OUT = REPO_ROOT / "results" / "per_jd_metrics.csv"
+LABELS_CSV_OUT = REPO_ROOT / "results" / "labels.csv"
 ERROR_EXAMPLES_CSV_OUT = REPO_ROOT / "results" / "error_examples.csv"
 ERROR_ANALYSIS_MD_OUT = REPO_ROOT / "results" / "error_analysis.md"
 EVAL_REPORT_MD_OUT = REPO_ROOT / "analysis" / "evaluation-report.md"
 
-EXPECTED_SOURCE_SHA256 = {
-    "job-descriptions-tagged.csv": "7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d",
-    "skill-list.csv": "9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2",
+EXPECTED_UPSTREAM_SHA256 = {
+    "data/job-descriptions-tagged.csv": EXPECTED_SOURCE_SHA256["job-descriptions-tagged.csv"],
+    "data/skill-list.csv": EXPECTED_SOURCE_SHA256["skill-list.csv"],
+    "data/gold-standard-annotations.json": "1b181d08a9eedd0c33ea9f88192b933a59e8d9a3b297628e20414fe89da549cd",
+    "data/gold-standard-annotations.csv": "e86a417d9a98676a5470b4bdcf207e35f34b00cfa989c39d28159d3dd471c967",
+    "evaluation/evaluation-rubric.md": "5fbb6cbd97c66b22c97ba35f95dc3f2106322fe87f13842deec0282e7c4157c1",
+    "evaluation/normalization-map.json": "a895c57e7285fc86adf603da7b5cec6f7c970c0e77a75626e317fb01c8110b2c",
 }
 
 TRUNCATED_BROAD_PAIRS = {
@@ -58,23 +65,22 @@ COMPANY_SECTOR_LEAKAGE = {
 # SECTION 1: INPUT INTEGRITY & DATA LOADING
 #
 # Purpose:
-# Verify that all locked upstream files exist and remain byte-for-
-# byte unmodified before and after evaluation, and load all inputs
-# in strictly read-only mode.
+# Verify that all locked upstream files exist and remain unmodified
+# (via line-ending-normalized SHA-256) before and after evaluation,
+# and load all inputs in strictly read-only mode.
 # ============================================================
 
 def snapshot_hashes(paths: list[Path]) -> dict[str, str]:
-    """Compute SHA-256 hex digests for a list of files."""
+    """Compute line-ending-normalized SHA-256 hex digests for a list of files."""
     missing = [p.relative_to(REPO_ROOT).as_posix() for p in paths if not p.is_file()]
     if missing:
         raise FileNotFoundError(f"Missing required input file(s): {missing}")
-    return {p.relative_to(REPO_ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    return {p.relative_to(REPO_ROOT).as_posix(): sha256_normalized(p) for p in paths}
 
 
 def verify_locked_inputs(hashes: dict[str, str]) -> None:
-    """Assert source CSVs match Phase 2 SHA-256 baselines."""
-    for fname, expected in EXPECTED_SOURCE_SHA256.items():
-        rel = f"data/{fname}"
+    """Assert locked upstream inputs match line-ending-normalized SHA-256 baselines."""
+    for rel, expected in EXPECTED_UPSTREAM_SHA256.items():
         if hashes.get(rel) != expected:
             raise RuntimeError(f"Integrity mismatch on {rel}: expected {expected}, got {hashes.get(rel)}")
 
@@ -148,6 +154,7 @@ def prepare_jd_sets(
             "title": jd_row["title"],
             "company": jd_row["company"],
             "description": jd_row["description"],
+            "model_tags_raw": jd_row["model_tags"],
             "raw_preds": raw_dedup,
             "norm_preds": norm_dedup,
             "alias_rescues": alias_rescues,
@@ -430,7 +437,7 @@ def analyze_errors(prepared_jds: list[dict], approved_skills: set[str]) -> tuple
 def write_csv_outputs(
     norm_per_jd: list[dict], raw_per_jd: list[dict], prepared_jds: list[dict], error_rows: list[dict]
 ) -> None:
-    """Write `results/per_jd_metrics.csv` and `results/error_examples.csv`."""
+    """Write `results/per_jd_metrics.csv`, `results/labels.csv`, and `results/error_examples.csv`."""
     PER_JD_CSV_OUT.parent.mkdir(parents=True, exist_ok=True)
     per_jd_fields = [
         "jd_id", "title", "company", "pred_count_norm", "gold_count",
@@ -439,8 +446,8 @@ def write_csv_outputs(
         "tp_strict", "fp_strict", "fn_strict", "precision_strict", "recall_strict", "f1_strict", "exact_match_strict",
         "normalized_predictions", "gold_skills", "fp_tags_norm", "fn_skills_norm",
     ]
-    with PER_JD_CSV_OUT.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=per_jd_fields)
+    with PER_JD_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=per_jd_fields, lineterminator="\n")
         writer.writeheader()
         for n_row, s_row, prep in zip(norm_per_jd, raw_per_jd, prepared_jds):
             writer.writerow({
@@ -473,13 +480,49 @@ def write_csv_outputs(
                 "fn_skills_norm": "; ".join(n_row["fn_skills"]),
             })
 
+    fp_pattern_lookup = {
+        (r["jd_id"], r["predicted_tag"]): r["pattern_id"]
+        for r in error_rows
+        if r["error_type"] == "FP"
+    }
+    labels_fields = [
+        "jd_id", "model_tags", "tags_right", "tags_wrong", "skills_missing", "n_right", "n_wrong", "n_missing"
+    ]
+    with LABELS_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=labels_fields, lineterminator="\n")
+        writer.writeheader()
+        for n_row, prep in zip(norm_per_jd, prepared_jds):
+            jid = n_row["jd_id"]
+            gold_set = set(prep["gold_skills"])
+            right_ordered = [p for p in prep["norm_preds"] if p in gold_set]
+            wrong_ordered = [
+                f"{p} ({fp_pattern_lookup[(jid, p)]})" if (jid, p) in fp_pattern_lookup else p
+                for p in prep["norm_preds"]
+                if p not in gold_set
+            ]
+            pred_set = set(prep["norm_preds"])
+            missing_ordered = [g for g in prep["gold_skills"] if g not in pred_set]
+            assert len(right_ordered) == n_row["tp"]
+            assert len(wrong_ordered) == n_row["fp"]
+            assert len(missing_ordered) == n_row["fn"]
+            writer.writerow({
+                "jd_id": jid,
+                "model_tags": prep["model_tags_raw"],
+                "tags_right": "; ".join(right_ordered),
+                "tags_wrong": "; ".join(wrong_ordered),
+                "skills_missing": "; ".join(missing_ordered),
+                "n_right": n_row["tp"],
+                "n_wrong": n_row["fp"],
+                "n_missing": n_row["fn"],
+            })
+
     err_fields = [
         "jd_id", "title", "company", "error_type", "pattern_id", "pattern_name",
         "subtype", "predicted_tag", "gold_skill", "requirement_tier",
         "supporting_text_or_context", "explanation",
     ]
-    with ERROR_EXAMPLES_CSV_OUT.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=err_fields)
+    with ERROR_EXAMPLES_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=err_fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(error_rows)
 
@@ -674,7 +717,7 @@ Per Rubric Section 4.3, `safe_prf()` defines `(P=1, R=1, F1=1)` when both predic
 2. **Unused Taxonomy Slice:** Nine of the 54 approved skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) have zero ground-truth positives in this 50-JD sample (`3` appear as hallucinated FPs; `6` never appear at all), so recall on those 9 skills cannot be estimated from this sample alone.
 3. **Flat Tag Output Format:** Because `model_tags` is an unweighted flat list, primary evaluation weights required and optional skills equally in set matching; production matching systems often benefit from tier-weighted ranking.
 
-### Input Integrity Fingerprints (SHA-256 Verified Before & After Run)
+### Input Integrity Fingerprints (Line-Ending-Normalized SHA-256 Verified Before & After Run)
 - `data/job-descriptions-tagged.csv`: `{input_hashes['data/job-descriptions-tagged.csv']}`
 - `data/skill-list.csv`: `{input_hashes['data/skill-list.csv']}`
 - `data/gold-standard-annotations.json`: `{input_hashes['data/gold-standard-annotations.json']}`
@@ -728,18 +771,24 @@ def main() -> int:
     }
 
     write_csv_outputs(norm_per_jd, strict_per_jd, prepared, error_rows)
-    METRICS_JSON_OUT.write_text(json.dumps(metrics_payload, indent=2) + "\n", encoding="utf-8")
+    METRICS_JSON_OUT.write_text(json.dumps(metrics_payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     ERROR_ANALYSIS_MD_OUT.write_text(
-        build_error_analysis_markdown(norm_metrics, strict_metrics, error_summary), encoding="utf-8"
+        build_error_analysis_markdown(norm_metrics, strict_metrics, error_summary), encoding="utf-8", newline="\n"
     )
     EVAL_REPORT_MD_OUT.parent.mkdir(parents=True, exist_ok=True)
     EVAL_REPORT_MD_OUT.write_text(
-        build_evaluation_report_markdown(norm_metrics, strict_metrics, error_summary, pre_hashes), encoding="utf-8"
+        build_evaluation_report_markdown(norm_metrics, strict_metrics, error_summary, pre_hashes),
+        encoding="utf-8",
+        newline="\n",
     )
 
-    post_hashes = snapshot_hashes(locked_files)
-    if post_hashes != pre_hashes:
-        raise RuntimeError("Integrity violation: a locked upstream file changed during evaluation!")
+    try:
+        post_hashes = snapshot_hashes(locked_files)
+        if post_hashes != pre_hashes:
+            raise RuntimeError("Integrity violation: a locked upstream file changed during evaluation!")
+    except (FileNotFoundError, RuntimeError) as exc:
+        print(f"EVALUATION STOPPED: {exc}", file=sys.stderr)
+        return 1
 
     print(
         f"Phase 5 evaluation complete | Primary Normalized: TP={norm_metrics['tp']}, FP={norm_metrics['fp']}, "

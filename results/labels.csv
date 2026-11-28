@@ -1,0 +1,51 @@
+jd_id,model_tags,tags_right,tags_wrong,skills_missing,n_right,n_wrong,n_missing
+JD001,Statistics; Microsoft Excel; Teamwork; Python,Statistics; Microsoft Excel; Python,Teamwork (P2),Data Cleaning,3,1,1
+JD002,TypeScript; JavaScript; CSS,TypeScript; JavaScript; CSS,,React; HTML,3,0,2
+JD003,REST APIs; PostgreSQL; Node; Leadership; Docker,REST APIs; PostgreSQL; Node.js; Docker,Leadership (P2),Git; Python,4,1,2
+JD004,SEO; WordPress; Research; Content Writing; SAP,SEO; WordPress; Research; Content Writing,SAP (P3),,4,1,0
+JD005,Email Marketing; Google Analytics; Canva; Copywriting; Machine Learning; Social Media Marketing,Email Marketing; Google Analytics; Canva; Copywriting; Social Media Marketing,Machine Learning (P3),,5,1,0
+JD006,Design Systems; User Research; Wireframing; Figma,Design Systems; User Research; Wireframing; Figma,,Prototyping,4,0,1
+JD007,Financial Modeling; Accounting; Microsoft Excel; GST; Kubernetes,Financial Modelling; Accounting; Microsoft Excel; GST,Kubernetes (P3),Tally,4,1,1
+JD008,Python; Statistics; SQL; Time Management; PyTorch,Python; Statistics; SQL; PyTorch,Time Management (P2),Machine Learning; Pandas,4,1,2
+JD009,Zendesk; Customer Support; Written English,Zendesk; Customer Support; Written English,,Microsoft Excel,3,0,1
+JD010,Recruiting,Recruiting,,Interviewing; HR Operations; Microsoft Excel,1,0,3
+JD011,SQL; Power BI; Data Cleaning; Leadership; Python; Tableau; Microsoft Excel,SQL; Power BI; Data Cleaning; Python; Tableau; Microsoft Excel,Leadership (P2),,6,1,0
+JD012,TypeScript; Kubernetes; CSS; Git,TypeScript; CSS; Git,Kubernetes (P3),HTML,3,1,1
+JD013,Problem Solving; Python; Node,Python; Node.js,Problem Solving (P2),PostgreSQL; Docker,2,1,2
+JD014,Research; SEO,Research; SEO,,Content Writing; WordPress,2,0,2
+JD015,Email Marketing; Copywriting; Leadership; Google Analytics,Email Marketing; Copywriting; Google Analytics,Leadership (P2),Canva; Social Media Marketing,3,1,2
+JD016,Prototyping; Design Systems,Prototyping; Design Systems,,Figma; Wireframing,2,0,2
+JD017,Tally; Accounting; Financial Modeling,Tally; Accounting; Financial Modelling,,GST,3,0,1
+JD018,Pandas; SQL; Machine Learning; PyTorch; Blockchain,Pandas; SQL; Machine Learning; PyTorch,Blockchain (P3),Statistics,4,1,1
+JD019,Microsoft Excel; Teamwork; Customer Support,Microsoft Excel; Customer Support,Teamwork (P2),Written English; Zendesk,2,1,2
+JD020,Recruiting; Interviewing; Excel,Recruiting; Interviewing; Microsoft Excel,,HR Operations,3,0,1
+JD021,Tableau; Data Cleaning; SQL; Statistics,Tableau; Data Cleaning; SQL; Statistics,,Python,4,0,1
+JD022,Git; React; CSS; TypeScript; JS,Git; React; CSS; TypeScript; JavaScript,,HTML,5,0,1
+JD023,Node; Docker; API; Python; PostgreSQL; Communication,Node.js; Docker; Python; PostgreSQL,API (P2); Communication (P2),REST APIs,4,2,1
+JD024,WordPress; Copy Editing; SEO,WordPress; Copy Editing; SEO,,Content Writing; Research,3,0,2
+JD025,Email Marketing; Leadership; Google Analytics; Kubernetes; Canva,Email Marketing; Google Analytics; Canva,Leadership (P2); Kubernetes (P3),Social Media Marketing,3,2,1
+JD026,Leadership; Design Systems; Wireframing; Figma,Design Systems; Wireframing; Figma,Leadership (P2),Prototyping,3,1,1
+JD027,Problem Solving; Tally; Financial Modeling,Tally; Financial Modelling,Problem Solving (P2),GST; Accounting; Microsoft Excel,2,1,3
+JD028,Pandas; Python; PyTorch,Pandas; Python; PyTorch,,Machine Learning,3,0,1
+JD029,Microsoft Excel; Written English; Customer Support,Microsoft Excel; Written English; Customer Support,,Zendesk,3,0,1
+JD030,Excel; Recruiting; HR Operations; Blockchain; Leadership,Microsoft Excel; Recruiting; HR Operations,Blockchain (P3); Leadership (P2),Interviewing,3,2,1
+JD031,Data Cleaning; Python; Communication; Excel; Statistics,Data Cleaning; Python; Microsoft Excel; Statistics,Communication (P2),SQL,4,1,1
+JD032,HTML; Git; React; JavaScript,HTML; Git; React; JavaScript,,CSS,4,0,1
+JD033,Node.js; Postgres; Python; Git,Node.js; PostgreSQL; Python; Git,,REST APIs,4,0,1
+JD034,WordPress; Content Writing; Research; SEO,WordPress; Content Writing; Research; SEO,,,4,0,0
+JD035,Google Analytics; Canva; Blockchain; Email Marketing; Social Media Marketing; Copywriting,Google Analytics; Canva; Email Marketing; Social Media Marketing; Copywriting,Blockchain (P3),,5,1,0
+JD036,Wireframing; Figma; User Research,Wireframing; Figma; User Research,,Design Systems,3,0,1
+JD037,Financial Modelling; Accounting; Tally,Financial Modelling; Accounting; Tally,,GST,3,0,1
+JD038,SQL; Python; Machine Learning; Pandas; PyTorch; Statistics,SQL; Python; Machine Learning; Pandas; PyTorch; Statistics,,,6,0,0
+JD039,Zendesk; Written English; Microsoft Excel; Teamwork; Customer Support,Zendesk; Written English; Microsoft Excel; Customer Support,Teamwork (P2),,4,1,0
+JD040,Recruiting; Microsoft Excel; Interviewing; Leadership; SAP; HR Operations,Recruiting; Microsoft Excel; Interviewing; HR Operations,Leadership (P2); SAP (P3),,4,2,0
+JD041,Machine Learning; Data Cleaning; Microsoft Excel,Data Cleaning; Microsoft Excel,Machine Learning (P3),Power BI; SQL,2,1,2
+JD042,JavaScript; Git; React,JavaScript; Git; React,,CSS,3,0,1
+JD043,Node; Git,Node.js; Git,,REST APIs; PostgreSQL,2,0,2
+JD044,SAP; Research; Content Writing; SEO,Research; Content Writing; SEO,SAP (P3),Copy Editing,3,1,1
+JD045,Email Marketing; Social Media,Email Marketing,Social Media (P2),Copywriting; Social Media Marketing; Canva,1,1,3
+JD046,Wireframing; Prototyping; User Research; Problem Solving,Wireframing; Prototyping; User Research,Problem Solving (P2),Design Systems; Figma,3,1,2
+JD047,Accounting; Excel; SAP; Tally; GST; Financial Modeling,Accounting; Microsoft Excel; Tally; GST; Financial Modelling,SAP (P3),,5,1,0
+JD048,PyTorch; SQL; Statistics; Python; Pandas; ML,PyTorch; SQL; Statistics; Python; Pandas; Machine Learning,,,6,0,0
+JD049,Written English; Zendesk,Written English; Zendesk,,Microsoft Excel; Customer Support,2,0,2
+JD050,Interviewing; Excel; HR Operations; Recruiting,Interviewing; Microsoft Excel; HR Operations; Recruiting,,,4,0,0

@@ -16,7 +16,6 @@ Execution mode:
 """
 
 import csv
-import hashlib
 import json
 import re
 import sys
@@ -37,9 +36,19 @@ COMPARISON_REPORT_MD_OUT = EXP_DIR / "comparison_report.md"
 
 BASELINE_METRICS_PATH = REPO_ROOT / "results" / "metrics.json"
 BASELINE_PER_JD_PATH = REPO_ROOT / "results" / "per_jd_metrics.csv"
+BASELINE_LABELS_PATH = REPO_ROOT / "results" / "labels.csv"
 BASELINE_ERR_MD_PATH = REPO_ROOT / "results" / "error_analysis.md"
 BASELINE_ERR_CSV_PATH = REPO_ROOT / "results" / "error_examples.csv"
 BASELINE_EVAL_REPORT_PATH = REPO_ROOT / "analysis" / "evaluation-report.md"
+
+EXPECTED_BASELINE_OUTPUT_SHA256 = {
+    "results/metrics.json": "e5904d8ffbd9cc5a8d307bb8f169d441c08b7a314574a3cb9cc1c1b68f9f53fd",
+    "results/per_jd_metrics.csv": "7f9bf1f659af15f297001b8c18e816405d869f5c0cbeeb4ec55517f43942fe5b",
+    "results/labels.csv": "812e0b1f592bdcd3c9d04a102267f6e1534bb7d980b82e874a10140aeb43f577",
+    "results/error_analysis.md": "d0afd0c596f023798cd7feb85f0d22b75b8055e7e6cb9bebe1fad98733631e44",
+    "results/error_examples.csv": "d4674b16bbbf1d33b8b3badfd43414162721d9877ca78e2c5e89e51165b8e420",
+    "analysis/evaluation-report.md": "f6dd210c195de0b9bd5ebd56c57e827f4683f85dd2186fb4ce417c2e930ccac2",
+}
 
 
 # ============================================================
@@ -346,8 +355,8 @@ def write_per_jd_comparison_csv(
         "cand_exact_match", "cand_required_skills", "cand_optional_skills",
         "cand_fp_tags", "cand_fn_skills", "validation_status",
     ]
-    with CANDIDATE_PER_JD_CSV_OUT.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fields)
+    with CANDIDATE_PER_JD_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for c_row in cand_per_jd:
             jid = c_row["jd_id"]
@@ -500,6 +509,7 @@ def main() -> int:
         base_eval.NORM_MAP_PATH,
         BASELINE_METRICS_PATH,
         BASELINE_PER_JD_PATH,
+        BASELINE_LABELS_PATH,
         BASELINE_ERR_MD_PATH,
         BASELINE_ERR_CSV_PATH,
         BASELINE_EVAL_REPORT_PATH,
@@ -508,6 +518,9 @@ def main() -> int:
     try:
         pre_hashes = base_eval.snapshot_hashes(locked_files)
         base_eval.verify_locked_inputs(pre_hashes)
+        for rel, expected in EXPECTED_BASELINE_OUTPUT_SHA256.items():
+            if pre_hashes.get(rel) != expected:
+                raise RuntimeError(f"Integrity mismatch on {rel}: expected {expected}, got {pre_hashes.get(rel)}")
         config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         jds, approved_skills, alias_map, gold_records = base_eval.load_evaluation_inputs()
         baseline_metrics_payload = json.loads(BASELINE_METRICS_PATH.read_text(encoding="utf-8"))
@@ -566,8 +579,8 @@ def main() -> int:
         "locked_upstream_sha256": pre_hashes,
     }
 
-    CANDIDATE_PREDS_OUT.write_text(json.dumps(validated_predictions, indent=2) + "\n", encoding="utf-8")
-    CANDIDATE_METRICS_OUT.write_text(json.dumps(metrics_out_payload, indent=2) + "\n", encoding="utf-8")
+    CANDIDATE_PREDS_OUT.write_text(json.dumps(validated_predictions, indent=2) + "\n", encoding="utf-8", newline="\n")
+    CANDIDATE_METRICS_OUT.write_text(json.dumps(metrics_out_payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     write_per_jd_comparison_csv(BASELINE_PER_JD_PATH, cand_norm_per_jd, validated_by_id)
     COMPARISON_REPORT_MD_OUT.write_text(
         render_comparison_report(
@@ -584,11 +597,16 @@ def main() -> int:
             jds_unchanged,
         ),
         encoding="utf-8",
+        newline="\n",
     )
 
-    post_hashes = base_eval.snapshot_hashes(locked_files)
-    if post_hashes != pre_hashes:
-        raise RuntimeError("Integrity violation: a locked baseline or source file was modified!")
+    try:
+        post_hashes = base_eval.snapshot_hashes(locked_files)
+        if post_hashes != pre_hashes:
+            raise RuntimeError("Integrity violation: a locked baseline or source file was modified!")
+    except (FileNotFoundError, RuntimeError) as exc:
+        print(f"EXPERIMENT STOPPED: {exc}", file=sys.stderr)
+        return 1
 
     all_met = all(v["achieved"] for v in criteria_results.values())
     print(

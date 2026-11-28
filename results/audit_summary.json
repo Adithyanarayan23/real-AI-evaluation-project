@@ -2,13 +2,13 @@
   "file_integrity": {
     "job-descriptions-tagged.csv": {
       "relative_path": "data/job-descriptions-tagged.csv",
-      "size_bytes": 18779,
-      "sha256": "7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d"
+      "normalized_size_bytes": 18728,
+      "sha256": "9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753"
     },
     "skill-list.csv": {
       "relative_path": "data/skill-list.csv",
-      "size_bytes": 597,
-      "sha256": "9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2"
+      "normalized_size_bytes": 542,
+      "sha256": "e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767"
     }
   },
   "data_quality": {
@@ -25,7 +25,7 @@
         "model_tags"
       ],
       "encoding": "ASCII (valid UTF-8, no BOM)",
-      "line_endings": "CRLF (\\r\\n)",
+      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
       "column_types": {
         "jd_id": "string (structured ID, `JD###`)",
         "title": "string (categorical text)",
@@ -43,7 +43,7 @@
         "skill"
       ],
       "encoding": "ASCII (valid UTF-8, no BOM)",
-      "line_endings": "CRLF (\\r\\n)",
+      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
       "column_types": {
         "skill": "string (canonical skill name)"
       }

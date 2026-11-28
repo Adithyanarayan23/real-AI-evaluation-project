@@ -150,9 +150,9 @@ Replace single-pass flat semicolon tag generation with a **structured JSON extra
 2. **Unused Taxonomy Slice:** Nine of the 54 approved skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) have zero ground-truth positives in this 50-JD sample (`3` appear as hallucinated FPs; `6` never appear at all), so recall on those 9 skills cannot be estimated from this sample alone.
 3. **Flat Tag Output Format:** Because `model_tags` is an unweighted flat list, primary evaluation weights required and optional skills equally in set matching; production matching systems often benefit from tier-weighted ranking.
 
-### Input Integrity Fingerprints (SHA-256 Verified Before & After Run)
-- `data/job-descriptions-tagged.csv`: `7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d`
-- `data/skill-list.csv`: `9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2`
-- `data/gold-standard-annotations.json`: `ccab669b0287e5461a4f8978451790d7c036e02f33056e972371f6d6a3c17e37`
+### Input Integrity Fingerprints (Line-Ending-Normalized SHA-256 Verified Before & After Run)
+- `data/job-descriptions-tagged.csv`: `9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753`
+- `data/skill-list.csv`: `e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767`
+- `data/gold-standard-annotations.json`: `1b181d08a9eedd0c33ea9f88192b933a59e8d9a3b297628e20414fe89da549cd`
 - `evaluation/evaluation-rubric.md`: `5fbb6cbd97c66b22c97ba35f95dc3f2106322fe87f13842deec0282e7c4157c1`
 - `evaluation/normalization-map.json`: `a895c57e7285fc86adf603da7b5cec6f7c970c0e77a75626e317fb01c8110b2c`

@@ -2,9 +2,10 @@
 
 **SkillLens** is a reproducible, end-to-end AI evaluation study examining how reliably an AI skill-tagging model extracts canonical skills from internship job descriptions for a student job-matching platform.
 
-> **Quick Navigation for Reviewers (5-Minute Entry Points):**
-> - **Executive Snapshot:** [`report/results-overview.md`](./report/results-overview.md)
-> - **Full Submission Report:** [`report/final-evaluation-report.md`](./report/final-evaluation-report.md)
+> **Start Here — Primary Submission Entry Points:**
+> - **One-Page Submission Write-Up:** [`SUBMISSION.md`](./SUBMISSION.md) | [`SUBMISSION.pdf`](./SUBMISSION.pdf)
+> - **Per-JD Right / Wrong / Missing Labels:** [`results/labels.csv`](./results/labels.csv)
+> - **Supporting Material:** [`report/results-overview.md`](./report/results-overview.md) (5-minute overview) | [`report/final-evaluation-report.md`](./report/final-evaluation-report.md) (full technical report)
 
 ---
 
@@ -42,9 +43,11 @@ A student job-matching platform uses AI-generated skill tags to connect students
 
 ## 3. Baseline Results, Error Analysis & Candidate Comparison
 
-### Baseline vs. Candidate Metrics (`JD001`–`JD050` Development/Regression Benchmark)
+### Baseline vs. Candidate Metrics (`JD001`–`JD050` — Candidate Is an In-Sample Proof of Concept)
 
-| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate PoC (Normalized) | Delta (Candidate − Baseline Norm) |
+> **Important:** The candidate column (`227/228` TP, `0` FP, `1` FN) is an **in-sample proof of concept** evaluated on the same 50 JDs used for error analysis—not held-out generalization evidence.
+
+| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate (In-Sample Proof of Concept) | Delta (In-Sample PoC − Baseline Norm) |
 | :--- | ---: | ---: | ---: | ---: |
 | **True Positives (`TP`)** | `170` | `154` | **`227`** | `+57` |
 | **False Positives (`FP`)** | `30` | `46` | **`0`** | `-30` |
@@ -80,8 +83,11 @@ Implemented in [`experiments/phase6_candidate/`](./experiments/phase6_candidate/
 
 ```text
 SkillLens/
+├── SUBMISSION.md                                    # Start here: one-page evaluation write-up (<=450 words)
+├── SUBMISSION.pdf                                   # One-page A4 PDF export of SUBMISSION.md
 ├── README.md                                        # Project entry point, summary metrics, and reproduction guide
 ├── .gitignore                                       # Lightweight Python ignore rules
+├── .gitattributes                                   # Preserves data/* line endings across Git checkouts
 ├── data/                                            # Read-only source CSVs & Phase 4 ground-truth annotations
 │   ├── README.md
 │   ├── job-descriptions-tagged.csv                  # Immutable source: 50 JDs + baseline model_tags
@@ -95,6 +101,7 @@ SkillLens/
 │   └── annotation-log.md                            # Phase 4 model-blind annotation process & adjudications
 ├── src/                                             # Deterministic Python 3.10+ standard-library pipeline scripts
 │   ├── README.md
+│   ├── integrity.py                                 # Shared line-ending-normalized SHA-256 integrity helper
 │   ├── audit_datasets.py                            # Phase 2 read-only dataset & vocabulary audit
 │   ├── validate_annotations.py                      # Phase 4 read-only, model-blind annotation validator
 │   └── evaluate_model.py                            # Phase 5 baseline metric scorer & 3-pattern error analyzer
@@ -106,6 +113,7 @@ SkillLens/
 │   ├── README.md
 │   ├── audit_summary.json                           # JSON output from src/audit_datasets.py
 │   ├── metrics.json                                 # Baseline normalized & strict metrics + SHA-256 fingerprints
+│   ├── labels.csv                                   # Per-JD right, wrong (P2/P3), and missing skill labels
 │   ├── per_jd_metrics.csv                           # Per-JD baseline scores across JD001–JD050
 │   ├── error_examples.csv                           # All 88 baseline errors categorized by pattern & subtype
 │   └── error_analysis.md                            # Focused 3-pattern error breakdown & proposal
@@ -146,4 +154,4 @@ python src/evaluate_model.py
 python experiments/phase6_candidate/run_candidate_experiment.py
 ```
 
-Every script verifies the SHA-256 checksums of locked source files before and after execution and produces deterministic, byte-identical outputs across repeated runs.
+Every script verifies line-ending-normalized SHA-256 checksums (`\r\n` normalized to `\n`) of locked source files before and after execution, exits non-zero on any integrity failure, and produces deterministic, identical outputs across both CRLF and LF checkouts.

@@ -6,9 +6,11 @@
 
 ---
 
-## 2. Baseline vs. Candidate Summary (`JD001`–`JD050` Regression Benchmark)
+## 2. Baseline vs. Candidate Summary (`JD001`–`JD050` — Candidate Is an In-Sample Proof of Concept)
 
-| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate PoC (Normalized) | Delta (Candidate − Baseline Norm) |
+> **Important:** The candidate column (`227/228` TP, `0` FP, `1` FN) is an **in-sample proof of concept** run on the same 50 JDs analyzed in Phase 5—not held-out generalization evidence.
+
+| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate (In-Sample Proof of Concept) | Delta (In-Sample PoC − Baseline Norm) |
 | :--- | ---: | ---: | ---: | ---: |
 | **True Positives (`TP`)** | `170` | `154` | **`227`** | `+57` |
 | **False Positives (`FP`)** | `30` | `46` | **`0`** | `-30` |
@@ -49,6 +51,8 @@ Implemented in [`experiments/phase6_candidate/`](../experiments/phase6_candidate
 
 ## 6. Key Project Links
 
+- **Start Here — One-Page Write-Up:** [`SUBMISSION.md`](../SUBMISSION.md) | [`SUBMISSION.pdf`](../SUBMISSION.pdf)
+- **Per-JD Right / Wrong / Missing Labels:** [`results/labels.csv`](../results/labels.csv)
 - **Full Submission Report:** [`report/final-evaluation-report.md`](./final-evaluation-report.md)
 - **Dataset Audit (Phase 2):** [`analysis/dataset-audit.md`](../analysis/dataset-audit.md) | [`src/audit_datasets.py`](../src/audit_datasets.py)
 - **Evaluation Rubric & Alias Map (Phase 3):** [`evaluation/evaluation-rubric.md`](../evaluation/evaluation-rubric.md) | [`evaluation/normalization-map.json`](../evaluation/normalization-map.json)
