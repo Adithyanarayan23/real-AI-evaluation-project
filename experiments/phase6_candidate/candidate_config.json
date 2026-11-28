@@ -1,0 +1,59 @@
+{
+  "experiment_id": "phase6_clause_grounded_two_tier_v1",
+  "experiment_name": "Clause-Grounded Two-Tier Structured Skill Extraction",
+  "benchmark_scope": "JD001-JD050 development/regression benchmark (not an independent held-out test set)",
+  "execution_mode": "offline_deterministic_clause_extractor",
+  "execution_mode_rationale": "No external LLM API credentials or baseline model weights exist in the offline workspace (baseline model_tags were pre-computed in data/job-descriptions-tagged.csv). This candidate implements the deterministic offline Clause-Grounded Two-Tier Extractor using general English clause-modality cues, longest-span whole-token taxonomy matching, locked Phase 3 alias normalization, and strict output schema validation, alongside the reference LLM structured prompt template below for live API deployment.",
+  "input_fields_used": [
+    "jd_id",
+    "description"
+  ],
+  "input_fields_excluded_to_prevent_leakage": [
+    "company",
+    "model_tags"
+  ],
+  "clause_classification_rules": {
+    "header_announcement_patterns": [
+      "^join\\s+.+\\s+as\\s+an?\\s+",
+      "^.+\\s+(?:is\\s+hiring|needs|seeks)\\s+an?\\s+"
+    ],
+    "boilerplate_or_metadata_prefixes": [
+      "stipend:",
+      "salary:",
+      "compensation:",
+      "good communication matters in this team"
+    ],
+    "optional_modality_cues": [
+      "nice to have",
+      "bonus if you have used",
+      "bonus:",
+      "is a plus",
+      "preferred",
+      "optional",
+      "good to have",
+      "desirable"
+    ],
+    "hard_negation_cues_when_not_optional": [
+      "not required",
+      "no prior",
+      "do not need",
+      "do not use",
+      "without "
+    ]
+  },
+  "success_criteria_thresholds": {
+    "micro_f1": 0.855,
+    "micro_recall": 0.88,
+    "optional_skill_recall": 0.8,
+    "required_skill_recall": 0.92,
+    "micro_precision": 0.84
+  },
+  "reference_llm_structured_prompt_spec": {
+    "note": "Documented for live LLM inference when API access is available; not invoked in offline deterministic mode.",
+    "recommended_settings": {
+      "temperature": 0.0,
+      "response_format": "json_schema (strict: true)"
+    },
+    "system_prompt": "You extract canonical job skills from internship descriptions using ONLY the allowed skill enum. Read each sentence of the description sequentially. Ignore employer names, company industry associations, and generic team boilerplate ('Good communication matters in this team.'). Extract every mandatory or daily-use skill in coordinated lists into `required_skills`, and extract every preferred/hedged skill ('Bonus if you have used', 'Nice to have', 'is a plus, not a must') into `optional_skills`. Every extracted item must include an exact verbatim `evidence_clause` substring from the description and an exact skill from the allowed enum."
+  }
+}

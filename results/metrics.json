@@ -1,0 +1,254 @@
+{
+  "primary_normalized_metrics": {
+    "tp": 170,
+    "fp": 30,
+    "fn": 58,
+    "total_predictions": 200,
+    "total_gold_skills": 228,
+    "micro_precision": 0.85,
+    "micro_recall": 0.7456,
+    "micro_f1": 0.7944,
+    "macro_precision": 0.8631,
+    "macro_recall": 0.7373,
+    "macro_f1": 0.7783,
+    "exact_set_match_count": 4,
+    "exact_set_match_accuracy": 0.08,
+    "exact_set_match_jds": [
+      "JD034",
+      "JD038",
+      "JD048",
+      "JD050"
+    ],
+    "required_skill_hits": 150,
+    "required_skill_total": 178,
+    "required_skill_recall": 0.8427,
+    "optional_skill_hits": 20,
+    "optional_skill_total": 50,
+    "optional_skill_recall": 0.4,
+    "optional_recall_by_cue": {
+      "Bonus if you have used": {
+        "hits": 9,
+        "total": 20,
+        "recall": 0.45
+      },
+      "Nice to have": {
+        "hits": 7,
+        "total": 15,
+        "recall": 0.4667
+      },
+      "is a plus, not a must": {
+        "hits": 4,
+        "total": 15,
+        "recall": 0.2667
+      }
+    },
+    "zero_denominator_occurrences": {
+      "jds_with_zero_predictions": 0,
+      "jds_with_zero_gold_skills": 0,
+      "jds_with_zero_tp_and_zero_f1_denom": 0
+    }
+  },
+  "strict_raw_string_metrics": {
+    "tp": 154,
+    "fp": 46,
+    "fn": 74,
+    "total_predictions": 200,
+    "total_gold_skills": 228,
+    "micro_precision": 0.77,
+    "micro_recall": 0.6754,
+    "micro_f1": 0.7196,
+    "macro_precision": 0.7831,
+    "macro_recall": 0.6693,
+    "macro_f1": 0.706,
+    "exact_set_match_count": 2,
+    "exact_set_match_accuracy": 0.04,
+    "exact_set_match_jds": [
+      "JD034",
+      "JD038"
+    ],
+    "required_skill_hits": 134,
+    "required_skill_total": 178,
+    "required_skill_recall": 0.7528,
+    "optional_skill_hits": 20,
+    "optional_skill_total": 50,
+    "optional_skill_recall": 0.4,
+    "optional_recall_by_cue": {
+      "Bonus if you have used": {
+        "hits": 9,
+        "total": 20,
+        "recall": 0.45
+      },
+      "Nice to have": {
+        "hits": 7,
+        "total": 15,
+        "recall": 0.4667
+      },
+      "is a plus, not a must": {
+        "hits": 4,
+        "total": 15,
+        "recall": 0.2667
+      }
+    },
+    "zero_denominator_occurrences": {
+      "jds_with_zero_predictions": 0,
+      "jds_with_zero_gold_skills": 0,
+      "jds_with_zero_tp_and_zero_f1_denom": 0
+    }
+  },
+  "strict_vs_normalized_delta": {
+    "tp_delta": 16,
+    "fp_delta": -16,
+    "fn_delta": -16,
+    "micro_precision_delta": 0.08,
+    "micro_recall_delta": 0.0702,
+    "micro_f1_delta": 0.0748,
+    "macro_f1_delta": 0.0723,
+    "exact_set_match_count_delta": 2
+  },
+  "error_pattern_summary": {
+    "total_primary_errors": 88,
+    "total_fp": 30,
+    "total_fn": 58,
+    "patterns": {
+      "P1": {
+        "pattern_id": "P1",
+        "pattern_name": "Pattern 1: Skill Under-Extraction (Multi-Skill List Truncation & Optional-Clause Dropping)",
+        "total_error_instances": 56,
+        "fp_count": 0,
+        "fn_count": 56,
+        "share_of_all_errors_pct": 63.64,
+        "share_of_fp_pct": 0.0,
+        "share_of_fn_pct": 96.55,
+        "affected_jd_count": 38,
+        "affected_jds": [
+          "JD001",
+          "JD002",
+          "JD003",
+          "JD006",
+          "JD007",
+          "JD008",
+          "JD009",
+          "JD010",
+          "JD012",
+          "JD013",
+          "JD014",
+          "JD015",
+          "JD016",
+          "JD017",
+          "JD018",
+          "JD019",
+          "JD020",
+          "JD021",
+          "JD022",
+          "JD024",
+          "JD025",
+          "JD026",
+          "JD027",
+          "JD028",
+          "JD029",
+          "JD030",
+          "JD031",
+          "JD032",
+          "JD033",
+          "JD036",
+          "JD037",
+          "JD041",
+          "JD042",
+          "JD043",
+          "JD044",
+          "JD045",
+          "JD046",
+          "JD049"
+        ],
+        "subtypes": {
+          "functional_entailment_omission_fn": 1,
+          "optional_clause_omission_fn": 30,
+          "required_list_truncation_fn": 25
+        }
+      },
+      "P2": {
+        "pattern_id": "P2",
+        "pattern_name": "Pattern 2: Unconstrained Vocabulary Generation (Out-of-Taxonomy Soft Skills & Non-Canonical Drift)",
+        "total_error_instances": 20,
+        "fp_count": 18,
+        "fn_count": 2,
+        "share_of_all_errors_pct": 22.73,
+        "share_of_fp_pct": 60.0,
+        "share_of_fn_pct": 3.45,
+        "affected_jd_count": 17,
+        "affected_jds": [
+          "JD001",
+          "JD003",
+          "JD008",
+          "JD011",
+          "JD013",
+          "JD015",
+          "JD019",
+          "JD023",
+          "JD025",
+          "JD026",
+          "JD027",
+          "JD030",
+          "JD031",
+          "JD039",
+          "JD040",
+          "JD045",
+          "JD046"
+        ],
+        "subtypes": {
+          "out_of_taxonomy_soft_skill_fp": 16,
+          "truncated_overbroad_tag_fn": 2,
+          "truncated_overbroad_tag_fp": 2
+        }
+      },
+      "P3": {
+        "pattern_id": "P3",
+        "pattern_name": "Pattern 3: Employer-Name / Industry Context Leakage (Hallucinated In-Taxonomy Skills)",
+        "total_error_instances": 12,
+        "fp_count": 12,
+        "fn_count": 0,
+        "share_of_all_errors_pct": 13.64,
+        "share_of_fp_pct": 40.0,
+        "share_of_fn_pct": 0.0,
+        "affected_jd_count": 12,
+        "affected_jds": [
+          "JD004",
+          "JD005",
+          "JD007",
+          "JD012",
+          "JD018",
+          "JD025",
+          "JD030",
+          "JD035",
+          "JD040",
+          "JD041",
+          "JD044",
+          "JD047"
+        ],
+        "subtypes": {
+          "company_context_leakage_fp": 12
+        }
+      }
+    },
+    "alias_rescues_in_primary_view": {
+      "total_instances_rescued": 16,
+      "affected_jd_count": 15,
+      "by_raw_surface_form": {
+        "Excel": 5,
+        "Financial Modeling": 4,
+        "JS": 1,
+        "ML": 1,
+        "Node": 4,
+        "Postgres": 1
+      }
+    }
+  },
+  "locked_input_sha256": {
+    "data/job-descriptions-tagged.csv": "7822ec510c9fdc4435b7d29db01357386f4dfa125d86185485967b82b568867d",
+    "data/skill-list.csv": "9f78f1822dce52cbe2492b54c70006fad7a77334e1b074411f4e28db982fcec2",
+    "data/gold-standard-annotations.json": "ccab669b0287e5461a4f8978451790d7c036e02f33056e972371f6d6a3c17e37",
+    "data/gold-standard-annotations.csv": "2c030b14d1e56e7578114740b51d38b1d60d15b3d215f7175a2e23871e1aee89",
+    "evaluation/evaluation-rubric.md": "5fbb6cbd97c66b22c97ba35f95dc3f2106322fe87f13842deec0282e7c4157c1",
+    "evaluation/normalization-map.json": "a895c57e7285fc86adf603da7b5cec6f7c970c0e77a75626e317fb01c8110b2c"
+  }
+}

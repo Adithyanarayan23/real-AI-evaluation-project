@@ -1,0 +1,37 @@
+# Evaluation & Audit Source Code (`src/`)
+
+## Purpose
+
+This directory contains **reusable, deterministic Python scripts** that power every quantitative step of SkillLens — starting with the non-destructive Phase 1 dataset audit and extending in later phases to ground-truth validation, metric computation, and error-breakdown generation.
+
+Centralizing executable logic in `src/` ensures that every number cited in `analysis/`, `results/`, and `report/` can be regenerated from scratch with a single command.
+
+> **Current Status — Phase 5 Complete:** [`audit_datasets.py`](./audit_datasets.py) (Phase 2), [`validate_annotations.py`](./validate_annotations.py) (Phase 4), and [`evaluate_model.py`](./evaluate_model.py) (Phase 5) are implemented and verified.
+
+---
+
+## Implemented Scripts & Responsibilities
+
+Scripts follow clear single-responsibility boundaries and read-only access to `data/` and `evaluation/`:
+
+- **`audit_datasets.py` *(Phase 2 — Implemented)***
+  - Organized into six self-documented sections: (1) Dataset Loading, (2) Data Quality Analysis, (3) Model Tag Analysis, (4) Vocabulary Comparison, (5) File Integrity, and (6) Report Generation.
+  - Performs a strictly read-only inspection of `data/job-descriptions-tagged.csv` and `data/skill-list.csv`, verifying SHA-256 hashes before and after execution.
+  - Run from the repository root via `python src/audit_datasets.py` (or `python src/audit_datasets.py --no-json`) to deterministically generate `analysis/dataset-audit.md` and `results/audit_summary.json`.
+- **`validate_annotations.py` *(Phase 4 — Implemented)***
+  - Read-only, model-blind validator checking `data/gold-standard-annotations.json` and `data/gold-standard-annotations.csv` against `data/job-descriptions-tagged.csv` (`jd_id`, `title`, `description`) and `data/skill-list.csv`.
+  - Verifies 50 unique JDs (`JD001`–`JD050`), canonical taxonomy membership, non-empty verbatim `evidence_span` traceability, valid `requirement_tier` and `annotation_basis` values, per-JD uniqueness, JSON/CSV agreement, and unchanged source SHA-256 digests without silently modifying annotations.
+- **`evaluate_model.py` *(Phase 5 — Implemented)***
+  - Organized into five self-documented sections: (1) Input Integrity & Data Loading, (2) Tag Normalization & Set Preparation, (3) Metric Calculation (Primary & Supplemental), (4) Error Pattern Classification & Quantification, and (5) Artifact & Report Generation.
+  - Compares `model_tags` against `data/gold-standard-annotations.json` under `evaluation/evaluation-rubric.md` and `evaluation/normalization-map.json`, verifying upstream SHA-256 hashes before and after execution.
+  - Run via `python src/evaluate_model.py` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/error_examples.csv`, `results/error_analysis.md`, and `analysis/evaluation-report.md`.
+
+---
+
+## Implementation & Reproducibility Conventions
+
+1. **Minimal Dependencies:** Prefer Python 3.10+ standard library modules (`csv`, `json`, `pathlib`, `collections`, `hashlib`, `argparse`, `statistics`) so any reviewer can run the pipeline without fragile environment setup.
+2. **Repository-Root Relative Paths:** Scripts resolve paths relative to the repository root (via `pathlib.Path(__file__).resolve().parent.parent`) rather than relying on hardcoded absolute paths.
+3. **Read-Only Access to `data/`:** Scripts must never open files inside `data/` with write or append modes.
+4. **Deterministic Ordering:** Always sort sets, keys, and output rows deterministically before writing CSV/JSON artifacts so re-running scripts produces byte-identical diffs in version control.
+5. **Explicit Missing-Data Handling:** If `data/job-descriptions-tagged.csv` or `data/skill-list.csv` is absent, scripts must exit cleanly with an informative message stating which file is missing in `data/`.

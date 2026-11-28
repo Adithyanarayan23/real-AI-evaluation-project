@@ -1,0 +1,2468 @@
+[
+  {
+    "jd_id": "JD001",
+    "required_skills": [
+      "Python",
+      "Statistics",
+      "Microsoft Excel"
+    ],
+    "optional_skills": [
+      "Data Cleaning"
+    ],
+    "combined_canonical_skills": [
+      "Python",
+      "Statistics",
+      "Microsoft Excel",
+      "Data Cleaning"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "We need someone who knows Python, Statistics and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "We need someone who knows Python, Statistics and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "We need someone who knows Python, Statistics and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "optional",
+        "matched_text": "Data Cleaning",
+        "evidence_clause": "Data Cleaning is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD002",
+    "required_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "JavaScript"
+    ],
+    "optional_skills": [
+      "HTML"
+    ],
+    "combined_canonical_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "matched_text": "React",
+        "evidence_clause": "You will use React, TypeScript, CSS and JavaScript every day."
+      },
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "matched_text": "TypeScript",
+        "evidence_clause": "You will use React, TypeScript, CSS and JavaScript every day."
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "matched_text": "CSS",
+        "evidence_clause": "You will use React, TypeScript, CSS and JavaScript every day."
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "matched_text": "JavaScript",
+        "evidence_clause": "You will use React, TypeScript, CSS and JavaScript every day."
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "optional",
+        "matched_text": "HTML",
+        "evidence_clause": "Nice to have: HTML."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD003",
+    "required_skills": [
+      "Docker",
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js",
+      "Git"
+    ],
+    "optional_skills": [
+      "Python"
+    ],
+    "combined_canonical_skills": [
+      "Docker",
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js",
+      "Git",
+      "Python"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "required",
+        "matched_text": "Docker",
+        "evidence_clause": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git."
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "matched_text": "REST APIs",
+        "evidence_clause": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git."
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "matched_text": "PostgreSQL",
+        "evidence_clause": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git."
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "matched_text": "Node.js",
+        "evidence_clause": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "matched_text": "Git",
+        "evidence_clause": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "matched_text": "Python",
+        "evidence_clause": "Bonus if you have used Python."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD004",
+    "required_skills": [
+      "Content Writing",
+      "Research",
+      "WordPress"
+    ],
+    "optional_skills": [
+      "SEO"
+    ],
+    "combined_canonical_skills": [
+      "Content Writing",
+      "Research",
+      "WordPress",
+      "SEO"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "matched_text": "Content Writing",
+        "evidence_clause": "We need someone who knows Content Writing, Research and WordPress."
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "matched_text": "Research",
+        "evidence_clause": "We need someone who knows Content Writing, Research and WordPress."
+      },
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "matched_text": "WordPress",
+        "evidence_clause": "We need someone who knows Content Writing, Research and WordPress."
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "optional",
+        "matched_text": "SEO",
+        "evidence_clause": "Bonus if you have used SEO."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD005",
+    "required_skills": [
+      "Canva",
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics"
+    ],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
+    "combined_canonical_skills": [
+      "Canva",
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics",
+      "Social Media Marketing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "matched_text": "Canva",
+        "evidence_clause": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics."
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Email Marketing",
+        "evidence_clause": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics."
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "matched_text": "Copywriting",
+        "evidence_clause": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics."
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "matched_text": "Google Analytics",
+        "evidence_clause": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics."
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "matched_text": "Social Media Marketing",
+        "evidence_clause": "Bonus if you have used Social Media Marketing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD006",
+    "required_skills": [
+      "Wireframing",
+      "User Research",
+      "Figma",
+      "Design Systems"
+    ],
+    "optional_skills": [
+      "Prototyping"
+    ],
+    "combined_canonical_skills": [
+      "Wireframing",
+      "User Research",
+      "Figma",
+      "Design Systems",
+      "Prototyping"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "matched_text": "Wireframing",
+        "evidence_clause": "You will use Wireframing, User Research, Figma and Design Systems every day."
+      },
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "matched_text": "User Research",
+        "evidence_clause": "You will use Wireframing, User Research, Figma and Design Systems every day."
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "matched_text": "Figma",
+        "evidence_clause": "You will use Wireframing, User Research, Figma and Design Systems every day."
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "matched_text": "Design Systems",
+        "evidence_clause": "You will use Wireframing, User Research, Figma and Design Systems every day."
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "optional",
+        "matched_text": "Prototyping",
+        "evidence_clause": "Nice to have: Prototyping."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD007",
+    "required_skills": [
+      "Financial Modelling",
+      "Microsoft Excel",
+      "Accounting",
+      "GST"
+    ],
+    "optional_skills": [
+      "Tally"
+    ],
+    "combined_canonical_skills": [
+      "Financial Modelling",
+      "Microsoft Excel",
+      "Accounting",
+      "GST",
+      "Tally"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "matched_text": "Financial Modelling",
+        "evidence_clause": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST."
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "matched_text": "Accounting",
+        "evidence_clause": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST."
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "matched_text": "GST",
+        "evidence_clause": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST."
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "optional",
+        "matched_text": "Tally",
+        "evidence_clause": "Bonus if you have used Tally."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD008",
+    "required_skills": [
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Statistics"
+    ],
+    "optional_skills": [
+      "Pandas"
+    ],
+    "combined_canonical_skills": [
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Statistics",
+      "Pandas"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "matched_text": "PyTorch",
+        "evidence_clause": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day."
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "matched_text": "Machine Learning",
+        "evidence_clause": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day."
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "optional",
+        "matched_text": "Pandas",
+        "evidence_clause": "Bonus if you have used Pandas."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD009",
+    "required_skills": [
+      "Customer Support",
+      "Microsoft Excel",
+      "Written English"
+    ],
+    "optional_skills": [
+      "Zendesk"
+    ],
+    "combined_canonical_skills": [
+      "Customer Support",
+      "Microsoft Excel",
+      "Written English",
+      "Zendesk"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "matched_text": "Customer Support",
+        "evidence_clause": "We need someone who knows Customer Support, Microsoft Excel and Written English."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "We need someone who knows Customer Support, Microsoft Excel and Written English."
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "matched_text": "Written English",
+        "evidence_clause": "We need someone who knows Customer Support, Microsoft Excel and Written English."
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "matched_text": "Zendesk",
+        "evidence_clause": "Bonus if you have used Zendesk."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD010",
+    "required_skills": [
+      "Recruiting",
+      "Interviewing",
+      "HR Operations"
+    ],
+    "optional_skills": [
+      "Microsoft Excel"
+    ],
+    "combined_canonical_skills": [
+      "Recruiting",
+      "Interviewing",
+      "HR Operations",
+      "Microsoft Excel"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "matched_text": "Recruiting",
+        "evidence_clause": "You will use Recruiting, Interviewing and HR Operations every day."
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "matched_text": "Interviewing",
+        "evidence_clause": "You will use Recruiting, Interviewing and HR Operations every day."
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "matched_text": "HR Operations",
+        "evidence_clause": "You will use Recruiting, Interviewing and HR Operations every day."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "optional",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "Microsoft Excel is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD011",
+    "required_skills": [
+      "Data Cleaning",
+      "SQL",
+      "Tableau",
+      "Microsoft Excel",
+      "Power BI"
+    ],
+    "optional_skills": [
+      "Python"
+    ],
+    "combined_canonical_skills": [
+      "Data Cleaning",
+      "SQL",
+      "Tableau",
+      "Microsoft Excel",
+      "Power BI",
+      "Python"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "matched_text": "Data Cleaning",
+        "evidence_clause": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI."
+      },
+      {
+        "canonical_skill": "Tableau",
+        "requirement_tier": "required",
+        "matched_text": "Tableau",
+        "evidence_clause": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI."
+      },
+      {
+        "canonical_skill": "Power BI",
+        "requirement_tier": "required",
+        "matched_text": "Power BI",
+        "evidence_clause": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "matched_text": "Python",
+        "evidence_clause": "Bonus if you have used Python."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD012",
+    "required_skills": [
+      "CSS",
+      "TypeScript",
+      "Git"
+    ],
+    "optional_skills": [
+      "HTML"
+    ],
+    "combined_canonical_skills": [
+      "CSS",
+      "TypeScript",
+      "Git",
+      "HTML"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "matched_text": "CSS",
+        "evidence_clause": "You will use CSS, TypeScript and Git every day."
+      },
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "matched_text": "TypeScript",
+        "evidence_clause": "You will use CSS, TypeScript and Git every day."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "matched_text": "Git",
+        "evidence_clause": "You will use CSS, TypeScript and Git every day."
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "optional",
+        "matched_text": "HTML",
+        "evidence_clause": "Bonus if you have used HTML."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD013",
+    "required_skills": [
+      "Node.js",
+      "PostgreSQL",
+      "Python"
+    ],
+    "optional_skills": [
+      "Docker"
+    ],
+    "combined_canonical_skills": [
+      "Node.js",
+      "PostgreSQL",
+      "Python",
+      "Docker"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "matched_text": "Node.js",
+        "evidence_clause": "You will use Node.js, PostgreSQL and Python every day."
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "matched_text": "PostgreSQL",
+        "evidence_clause": "You will use Node.js, PostgreSQL and Python every day."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "You will use Node.js, PostgreSQL and Python every day."
+      },
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "optional",
+        "matched_text": "Docker",
+        "evidence_clause": "Nice to have: Docker."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD014",
+    "required_skills": [
+      "Research",
+      "SEO",
+      "Content Writing"
+    ],
+    "optional_skills": [
+      "WordPress"
+    ],
+    "combined_canonical_skills": [
+      "Research",
+      "SEO",
+      "Content Writing",
+      "WordPress"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "matched_text": "Research",
+        "evidence_clause": "We need someone who knows Research, SEO and Content Writing."
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "matched_text": "SEO",
+        "evidence_clause": "We need someone who knows Research, SEO and Content Writing."
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "matched_text": "Content Writing",
+        "evidence_clause": "We need someone who knows Research, SEO and Content Writing."
+      },
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "optional",
+        "matched_text": "WordPress",
+        "evidence_clause": "WordPress is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD015",
+    "required_skills": [
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics",
+      "Canva"
+    ],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
+    "combined_canonical_skills": [
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics",
+      "Canva",
+      "Social Media Marketing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Email Marketing",
+        "evidence_clause": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva."
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "matched_text": "Copywriting",
+        "evidence_clause": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva."
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "matched_text": "Google Analytics",
+        "evidence_clause": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva."
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "matched_text": "Canva",
+        "evidence_clause": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva."
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "matched_text": "Social Media Marketing",
+        "evidence_clause": "Bonus if you have used Social Media Marketing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD016",
+    "required_skills": [
+      "Prototyping",
+      "Figma",
+      "Design Systems"
+    ],
+    "optional_skills": [
+      "Wireframing"
+    ],
+    "combined_canonical_skills": [
+      "Prototyping",
+      "Figma",
+      "Design Systems",
+      "Wireframing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "required",
+        "matched_text": "Prototyping",
+        "evidence_clause": "You must be comfortable with Prototyping, Figma and Design Systems."
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "matched_text": "Figma",
+        "evidence_clause": "You must be comfortable with Prototyping, Figma and Design Systems."
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "matched_text": "Design Systems",
+        "evidence_clause": "You must be comfortable with Prototyping, Figma and Design Systems."
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "optional",
+        "matched_text": "Wireframing",
+        "evidence_clause": "Nice to have: Wireframing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD017",
+    "required_skills": [
+      "Tally",
+      "Accounting",
+      "Financial Modelling"
+    ],
+    "optional_skills": [
+      "GST"
+    ],
+    "combined_canonical_skills": [
+      "Tally",
+      "Accounting",
+      "Financial Modelling",
+      "GST"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "matched_text": "Tally",
+        "evidence_clause": "Required: Tally, Accounting and Financial Modelling."
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "matched_text": "Accounting",
+        "evidence_clause": "Required: Tally, Accounting and Financial Modelling."
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "matched_text": "Financial Modelling",
+        "evidence_clause": "Required: Tally, Accounting and Financial Modelling."
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "optional",
+        "matched_text": "GST",
+        "evidence_clause": "Bonus if you have used GST."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD018",
+    "required_skills": [
+      "Machine Learning",
+      "Pandas",
+      "SQL",
+      "PyTorch"
+    ],
+    "optional_skills": [
+      "Statistics"
+    ],
+    "combined_canonical_skills": [
+      "Machine Learning",
+      "Pandas",
+      "SQL",
+      "PyTorch",
+      "Statistics"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "matched_text": "Machine Learning",
+        "evidence_clause": "Required: Machine Learning, Pandas, SQL and PyTorch."
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "matched_text": "Pandas",
+        "evidence_clause": "Required: Machine Learning, Pandas, SQL and PyTorch."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "Required: Machine Learning, Pandas, SQL and PyTorch."
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "matched_text": "PyTorch",
+        "evidence_clause": "Required: Machine Learning, Pandas, SQL and PyTorch."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "optional",
+        "matched_text": "Statistics",
+        "evidence_clause": "Bonus if you have used Statistics."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD019",
+    "required_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English"
+    ],
+    "optional_skills": [
+      "Zendesk"
+    ],
+    "combined_canonical_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "We need someone who knows Microsoft Excel, Customer Support and Written English."
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "matched_text": "Customer Support",
+        "evidence_clause": "We need someone who knows Microsoft Excel, Customer Support and Written English."
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "matched_text": "Written English",
+        "evidence_clause": "We need someone who knows Microsoft Excel, Customer Support and Written English."
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "matched_text": "Zendesk",
+        "evidence_clause": "Bonus if you have used Zendesk."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD020",
+    "required_skills": [
+      "Recruiting",
+      "Microsoft Excel",
+      "Interviewing"
+    ],
+    "optional_skills": [
+      "HR Operations"
+    ],
+    "combined_canonical_skills": [
+      "Recruiting",
+      "Microsoft Excel",
+      "Interviewing",
+      "HR Operations"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "matched_text": "Recruiting",
+        "evidence_clause": "We need someone who knows Recruiting, Microsoft Excel and Interviewing."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "We need someone who knows Recruiting, Microsoft Excel and Interviewing."
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "matched_text": "Interviewing",
+        "evidence_clause": "We need someone who knows Recruiting, Microsoft Excel and Interviewing."
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "optional",
+        "matched_text": "HR Operations",
+        "evidence_clause": "HR Operations is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD021",
+    "required_skills": [
+      "SQL",
+      "Tableau",
+      "Data Cleaning",
+      "Statistics"
+    ],
+    "optional_skills": [
+      "Python"
+    ],
+    "combined_canonical_skills": [
+      "SQL",
+      "Tableau",
+      "Data Cleaning",
+      "Statistics",
+      "Python"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "Required: SQL, Tableau, Data Cleaning and Statistics."
+      },
+      {
+        "canonical_skill": "Tableau",
+        "requirement_tier": "required",
+        "matched_text": "Tableau",
+        "evidence_clause": "Required: SQL, Tableau, Data Cleaning and Statistics."
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "matched_text": "Data Cleaning",
+        "evidence_clause": "Required: SQL, Tableau, Data Cleaning and Statistics."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "Required: SQL, Tableau, Data Cleaning and Statistics."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "matched_text": "Python",
+        "evidence_clause": "Nice to have: Python."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD022",
+    "required_skills": [
+      "TypeScript",
+      "CSS",
+      "React",
+      "HTML",
+      "JavaScript"
+    ],
+    "optional_skills": [
+      "Git"
+    ],
+    "combined_canonical_skills": [
+      "TypeScript",
+      "CSS",
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "matched_text": "TypeScript",
+        "evidence_clause": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript."
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "matched_text": "CSS",
+        "evidence_clause": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript."
+      },
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "matched_text": "React",
+        "evidence_clause": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript."
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "required",
+        "matched_text": "HTML",
+        "evidence_clause": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript."
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "matched_text": "JavaScript",
+        "evidence_clause": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "optional",
+        "matched_text": "Git",
+        "evidence_clause": "Git is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD023",
+    "required_skills": [
+      "Python",
+      "Docker",
+      "Node.js",
+      "REST APIs"
+    ],
+    "optional_skills": [
+      "PostgreSQL"
+    ],
+    "combined_canonical_skills": [
+      "Python",
+      "Docker",
+      "Node.js",
+      "REST APIs",
+      "PostgreSQL"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "We need someone who knows Python, Docker, Node.js and REST APIs."
+      },
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "required",
+        "matched_text": "Docker",
+        "evidence_clause": "We need someone who knows Python, Docker, Node.js and REST APIs."
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "matched_text": "Node.js",
+        "evidence_clause": "We need someone who knows Python, Docker, Node.js and REST APIs."
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "matched_text": "REST APIs",
+        "evidence_clause": "We need someone who knows Python, Docker, Node.js and REST APIs."
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "optional",
+        "matched_text": "PostgreSQL",
+        "evidence_clause": "Bonus if you have used PostgreSQL."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD024",
+    "required_skills": [
+      "WordPress",
+      "Copy Editing",
+      "SEO"
+    ],
+    "optional_skills": [
+      "Research"
+    ],
+    "combined_canonical_skills": [
+      "WordPress",
+      "Copy Editing",
+      "SEO",
+      "Research"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "matched_text": "WordPress",
+        "evidence_clause": "We need someone who knows WordPress, Copy Editing and SEO."
+      },
+      {
+        "canonical_skill": "Copy Editing",
+        "requirement_tier": "required",
+        "matched_text": "Copy Editing",
+        "evidence_clause": "We need someone who knows WordPress, Copy Editing and SEO."
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "matched_text": "SEO",
+        "evidence_clause": "We need someone who knows WordPress, Copy Editing and SEO."
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "optional",
+        "matched_text": "Research",
+        "evidence_clause": "Research is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD025",
+    "required_skills": [
+      "Canva",
+      "Google Analytics",
+      "Email Marketing"
+    ],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
+    "combined_canonical_skills": [
+      "Canva",
+      "Google Analytics",
+      "Email Marketing",
+      "Social Media Marketing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "matched_text": "Canva",
+        "evidence_clause": "We need someone who knows Canva, Google Analytics and Email Marketing."
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "matched_text": "Google Analytics",
+        "evidence_clause": "We need someone who knows Canva, Google Analytics and Email Marketing."
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Email Marketing",
+        "evidence_clause": "We need someone who knows Canva, Google Analytics and Email Marketing."
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "matched_text": "Social Media Marketing",
+        "evidence_clause": "Social Media Marketing is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD026",
+    "required_skills": [
+      "Wireframing",
+      "Design Systems",
+      "Figma"
+    ],
+    "optional_skills": [
+      "Prototyping"
+    ],
+    "combined_canonical_skills": [
+      "Wireframing",
+      "Design Systems",
+      "Figma",
+      "Prototyping"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "matched_text": "Wireframing",
+        "evidence_clause": "We need someone who knows Wireframing, Design Systems and Figma."
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "matched_text": "Design Systems",
+        "evidence_clause": "We need someone who knows Wireframing, Design Systems and Figma."
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "matched_text": "Figma",
+        "evidence_clause": "We need someone who knows Wireframing, Design Systems and Figma."
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "optional",
+        "matched_text": "Prototyping",
+        "evidence_clause": "Prototyping is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD027",
+    "required_skills": [
+      "GST",
+      "Accounting",
+      "Tally",
+      "Financial Modelling"
+    ],
+    "optional_skills": [
+      "Microsoft Excel"
+    ],
+    "combined_canonical_skills": [
+      "GST",
+      "Accounting",
+      "Tally",
+      "Financial Modelling",
+      "Microsoft Excel"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "matched_text": "GST",
+        "evidence_clause": "You will use GST, Accounting, Tally and Financial Modelling every day."
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "matched_text": "Accounting",
+        "evidence_clause": "You will use GST, Accounting, Tally and Financial Modelling every day."
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "matched_text": "Tally",
+        "evidence_clause": "You will use GST, Accounting, Tally and Financial Modelling every day."
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "matched_text": "Financial Modelling",
+        "evidence_clause": "You will use GST, Accounting, Tally and Financial Modelling every day."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "optional",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "Nice to have: Microsoft Excel."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD028",
+    "required_skills": [
+      "Machine Learning",
+      "Pandas",
+      "PyTorch"
+    ],
+    "optional_skills": [
+      "Python"
+    ],
+    "combined_canonical_skills": [
+      "Machine Learning",
+      "Pandas",
+      "PyTorch",
+      "Python"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "matched_text": "Machine Learning",
+        "evidence_clause": "You will use Machine Learning, Pandas and PyTorch every day."
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "matched_text": "Pandas",
+        "evidence_clause": "You will use Machine Learning, Pandas and PyTorch every day."
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "matched_text": "PyTorch",
+        "evidence_clause": "You will use Machine Learning, Pandas and PyTorch every day."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "matched_text": "Python",
+        "evidence_clause": "Bonus if you have used Python."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD029",
+    "required_skills": [
+      "Microsoft Excel",
+      "Written English",
+      "Zendesk"
+    ],
+    "optional_skills": [
+      "Customer Support"
+    ],
+    "combined_canonical_skills": [
+      "Microsoft Excel",
+      "Written English",
+      "Zendesk",
+      "Customer Support"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You must be comfortable with Microsoft Excel, Written English and Zendesk."
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "matched_text": "Written English",
+        "evidence_clause": "You must be comfortable with Microsoft Excel, Written English and Zendesk."
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "required",
+        "matched_text": "Zendesk",
+        "evidence_clause": "You must be comfortable with Microsoft Excel, Written English and Zendesk."
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "optional",
+        "matched_text": "Customer Support",
+        "evidence_clause": "Nice to have: Customer Support."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD030",
+    "required_skills": [
+      "Microsoft Excel",
+      "HR Operations",
+      "Recruiting"
+    ],
+    "optional_skills": [
+      "Interviewing"
+    ],
+    "combined_canonical_skills": [
+      "Microsoft Excel",
+      "HR Operations",
+      "Recruiting",
+      "Interviewing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "Required: Microsoft Excel, HR Operations and Recruiting."
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "matched_text": "HR Operations",
+        "evidence_clause": "Required: Microsoft Excel, HR Operations and Recruiting."
+      },
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "matched_text": "Recruiting",
+        "evidence_clause": "Required: Microsoft Excel, HR Operations and Recruiting."
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "optional",
+        "matched_text": "Interviewing",
+        "evidence_clause": "Interviewing is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD031",
+    "required_skills": [
+      "Data Cleaning",
+      "Microsoft Excel",
+      "Python",
+      "Statistics"
+    ],
+    "optional_skills": [
+      "SQL"
+    ],
+    "combined_canonical_skills": [
+      "Data Cleaning",
+      "Microsoft Excel",
+      "Python",
+      "Statistics",
+      "SQL"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "matched_text": "Data Cleaning",
+        "evidence_clause": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "optional",
+        "matched_text": "SQL",
+        "evidence_clause": "SQL is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD032",
+    "required_skills": [
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git"
+    ],
+    "optional_skills": [
+      "CSS"
+    ],
+    "combined_canonical_skills": [
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git",
+      "CSS"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "matched_text": "React",
+        "evidence_clause": "You will use React, HTML, JavaScript and Git every day."
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "required",
+        "matched_text": "HTML",
+        "evidence_clause": "You will use React, HTML, JavaScript and Git every day."
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "matched_text": "JavaScript",
+        "evidence_clause": "You will use React, HTML, JavaScript and Git every day."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "matched_text": "Git",
+        "evidence_clause": "You will use React, HTML, JavaScript and Git every day."
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "optional",
+        "matched_text": "CSS",
+        "evidence_clause": "Bonus if you have used CSS."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD033",
+    "required_skills": [
+      "Python",
+      "Node.js",
+      "PostgreSQL",
+      "Git"
+    ],
+    "optional_skills": [
+      "REST APIs"
+    ],
+    "combined_canonical_skills": [
+      "Python",
+      "Node.js",
+      "PostgreSQL",
+      "Git",
+      "REST APIs"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "Required: Python, Node.js, PostgreSQL and Git."
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "matched_text": "Node.js",
+        "evidence_clause": "Required: Python, Node.js, PostgreSQL and Git."
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "matched_text": "PostgreSQL",
+        "evidence_clause": "Required: Python, Node.js, PostgreSQL and Git."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "matched_text": "Git",
+        "evidence_clause": "Required: Python, Node.js, PostgreSQL and Git."
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "optional",
+        "matched_text": "REST APIs",
+        "evidence_clause": "Nice to have: REST APIs."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD034",
+    "required_skills": [
+      "WordPress",
+      "Research",
+      "Content Writing"
+    ],
+    "optional_skills": [
+      "SEO"
+    ],
+    "combined_canonical_skills": [
+      "WordPress",
+      "Research",
+      "Content Writing",
+      "SEO"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "matched_text": "WordPress",
+        "evidence_clause": "You will use WordPress, Research and Content Writing every day."
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "matched_text": "Research",
+        "evidence_clause": "You will use WordPress, Research and Content Writing every day."
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "matched_text": "Content Writing",
+        "evidence_clause": "You will use WordPress, Research and Content Writing every day."
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "optional",
+        "matched_text": "SEO",
+        "evidence_clause": "Nice to have: SEO."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD035",
+    "required_skills": [
+      "Email Marketing",
+      "Google Analytics",
+      "Copywriting",
+      "Canva"
+    ],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
+    "combined_canonical_skills": [
+      "Email Marketing",
+      "Google Analytics",
+      "Copywriting",
+      "Canva",
+      "Social Media Marketing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Email Marketing",
+        "evidence_clause": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day."
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "matched_text": "Google Analytics",
+        "evidence_clause": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day."
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "matched_text": "Copywriting",
+        "evidence_clause": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day."
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "matched_text": "Canva",
+        "evidence_clause": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day."
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "matched_text": "Social Media Marketing",
+        "evidence_clause": "Nice to have: Social Media Marketing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD036",
+    "required_skills": [
+      "User Research",
+      "Figma",
+      "Wireframing"
+    ],
+    "optional_skills": [
+      "Design Systems"
+    ],
+    "combined_canonical_skills": [
+      "User Research",
+      "Figma",
+      "Wireframing",
+      "Design Systems"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "matched_text": "User Research",
+        "evidence_clause": "Required: User Research, Figma and Wireframing."
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "matched_text": "Figma",
+        "evidence_clause": "Required: User Research, Figma and Wireframing."
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "matched_text": "Wireframing",
+        "evidence_clause": "Required: User Research, Figma and Wireframing."
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "optional",
+        "matched_text": "Design Systems",
+        "evidence_clause": "Design Systems is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD037",
+    "required_skills": [
+      "Financial Modelling",
+      "Tally",
+      "Accounting"
+    ],
+    "optional_skills": [
+      "GST"
+    ],
+    "combined_canonical_skills": [
+      "Financial Modelling",
+      "Tally",
+      "Accounting",
+      "GST"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "matched_text": "Financial Modelling",
+        "evidence_clause": "You will use Financial Modelling, Tally and Accounting every day."
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "matched_text": "Tally",
+        "evidence_clause": "You will use Financial Modelling, Tally and Accounting every day."
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "matched_text": "Accounting",
+        "evidence_clause": "You will use Financial Modelling, Tally and Accounting every day."
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "optional",
+        "matched_text": "GST",
+        "evidence_clause": "Bonus if you have used GST."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD038",
+    "required_skills": [
+      "Pandas",
+      "SQL",
+      "Python",
+      "PyTorch",
+      "Statistics"
+    ],
+    "optional_skills": [
+      "Machine Learning"
+    ],
+    "combined_canonical_skills": [
+      "Pandas",
+      "SQL",
+      "Python",
+      "PyTorch",
+      "Statistics",
+      "Machine Learning"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "matched_text": "Pandas",
+        "evidence_clause": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics."
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "matched_text": "PyTorch",
+        "evidence_clause": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics."
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "optional",
+        "matched_text": "Machine Learning",
+        "evidence_clause": "Bonus if you have used Machine Learning."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD039",
+    "required_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English"
+    ],
+    "optional_skills": [
+      "Zendesk"
+    ],
+    "combined_canonical_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "matched_text": "Customer Support",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "matched_text": "Written English",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "matched_text": "Zendesk",
+        "evidence_clause": "Zendesk is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD040",
+    "required_skills": [
+      "Recruiting",
+      "Interviewing",
+      "Microsoft Excel"
+    ],
+    "optional_skills": [
+      "HR Operations"
+    ],
+    "combined_canonical_skills": [
+      "Recruiting",
+      "Interviewing",
+      "Microsoft Excel",
+      "HR Operations"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "matched_text": "Recruiting",
+        "evidence_clause": "Required: Recruiting, Interviewing and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "matched_text": "Interviewing",
+        "evidence_clause": "Required: Recruiting, Interviewing and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "Required: Recruiting, Interviewing and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "optional",
+        "matched_text": "HR Operations",
+        "evidence_clause": "HR Operations is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD041",
+    "required_skills": [
+      "Power BI",
+      "Data Cleaning",
+      "Microsoft Excel"
+    ],
+    "optional_skills": [
+      "SQL"
+    ],
+    "combined_canonical_skills": [
+      "Power BI",
+      "Data Cleaning",
+      "Microsoft Excel",
+      "SQL"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Power BI",
+        "requirement_tier": "required",
+        "matched_text": "Power BI",
+        "evidence_clause": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "matched_text": "Data Cleaning",
+        "evidence_clause": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "optional",
+        "matched_text": "SQL",
+        "evidence_clause": "Bonus if you have used SQL."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD042",
+    "required_skills": [
+      "JavaScript",
+      "React",
+      "Git"
+    ],
+    "optional_skills": [
+      "CSS"
+    ],
+    "combined_canonical_skills": [
+      "JavaScript",
+      "React",
+      "Git",
+      "CSS"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "matched_text": "JavaScript",
+        "evidence_clause": "We need someone who knows JavaScript, React and Git."
+      },
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "matched_text": "React",
+        "evidence_clause": "We need someone who knows JavaScript, React and Git."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "matched_text": "Git",
+        "evidence_clause": "We need someone who knows JavaScript, React and Git."
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "optional",
+        "matched_text": "CSS",
+        "evidence_clause": "CSS is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD043",
+    "required_skills": [
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js"
+    ],
+    "optional_skills": [
+      "Git"
+    ],
+    "combined_canonical_skills": [
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js",
+      "Git"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "matched_text": "REST APIs",
+        "evidence_clause": "Required: REST APIs, PostgreSQL and Node.js."
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "matched_text": "PostgreSQL",
+        "evidence_clause": "Required: REST APIs, PostgreSQL and Node.js."
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "matched_text": "Node.js",
+        "evidence_clause": "Required: REST APIs, PostgreSQL and Node.js."
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "optional",
+        "matched_text": "Git",
+        "evidence_clause": "Nice to have: Git."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD044",
+    "required_skills": [
+      "SEO",
+      "Content Writing",
+      "Copy Editing"
+    ],
+    "optional_skills": [
+      "Research"
+    ],
+    "combined_canonical_skills": [
+      "SEO",
+      "Content Writing",
+      "Copy Editing",
+      "Research"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "matched_text": "SEO",
+        "evidence_clause": "Required: SEO, Content Writing and Copy Editing."
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "matched_text": "Content Writing",
+        "evidence_clause": "Required: SEO, Content Writing and Copy Editing."
+      },
+      {
+        "canonical_skill": "Copy Editing",
+        "requirement_tier": "required",
+        "matched_text": "Copy Editing",
+        "evidence_clause": "Required: SEO, Content Writing and Copy Editing."
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "optional",
+        "matched_text": "Research",
+        "evidence_clause": "Bonus if you have used Research."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD045",
+    "required_skills": [
+      "Copywriting",
+      "Email Marketing",
+      "Social Media Marketing"
+    ],
+    "optional_skills": [
+      "Canva"
+    ],
+    "combined_canonical_skills": [
+      "Copywriting",
+      "Email Marketing",
+      "Social Media Marketing",
+      "Canva"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "matched_text": "Copywriting",
+        "evidence_clause": "You will use Copywriting, Email Marketing and Social Media Marketing every day."
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Email Marketing",
+        "evidence_clause": "You will use Copywriting, Email Marketing and Social Media Marketing every day."
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "required",
+        "matched_text": "Social Media Marketing",
+        "evidence_clause": "You will use Copywriting, Email Marketing and Social Media Marketing every day."
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "optional",
+        "matched_text": "Canva",
+        "evidence_clause": "Nice to have: Canva."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD046",
+    "required_skills": [
+      "User Research",
+      "Design Systems",
+      "Figma",
+      "Prototyping"
+    ],
+    "optional_skills": [
+      "Wireframing"
+    ],
+    "combined_canonical_skills": [
+      "User Research",
+      "Design Systems",
+      "Figma",
+      "Prototyping",
+      "Wireframing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "matched_text": "User Research",
+        "evidence_clause": "You will use User Research, Design Systems, Figma and Prototyping every day."
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "matched_text": "Design Systems",
+        "evidence_clause": "You will use User Research, Design Systems, Figma and Prototyping every day."
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "matched_text": "Figma",
+        "evidence_clause": "You will use User Research, Design Systems, Figma and Prototyping every day."
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "required",
+        "matched_text": "Prototyping",
+        "evidence_clause": "You will use User Research, Design Systems, Figma and Prototyping every day."
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "optional",
+        "matched_text": "Wireframing",
+        "evidence_clause": "Nice to have: Wireframing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD047",
+    "required_skills": [
+      "Tally",
+      "Financial Modelling",
+      "GST",
+      "Microsoft Excel"
+    ],
+    "optional_skills": [
+      "Accounting"
+    ],
+    "combined_canonical_skills": [
+      "Tally",
+      "Financial Modelling",
+      "GST",
+      "Microsoft Excel",
+      "Accounting"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "matched_text": "Tally",
+        "evidence_clause": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day."
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "matched_text": "Financial Modelling",
+        "evidence_clause": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day."
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "matched_text": "GST",
+        "evidence_clause": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day."
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "optional",
+        "matched_text": "Accounting",
+        "evidence_clause": "Nice to have: Accounting."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD048",
+    "required_skills": [
+      "Pandas",
+      "Python",
+      "Machine Learning",
+      "SQL",
+      "Statistics"
+    ],
+    "optional_skills": [
+      "PyTorch"
+    ],
+    "combined_canonical_skills": [
+      "Pandas",
+      "Python",
+      "Machine Learning",
+      "SQL",
+      "Statistics",
+      "PyTorch"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "matched_text": "Pandas",
+        "evidence_clause": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day."
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "matched_text": "Python",
+        "evidence_clause": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day."
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "matched_text": "Machine Learning",
+        "evidence_clause": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day."
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "matched_text": "SQL",
+        "evidence_clause": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day."
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "matched_text": "Statistics",
+        "evidence_clause": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day."
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "optional",
+        "matched_text": "PyTorch",
+        "evidence_clause": "Bonus if you have used PyTorch."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD049",
+    "required_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English"
+    ],
+    "optional_skills": [
+      "Zendesk"
+    ],
+    "combined_canonical_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "matched_text": "Customer Support",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "matched_text": "Written English",
+        "evidence_clause": "You will use Microsoft Excel, Customer Support and Written English every day."
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "matched_text": "Zendesk",
+        "evidence_clause": "Zendesk is a plus, not a must."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  },
+  {
+    "jd_id": "JD050",
+    "required_skills": [
+      "HR Operations",
+      "Microsoft Excel",
+      "Recruiting"
+    ],
+    "optional_skills": [
+      "Interviewing"
+    ],
+    "combined_canonical_skills": [
+      "HR Operations",
+      "Microsoft Excel",
+      "Recruiting",
+      "Interviewing"
+    ],
+    "evidence": [
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "matched_text": "HR Operations",
+        "evidence_clause": "Required: HR Operations, Microsoft Excel and Recruiting."
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "matched_text": "Microsoft Excel",
+        "evidence_clause": "Required: HR Operations, Microsoft Excel and Recruiting."
+      },
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "matched_text": "Recruiting",
+        "evidence_clause": "Required: HR Operations, Microsoft Excel and Recruiting."
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "optional",
+        "matched_text": "Interviewing",
+        "evidence_clause": "Nice to have: Interviewing."
+      }
+    ],
+    "rejected_items": [],
+    "validation_status": "VALID"
+  }
+]

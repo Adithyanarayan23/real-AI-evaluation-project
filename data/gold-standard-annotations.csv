@@ -1,0 +1,51 @@
+jd_id,gold_skills,required_skills,optional_skills,functional_entailment_skills,gold_skill_count,out_of_taxonomy_observations,annotation_notes
+JD001,Python; Statistics; Microsoft Excel; Data Cleaning,Python; Statistics; Microsoft Excel,Data Cleaning,,4,,
+JD002,React; TypeScript; CSS; JavaScript; HTML,React; TypeScript; CSS; JavaScript,HTML,,5,,
+JD003,Docker; REST APIs; PostgreSQL; Node.js; Git; Python,Docker; REST APIs; PostgreSQL; Node.js; Git,Python,,6,,
+JD004,Content Writing; Research; WordPress; SEO,Content Writing; Research; WordPress,SEO,,4,,
+JD005,Canva; Email Marketing; Copywriting; Google Analytics; Social Media Marketing,Canva; Email Marketing; Copywriting; Google Analytics,Social Media Marketing,,5,,
+JD006,Wireframing; User Research; Figma; Design Systems; Prototyping,Wireframing; User Research; Figma; Design Systems,Prototyping,,5,,
+JD007,Financial Modelling; Microsoft Excel; Accounting; GST; Tally,Financial Modelling; Microsoft Excel; Accounting; GST,Tally,,5,,
+JD008,PyTorch; Python; SQL; Machine Learning; Statistics; Pandas,PyTorch; Python; SQL; Machine Learning; Statistics,Pandas,,6,,
+JD009,Customer Support; Microsoft Excel; Written English; Zendesk,Customer Support; Microsoft Excel; Written English,Zendesk,,4,,
+JD010,Recruiting; Interviewing; HR Operations; Microsoft Excel,Recruiting; Interviewing; HR Operations,Microsoft Excel,,4,,
+JD011,Data Cleaning; SQL; Tableau; Microsoft Excel; Power BI; Python,Data Cleaning; SQL; Tableau; Microsoft Excel; Power BI,Python,,6,,
+JD012,CSS; TypeScript; Git; HTML,CSS; TypeScript; Git,HTML,,4,,Conservative boundary (Rubric 3.4 & 3.6 Rule 1): 'build screens for the customer app' and TypeScript do not entail JavaScript or React without explicit mention.
+JD013,Node.js; PostgreSQL; Python; Docker,Node.js; PostgreSQL; Python,Docker,,4,,"Broad phrase exclusion (Rubric 3.6 Rule 1): 'You will build and test the APIs behind the app.' uses generic 'APIs', which does not entail 'REST APIs' specifically."
+JD014,Research; SEO; Content Writing; WordPress,Research; SEO; Content Writing,WordPress,,4,,
+JD015,Email Marketing; Copywriting; Google Analytics; Canva; Social Media Marketing,Email Marketing; Copywriting; Google Analytics; Canva,Social Media Marketing,,5,,
+JD016,Prototyping; Figma; Design Systems; Wireframing,Prototyping; Figma; Design Systems,Wireframing,,4,,
+JD017,Tally; Accounting; Financial Modelling; GST,Tally; Accounting; Financial Modelling,GST,,4,,
+JD018,Machine Learning; Pandas; SQL; PyTorch; Statistics,Machine Learning; Pandas; SQL; PyTorch,Statistics,,5,,
+JD019,Microsoft Excel; Customer Support; Written English; Zendesk,Microsoft Excel; Customer Support; Written English,Zendesk,,4,,
+JD020,Recruiting; Microsoft Excel; Interviewing; HR Operations,Recruiting; Microsoft Excel; Interviewing,HR Operations,,4,,
+JD021,SQL; Tableau; Data Cleaning; Statistics; Python,SQL; Tableau; Data Cleaning; Statistics,Python,,5,,
+JD022,TypeScript; CSS; React; HTML; JavaScript; Git,TypeScript; CSS; React; HTML; JavaScript,Git,,6,,
+JD023,Python; Docker; Node.js; REST APIs; PostgreSQL,Python; Docker; Node.js; REST APIs,PostgreSQL,,5,,
+JD024,Content Writing; WordPress; Copy Editing; SEO; Research,Content Writing; WordPress; Copy Editing; SEO,Research,Content Writing,5,,Functional entailment (Rubric 3.1 & 3.6 Rule 2): 'Content Writer Intern' with core duty 'You will write guides and product pages.' directly and unavoidably entails 'Content Writing' alongside explicit 'Copy Editing'.
+JD025,Canva; Google Analytics; Email Marketing; Social Media Marketing,Canva; Google Analytics; Email Marketing,Social Media Marketing,,4,,
+JD026,Wireframing; Design Systems; Figma; Prototyping,Wireframing; Design Systems; Figma,Prototyping,,4,,
+JD027,GST; Accounting; Tally; Financial Modelling; Microsoft Excel,GST; Accounting; Tally; Financial Modelling,Microsoft Excel,,5,,
+JD028,Machine Learning; Pandas; PyTorch; Python,Machine Learning; Pandas; PyTorch,Python,,4,,
+JD029,Microsoft Excel; Written English; Zendesk; Customer Support,Microsoft Excel; Written English; Zendesk,Customer Support,,4,,Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): prior 'Customer Support' experience is explicitly listed under 'Nice to have' for this internship.
+JD030,Microsoft Excel; HR Operations; Recruiting; Interviewing,Microsoft Excel; HR Operations; Recruiting,Interviewing,,4,,"Rubric 3.6 Rule 2 & 6: 'set up interviews' refers to scheduling logistics rather than conducting interviews, so explicit 'optional' tier on 'Interviewing' is preserved."
+JD031,Data Cleaning; Microsoft Excel; Python; Statistics; SQL,Data Cleaning; Microsoft Excel; Python; Statistics,SQL,,5,,
+JD032,React; HTML; JavaScript; Git; CSS,React; HTML; JavaScript; Git,CSS,,5,,
+JD033,Python; Node.js; PostgreSQL; Git; REST APIs,Python; Node.js; PostgreSQL; Git,REST APIs,,5,,"Explicit optional tier preserved: 'build and test the APIs' uses generic 'APIs', whereas 'REST APIs' is explicitly marked 'Nice to have'."
+JD034,WordPress; Research; Content Writing; SEO,WordPress; Research; Content Writing,SEO,,4,,
+JD035,Email Marketing; Google Analytics; Copywriting; Canva; Social Media Marketing,Email Marketing; Google Analytics; Copywriting; Canva,Social Media Marketing,,5,,
+JD036,User Research; Figma; Wireframing; Design Systems,User Research; Figma; Wireframing,Design Systems,,4,,
+JD037,Financial Modelling; Tally; Accounting; GST,Financial Modelling; Tally; Accounting,GST,,4,,
+JD038,Pandas; SQL; Python; PyTorch; Statistics; Machine Learning,Pandas; SQL; Python; PyTorch; Statistics,Machine Learning,,6,,Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): prior 'Machine Learning' experience is explicitly framed as 'Bonus if you have used Machine Learning.' for this internship.
+JD039,Microsoft Excel; Customer Support; Written English; Zendesk,Microsoft Excel; Customer Support; Written English,Zendesk,,4,,
+JD040,Recruiting; Interviewing; Microsoft Excel; HR Operations,Recruiting; Interviewing; Microsoft Excel,HR Operations,,4,,
+JD041,Power BI; Data Cleaning; Microsoft Excel; SQL,Power BI; Data Cleaning; Microsoft Excel,SQL,,4,,
+JD042,JavaScript; React; Git; CSS,JavaScript; React; Git,CSS,,4,,
+JD043,REST APIs; PostgreSQL; Node.js; Git,REST APIs; PostgreSQL; Node.js,Git,,4,,
+JD044,SEO; Content Writing; Copy Editing; Research,SEO; Content Writing; Copy Editing,Research,,4,,
+JD045,Copywriting; Email Marketing; Social Media Marketing; Canva,Copywriting; Email Marketing; Social Media Marketing,Canva,,4,,
+JD046,User Research; Design Systems; Figma; Prototyping; Wireframing,User Research; Design Systems; Figma; Prototyping,Wireframing,,5,,
+JD047,Tally; Financial Modelling; GST; Microsoft Excel; Accounting,Tally; Financial Modelling; GST; Microsoft Excel,Accounting,,5,,Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): 'Accounting' is explicitly listed under 'Nice to have' despite 'help close the books each month'.
+JD048,Pandas; Python; Machine Learning; SQL; Statistics; PyTorch,Pandas; Python; Machine Learning; SQL; Statistics,PyTorch,,6,,
+JD049,Microsoft Excel; Customer Support; Written English; Zendesk,Microsoft Excel; Customer Support; Written English,Zendesk,,4,,
+JD050,HR Operations; Microsoft Excel; Recruiting; Interviewing,HR Operations; Microsoft Excel; Recruiting,Interviewing,,4,,"Rubric 3.6 Rule 2: 'set up interviews' denotes scheduling logistics rather than conducting interviews, so explicit 'optional' tier on 'Interviewing' is preserved."

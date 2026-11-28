@@ -1,0 +1,2048 @@
+[
+  {
+    "jd_id": "JD001",
+    "gold_skills": [
+      "Python",
+      "Statistics",
+      "Microsoft Excel",
+      "Data Cleaning"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Statistics and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Statistics and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Statistics and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "optional",
+        "evidence_span": "Data Cleaning is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD002",
+    "gold_skills": [
+      "React",
+      "TypeScript",
+      "CSS",
+      "JavaScript",
+      "HTML"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, TypeScript, CSS and JavaScript every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, TypeScript, CSS and JavaScript every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, TypeScript, CSS and JavaScript every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, TypeScript, CSS and JavaScript every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: HTML.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD003",
+    "gold_skills": [
+      "Docker",
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js",
+      "Git",
+      "Python"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Docker, REST APIs, PostgreSQL, Node.js and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Python.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD004",
+    "gold_skills": [
+      "Content Writing",
+      "Research",
+      "WordPress",
+      "SEO"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Content Writing, Research and WordPress.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Content Writing, Research and WordPress.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Content Writing, Research and WordPress.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used SEO.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD005",
+    "gold_skills": [
+      "Canva",
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics",
+      "Social Media Marketing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Email Marketing, Copywriting and Google Analytics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Social Media Marketing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD006",
+    "gold_skills": [
+      "Wireframing",
+      "User Research",
+      "Figma",
+      "Design Systems",
+      "Prototyping"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Wireframing, User Research, Figma and Design Systems every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Wireframing, User Research, Figma and Design Systems every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Wireframing, User Research, Figma and Design Systems every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Wireframing, User Research, Figma and Design Systems every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Prototyping.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD007",
+    "gold_skills": [
+      "Financial Modelling",
+      "Microsoft Excel",
+      "Accounting",
+      "GST",
+      "Tally"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Tally.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD008",
+    "gold_skills": [
+      "PyTorch",
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Statistics",
+      "Pandas"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "evidence_span": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "evidence_span": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "You will use PyTorch, Python, SQL, Machine Learning and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Pandas.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD009",
+    "gold_skills": [
+      "Customer Support",
+      "Microsoft Excel",
+      "Written English",
+      "Zendesk"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Customer Support, Microsoft Excel and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Customer Support, Microsoft Excel and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Customer Support, Microsoft Excel and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Zendesk.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD010",
+    "gold_skills": [
+      "Recruiting",
+      "Interviewing",
+      "HR Operations",
+      "Microsoft Excel"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Recruiting, Interviewing and HR Operations every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Recruiting, Interviewing and HR Operations every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Recruiting, Interviewing and HR Operations every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "optional",
+        "evidence_span": "Microsoft Excel is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD011",
+    "gold_skills": [
+      "Data Cleaning",
+      "SQL",
+      "Tableau",
+      "Microsoft Excel",
+      "Power BI",
+      "Python"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Tableau",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Power BI",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Data Cleaning, SQL, Tableau, Microsoft Excel and Power BI.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Python.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD012",
+    "gold_skills": [
+      "CSS",
+      "TypeScript",
+      "Git",
+      "HTML"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "evidence_span": "You will use CSS, TypeScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "evidence_span": "You will use CSS, TypeScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "evidence_span": "You will use CSS, TypeScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used HTML.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Conservative boundary (Rubric 3.4 & 3.6 Rule 1): 'build screens for the customer app' and TypeScript do not entail JavaScript or React without explicit mention."
+  },
+  {
+    "jd_id": "JD013",
+    "gold_skills": [
+      "Node.js",
+      "PostgreSQL",
+      "Python",
+      "Docker"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Node.js, PostgreSQL and Python every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Node.js, PostgreSQL and Python every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Node.js, PostgreSQL and Python every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Docker.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Broad phrase exclusion (Rubric 3.6 Rule 1): 'You will build and test the APIs behind the app.' uses generic 'APIs', which does not entail 'REST APIs' specifically."
+  },
+  {
+    "jd_id": "JD014",
+    "gold_skills": [
+      "Research",
+      "SEO",
+      "Content Writing",
+      "WordPress"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Research, SEO and Content Writing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Research, SEO and Content Writing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Research, SEO and Content Writing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "optional",
+        "evidence_span": "WordPress is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD015",
+    "gold_skills": [
+      "Email Marketing",
+      "Copywriting",
+      "Google Analytics",
+      "Canva",
+      "Social Media Marketing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Email Marketing, Copywriting, Google Analytics and Canva.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Social Media Marketing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD016",
+    "gold_skills": [
+      "Prototyping",
+      "Figma",
+      "Design Systems",
+      "Wireframing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Prototyping, Figma and Design Systems.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Prototyping, Figma and Design Systems.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Prototyping, Figma and Design Systems.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Wireframing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD017",
+    "gold_skills": [
+      "Tally",
+      "Accounting",
+      "Financial Modelling",
+      "GST"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Tally, Accounting and Financial Modelling.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Tally, Accounting and Financial Modelling.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Tally, Accounting and Financial Modelling.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used GST.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD018",
+    "gold_skills": [
+      "Machine Learning",
+      "Pandas",
+      "SQL",
+      "PyTorch",
+      "Statistics"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Machine Learning, Pandas, SQL and PyTorch.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Machine Learning, Pandas, SQL and PyTorch.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Machine Learning, Pandas, SQL and PyTorch.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Machine Learning, Pandas, SQL and PyTorch.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Statistics.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD019",
+    "gold_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Microsoft Excel, Customer Support and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Microsoft Excel, Customer Support and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Microsoft Excel, Customer Support and Written English.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Zendesk.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD020",
+    "gold_skills": [
+      "Recruiting",
+      "Microsoft Excel",
+      "Interviewing",
+      "HR Operations"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Recruiting, Microsoft Excel and Interviewing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Recruiting, Microsoft Excel and Interviewing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Recruiting, Microsoft Excel and Interviewing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "optional",
+        "evidence_span": "HR Operations is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD021",
+    "gold_skills": [
+      "SQL",
+      "Tableau",
+      "Data Cleaning",
+      "Statistics",
+      "Python"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SQL, Tableau, Data Cleaning and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Tableau",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SQL, Tableau, Data Cleaning and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SQL, Tableau, Data Cleaning and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SQL, Tableau, Data Cleaning and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Python.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD022",
+    "gold_skills": [
+      "TypeScript",
+      "CSS",
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "TypeScript",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows TypeScript, CSS, React, HTML and JavaScript.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "optional",
+        "evidence_span": "Git is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD023",
+    "gold_skills": [
+      "Python",
+      "Docker",
+      "Node.js",
+      "REST APIs",
+      "PostgreSQL"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Docker, Node.js and REST APIs.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Docker",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Docker, Node.js and REST APIs.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Docker, Node.js and REST APIs.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Python, Docker, Node.js and REST APIs.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used PostgreSQL.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD024",
+    "gold_skills": [
+      "Content Writing",
+      "WordPress",
+      "Copy Editing",
+      "SEO",
+      "Research"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "evidence_span": "Kosha Fintech needs a Content Writer Intern for 6 months, hybrid in Delhi NCR. You will write guides and product pages.",
+        "annotation_basis": "functional_entailment"
+      },
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows WordPress, Copy Editing and SEO.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Copy Editing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows WordPress, Copy Editing and SEO.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows WordPress, Copy Editing and SEO.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "optional",
+        "evidence_span": "Research is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Functional entailment (Rubric 3.1 & 3.6 Rule 2): 'Content Writer Intern' with core duty 'You will write guides and product pages.' directly and unavoidably entails 'Content Writing' alongside explicit 'Copy Editing'."
+  },
+  {
+    "jd_id": "JD025",
+    "gold_skills": [
+      "Canva",
+      "Google Analytics",
+      "Email Marketing",
+      "Social Media Marketing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Google Analytics and Email Marketing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Google Analytics and Email Marketing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Canva, Google Analytics and Email Marketing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "evidence_span": "Social Media Marketing is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD026",
+    "gold_skills": [
+      "Wireframing",
+      "Design Systems",
+      "Figma",
+      "Prototyping"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Wireframing, Design Systems and Figma.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Wireframing, Design Systems and Figma.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows Wireframing, Design Systems and Figma.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "optional",
+        "evidence_span": "Prototyping is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD027",
+    "gold_skills": [
+      "GST",
+      "Accounting",
+      "Tally",
+      "Financial Modelling",
+      "Microsoft Excel"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "evidence_span": "You will use GST, Accounting, Tally and Financial Modelling every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "evidence_span": "You will use GST, Accounting, Tally and Financial Modelling every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "evidence_span": "You will use GST, Accounting, Tally and Financial Modelling every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "evidence_span": "You will use GST, Accounting, Tally and Financial Modelling every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Microsoft Excel.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD028",
+    "gold_skills": [
+      "Machine Learning",
+      "Pandas",
+      "PyTorch",
+      "Python"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Machine Learning, Pandas and PyTorch every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Machine Learning, Pandas and PyTorch every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Machine Learning, Pandas and PyTorch every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Python.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD029",
+    "gold_skills": [
+      "Microsoft Excel",
+      "Written English",
+      "Zendesk",
+      "Customer Support"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Microsoft Excel, Written English and Zendesk.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Microsoft Excel, Written English and Zendesk.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Microsoft Excel, Written English and Zendesk.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Customer Support.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): prior 'Customer Support' experience is explicitly listed under 'Nice to have' for this internship."
+  },
+  {
+    "jd_id": "JD030",
+    "gold_skills": [
+      "Microsoft Excel",
+      "HR Operations",
+      "Recruiting",
+      "Interviewing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Microsoft Excel, HR Operations and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Microsoft Excel, HR Operations and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Microsoft Excel, HR Operations and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "optional",
+        "evidence_span": "Interviewing is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Rubric 3.6 Rule 2 & 6: 'set up interviews' refers to scheduling logistics rather than conducting interviews, so explicit 'optional' tier on 'Interviewing' is preserved."
+  },
+  {
+    "jd_id": "JD031",
+    "gold_skills": [
+      "Data Cleaning",
+      "Microsoft Excel",
+      "Python",
+      "Statistics",
+      "SQL"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Data Cleaning, Microsoft Excel, Python and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "optional",
+        "evidence_span": "SQL is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD032",
+    "gold_skills": [
+      "React",
+      "HTML",
+      "JavaScript",
+      "Git",
+      "CSS"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, HTML, JavaScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HTML",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, HTML, JavaScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, HTML, JavaScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "evidence_span": "You will use React, HTML, JavaScript and Git every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used CSS.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD033",
+    "gold_skills": [
+      "Python",
+      "Node.js",
+      "PostgreSQL",
+      "Git",
+      "REST APIs"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Python, Node.js, PostgreSQL and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Python, Node.js, PostgreSQL and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Python, Node.js, PostgreSQL and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Python, Node.js, PostgreSQL and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: REST APIs.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Explicit optional tier preserved: 'build and test the APIs' uses generic 'APIs', whereas 'REST APIs' is explicitly marked 'Nice to have'."
+  },
+  {
+    "jd_id": "JD034",
+    "gold_skills": [
+      "WordPress",
+      "Research",
+      "Content Writing",
+      "SEO"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "WordPress",
+        "requirement_tier": "required",
+        "evidence_span": "You will use WordPress, Research and Content Writing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "required",
+        "evidence_span": "You will use WordPress, Research and Content Writing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use WordPress, Research and Content Writing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: SEO.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD035",
+    "gold_skills": [
+      "Email Marketing",
+      "Google Analytics",
+      "Copywriting",
+      "Canva",
+      "Social Media Marketing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Google Analytics",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Email Marketing, Google Analytics, Copywriting and Canva every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Social Media Marketing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD036",
+    "gold_skills": [
+      "User Research",
+      "Figma",
+      "Wireframing",
+      "Design Systems"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "evidence_span": "Required: User Research, Figma and Wireframing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "evidence_span": "Required: User Research, Figma and Wireframing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "required",
+        "evidence_span": "Required: User Research, Figma and Wireframing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "optional",
+        "evidence_span": "Design Systems is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD037",
+    "gold_skills": [
+      "Financial Modelling",
+      "Tally",
+      "Accounting",
+      "GST"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Financial Modelling, Tally and Accounting every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Financial Modelling, Tally and Accounting every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Financial Modelling, Tally and Accounting every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used GST.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD038",
+    "gold_skills": [
+      "Pandas",
+      "SQL",
+      "Python",
+      "PyTorch",
+      "Statistics",
+      "Machine Learning"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Pandas, SQL, Python, PyTorch and Statistics.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Machine Learning.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): prior 'Machine Learning' experience is explicitly framed as 'Bonus if you have used Machine Learning.' for this internship."
+  },
+  {
+    "jd_id": "JD039",
+    "gold_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "evidence_span": "Zendesk is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD040",
+    "gold_skills": [
+      "Recruiting",
+      "Interviewing",
+      "Microsoft Excel",
+      "HR Operations"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Recruiting, Interviewing and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Recruiting, Interviewing and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "Required: Recruiting, Interviewing and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "optional",
+        "evidence_span": "HR Operations is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD041",
+    "gold_skills": [
+      "Power BI",
+      "Data Cleaning",
+      "Microsoft Excel",
+      "SQL"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Power BI",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Data Cleaning",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You must be comfortable with Power BI, Data Cleaning and Microsoft Excel.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used SQL.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD042",
+    "gold_skills": [
+      "JavaScript",
+      "React",
+      "Git",
+      "CSS"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "JavaScript",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows JavaScript, React and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "React",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows JavaScript, React and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "required",
+        "evidence_span": "We need someone who knows JavaScript, React and Git.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "CSS",
+        "requirement_tier": "optional",
+        "evidence_span": "CSS is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD043",
+    "gold_skills": [
+      "REST APIs",
+      "PostgreSQL",
+      "Node.js",
+      "Git"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "REST APIs",
+        "requirement_tier": "required",
+        "evidence_span": "Required: REST APIs, PostgreSQL and Node.js.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PostgreSQL",
+        "requirement_tier": "required",
+        "evidence_span": "Required: REST APIs, PostgreSQL and Node.js.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Node.js",
+        "requirement_tier": "required",
+        "evidence_span": "Required: REST APIs, PostgreSQL and Node.js.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Git",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Git.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD044",
+    "gold_skills": [
+      "SEO",
+      "Content Writing",
+      "Copy Editing",
+      "Research"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "SEO",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SEO, Content Writing and Copy Editing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Content Writing",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SEO, Content Writing and Copy Editing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Copy Editing",
+        "requirement_tier": "required",
+        "evidence_span": "Required: SEO, Content Writing and Copy Editing.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Research",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used Research.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD045",
+    "gold_skills": [
+      "Copywriting",
+      "Email Marketing",
+      "Social Media Marketing",
+      "Canva"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Copywriting",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Copywriting, Email Marketing and Social Media Marketing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Email Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Copywriting, Email Marketing and Social Media Marketing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Social Media Marketing",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Copywriting, Email Marketing and Social Media Marketing every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Canva",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Canva.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD046",
+    "gold_skills": [
+      "User Research",
+      "Design Systems",
+      "Figma",
+      "Prototyping",
+      "Wireframing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "User Research",
+        "requirement_tier": "required",
+        "evidence_span": "You will use User Research, Design Systems, Figma and Prototyping every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Design Systems",
+        "requirement_tier": "required",
+        "evidence_span": "You will use User Research, Design Systems, Figma and Prototyping every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Figma",
+        "requirement_tier": "required",
+        "evidence_span": "You will use User Research, Design Systems, Figma and Prototyping every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Prototyping",
+        "requirement_tier": "required",
+        "evidence_span": "You will use User Research, Design Systems, Figma and Prototyping every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Wireframing",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Wireframing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD047",
+    "gold_skills": [
+      "Tally",
+      "Financial Modelling",
+      "GST",
+      "Microsoft Excel",
+      "Accounting"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Tally",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Financial Modelling",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "GST",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Tally, Financial Modelling, GST and Microsoft Excel every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Accounting",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Accounting.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Explicit optional tier preserved (Rubric 3.5 & 5 Step 4): 'Accounting' is explicitly listed under 'Nice to have' despite 'help close the books each month'."
+  },
+  {
+    "jd_id": "JD048",
+    "gold_skills": [
+      "Pandas",
+      "Python",
+      "Machine Learning",
+      "SQL",
+      "Statistics",
+      "PyTorch"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Pandas",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Python",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Machine Learning",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "SQL",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Statistics",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Pandas, Python, Machine Learning, SQL and Statistics every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "PyTorch",
+        "requirement_tier": "optional",
+        "evidence_span": "Bonus if you have used PyTorch.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD049",
+    "gold_skills": [
+      "Microsoft Excel",
+      "Customer Support",
+      "Written English",
+      "Zendesk"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Customer Support",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Written English",
+        "requirement_tier": "required",
+        "evidence_span": "You will use Microsoft Excel, Customer Support and Written English every day.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Zendesk",
+        "requirement_tier": "optional",
+        "evidence_span": "Zendesk is a plus, not a must.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": ""
+  },
+  {
+    "jd_id": "JD050",
+    "gold_skills": [
+      "HR Operations",
+      "Microsoft Excel",
+      "Recruiting",
+      "Interviewing"
+    ],
+    "skill_annotations": [
+      {
+        "canonical_skill": "HR Operations",
+        "requirement_tier": "required",
+        "evidence_span": "Required: HR Operations, Microsoft Excel and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Microsoft Excel",
+        "requirement_tier": "required",
+        "evidence_span": "Required: HR Operations, Microsoft Excel and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Recruiting",
+        "requirement_tier": "required",
+        "evidence_span": "Required: HR Operations, Microsoft Excel and Recruiting.",
+        "annotation_basis": "explicit"
+      },
+      {
+        "canonical_skill": "Interviewing",
+        "requirement_tier": "optional",
+        "evidence_span": "Nice to have: Interviewing.",
+        "annotation_basis": "explicit"
+      }
+    ],
+    "out_of_taxonomy_observations": [],
+    "annotation_notes": "Rubric 3.6 Rule 2: 'set up interviews' denotes scheduling logistics rather than conducting interviews, so explicit 'optional' tier on 'Interviewing' is preserved."
+  }
+]

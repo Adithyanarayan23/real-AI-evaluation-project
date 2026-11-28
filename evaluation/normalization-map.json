@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "phase": "Phase 3 — Evaluation Rubric",
+  "description": "Locked surface-to-canonical skill normalization map for SkillLens. Only genuine 1:1 orthographic, initialism, or vendor-prefix equivalents of approved skills in data/skill-list.csv are mapped.",
+  "preprocessing_steps": [
+    "Strip leading and trailing whitespace.",
+    "Collapse any repeated internal spaces to a single space.",
+    "Match case-insensitively against canonical labels in data/skill-list.csv if an exact case-insensitive match exists.",
+    "Apply canonical_aliases lookup below.",
+    "Deduplicate normalized tags per job description as a mathematical set."
+  ],
+  "canonical_aliases": {
+    "Excel": {
+      "canonical_skill": "Microsoft Excel",
+      "category": "vendor_prefix_omission",
+      "rationale": "Unambiguous shorthand for the spreadsheet software Microsoft Excel."
+    },
+    "Financial Modeling": {
+      "canonical_skill": "Financial Modelling",
+      "category": "orthographic_variant",
+      "rationale": "American English single-'l' spelling of the British/Commonwealth canonical label Financial Modelling."
+    },
+    "JS": {
+      "canonical_skill": "JavaScript",
+      "category": "standard_initialism",
+      "rationale": "Standard industry two-letter initialism for the JavaScript programming language."
+    },
+    "ML": {
+      "canonical_skill": "Machine Learning",
+      "category": "standard_initialism",
+      "rationale": "Standard industry two-letter initialism for Machine Learning."
+    },
+    "Node": {
+      "canonical_skill": "Node.js",
+      "category": "suffix_omission",
+      "rationale": "Standard developer shorthand for the Node.js JavaScript runtime."
+    },
+    "Postgres": {
+      "canonical_skill": "PostgreSQL",
+      "category": "established_alias",
+      "rationale": "Established community and historical shorthand for the PostgreSQL relational database."
+    }
+  },
+  "explicit_non_equivalences": [
+    {
+      "surface_term": "API",
+      "nearest_approved_skill": "REST APIs",
+      "reason_not_merged": "Too broad/underspecified. 'API' covers GraphQL, gRPC, SOAP, WebSockets, and library APIs, whereas the taxonomy specifies REST APIs."
+    },
+    {
+      "surface_term": "Social Media",
+      "nearest_approved_skill": "Social Media Marketing",
+      "reason_not_merged": "Truncated domain noun that omits the professional competency qualifier 'Marketing' (analogous to 'Email' != 'Email Marketing')."
+    },
+    {
+      "surface_term": "Communication",
+      "nearest_approved_skill": "Written English",
+      "reason_not_merged": "Generic interpersonal communication is broader than proficiency in Written English and is not in skill-list.csv."
+    },
+    {
+      "surface_term": "Research <-> User Research",
+      "nearest_approved_skill": "Distinct approved skills",
+      "reason_not_merged": "Both exist separately in skill-list.csv; general/editorial research and UX user research are distinct competencies."
+    },
+    {
+      "surface_term": "Content Writing <-> Copywriting <-> Copy Editing",
+      "nearest_approved_skill": "Distinct approved skills",
+      "reason_not_merged": "All three exist separately in skill-list.csv representing long-form informational writing, persuasive marketing copy, and editorial review."
+    },
+    {
+      "surface_term": "Java <-> JavaScript",
+      "nearest_approved_skill": "Distinct approved skills",
+      "reason_not_merged": "Unrelated programming languages that both exist in skill-list.csv."
+    }
+  ]
+}
