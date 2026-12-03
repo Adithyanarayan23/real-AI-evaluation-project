@@ -45,37 +45,38 @@ A student job-matching platform uses AI-generated skill tags to connect students
 
 ### Baseline vs. Candidate Metrics (`JD001`–`JD050` — Candidate Is an In-Sample Proof of Concept)
 
-> **Important:** The candidate column (`227/228` TP, `0` FP, `1` FN) is an **in-sample proof of concept** evaluated on the same 50 JDs used for error analysis—not held-out generalization evidence.
+> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** evaluated on the same 50 template-derived JDs used for error analysis—not held-out generalization evidence. Primary candidate metrics run with `dataset_specific_rules` **OFF**; turning `dataset_specific_rules` **ON** yields identical set-level `TP/FP/FN` (`227/0/1`) and reduces internal tier mismatches among TPs from `2` (`JD029`, `JD038` title-extracted skills) to `0`.
 
-| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate (In-Sample Proof of Concept) | Delta (In-Sample PoC − Baseline Norm) |
-| :--- | ---: | ---: | ---: | ---: |
-| **True Positives (`TP`)** | `170` | `154` | **`227`** | `+57` |
-| **False Positives (`FP`)** | `30` | `46` | **`0`** | `-30` |
-| **False Negatives (`FN`)** | `58` | `74` | **`1`** | `-57` |
-| **Micro-Precision** | `0.8500` (`85.00%`) | `0.7700` (`77.00%`) | **`1.0000` (`100.00%`)** | `+15.00 pp` |
-| **Micro-Recall** | `0.7456` (`74.56%`) | `0.6754` (`67.54%`) | **`0.9956` (`99.56%`)** | `+25.00 pp` |
-| **Micro-F1 (Primary)** | **`0.7944` (`79.44%`)** | `0.7196` (`71.96%`) | **`0.9978` (`99.78%`)** | **`+20.34 pp`** |
-| **Macro-F1 (`50` JDs)** | `0.7783` (`77.83%`) | `0.7060` (`70.60%`) | **`0.9978` (`99.78%`)** | `+21.95 pp` |
-| **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | `0.7528` (`134/178`) | **`0.9944` (`177/178`)** | `+15.17 pp` |
-| **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `+60.00 pp` |
-| **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | `2 / 50` (`4.00%`) | **`49 / 50` (`98.00%`)** | `+45 JDs` (`+90.00 pp`) |
+| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General Rules (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **True Positives (`TP`)** | `170` | `154` | **`227`** | `227` | `+57` |
+| **False Positives (`FP`)** | `30` | `46` | **`0`** | `0` | `-30` |
+| **False Negatives (`FN`)** | `58` | `74` | **`1`** | `1` | `-57` |
+| **Micro-Precision** | `0.8500` (`85.00%`) | `0.7700` (`77.00%`) | **`1.0000` (`100.00%`)** | `1.0000` (`100.00%`) | `+15.00 pp` |
+| **Micro-Recall** | `0.7456` (`74.56%`) | `0.6754` (`67.54%`) | **`0.9956` (`99.56%`)** | `0.9956` (`99.56%`) | `+25.00 pp` |
+| **Micro-F1 (Primary)** | **`0.7944` (`79.44%`)** | `0.7196` (`71.96%`) | **`0.9978` (`99.78%`)** | `0.9978` (`99.78%`) | **`+20.34 pp`** |
+| **Macro-F1 (`50` JDs)** | `0.7783` (`77.83%`) | `0.7060` (`70.60%`) | **`0.9978` (`99.78%`)** | `0.9978` (`99.78%`) | `+21.95 pp` |
+| **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | `0.7528` (`134/178`) | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` |
+| **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` |
+| **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | `2 / 50` (`4.00%`) | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` (`+90.00 pp`) |
+| **Tier Mismatches Among TPs** | — | — | `2 / 227` | `0 / 227` | — |
 
 ### Three Baseline Error Patterns (`88 / 88` Primary Errors)
-1. **Pattern 1 — Skill Under-Extraction & Optional-Skill Omission (`56 / 88` = `63.64%`; `56` FN):** Dropped `60.0%` (`30 / 50`) of optional skills (`73.3%` dropped when phrased as `"... is a plus, not a must."`, e.g., `JD001`, `JD010`) and truncated 3–5 skill required lists (`25` explicit required FNs, e.g., `JD010`, `JD043`, plus `1` implicit duty FN on `JD024`).
+1. **Pattern 1 — Skill Under-Extraction & Optional-Skill Omission (`56 / 88` = `63.64%`; `56` FN):** Dropped `60.0%` (`30 / 50`) of optional skills (`73.3%` dropped when phrased as `"... is a plus, not a must."`, e.g., `JD001`, `JD010`) and omitted `25` explicit required skills in multi-skill clauses (e.g., `JD010`, `JD043`) plus `1` implicit duty FN (`JD024`).
 2. **Pattern 2 — Unconstrained Vocabulary & Non-Canonical Drift (`20 / 88` = `22.73%`; `18` FP + `2` FN):** Emitted `16` out-of-taxonomy soft skills (`Leadership` [7], `Teamwork` [3], `Problem Solving` [3], `Communication` [2], `Time Management` [1]) and `2` truncated broad tags (`API` on `JD023`, `Social Media` on `JD045`), plus `16` raw alias variants costing `-7.48 pp` F1 without normalization.
-3. **Pattern 3 — Employer / Industry Context Leakage (`12 / 88` = `13.64%`; `12` FP — `100%` of in-taxonomy FPs):** Hallucinated canonical tech skills onto unrelated roles solely from employer names: `Orbit Logistics` → `SAP` (`4` JDs), `Lumen Cloud Systems` → `Kubernetes` (`3` JDs), `Kosha Fintech` → `Blockchain` (`3` JDs), and `Nimbus AI Labs` → `Machine Learning` (`2` JDs).
+3. **Pattern 3 — Candidate Employer / Industry Context Leakage (`12 / 88` = `13.64%`; `12` FP — `100%` of in-taxonomy FPs):** Unsupported canonical tech skills cluster by company name (`Orbit Logistics` → `SAP` [`4` JDs], `Lumen Cloud Systems` → `Kubernetes` [`3` JDs], `Kosha Fintech` → `Blockchain` [`3` JDs], `Nimbus AI Labs` → `Machine Learning` [`2` JDs]), consistent with employer-name leakage (proving causation would require an ablation removing `company`).
 
-### Phase 6 Candidate Experiment (Deterministic Proof of Concept)
-Implemented in [`experiments/phase6_candidate/`](./experiments/phase6_candidate/), the candidate isolates `description` clauses (excluding `company` and role-announcement headers), classifies `required` vs. `optional` clause cues, scans exhaustively using longest-span whole-token taxonomy + alias matching, and enforces strict output validation (`validate_structured_prediction`). It reduces benchmark errors from `88` to `1` (`JD024` `Content Writing`, an implicit functional entailment from `"You will write guides and product pages."`).
+### Phase 6 Candidate Experiment (Deterministic Regex Proof of Concept)
+Implemented in [`experiments/phase6_candidate/`](./experiments/phase6_candidate/), the candidate extracts skills from `title` and `description` clauses (`company` excluded), strips opening announcement scaffolding while preserving title skills, classifies `required` vs. `optional` cues with word-boundary regexes, applies context guards on ambiguous short tokens (`Excel`, `R`, `ML`, `JS`, `Node`, `Git`), and enforces schema validation (`validate_structured_prediction`). On the in-sample 50-JD benchmark, errors fall from `88` to `1` (`JD024` `Content Writing`, an implicit functional entailment).
 
 ---
 
-## 4. Honest Limitations
+## 4. Known Limitations
 
-1. **In-Sample Development Benchmark (No Held-Out Test Set):** `JD001`–`JD050` is the same 50-JD dataset audited in Phases 2–5. Candidate scores measure *in-sample regression recovery*, **not** out-of-sample generalization.
-2. **Deterministic PoC vs. Live LLM Inference:** Because no external LLM API keys or baseline model endpoints exist in this offline workspace, the Phase 6 candidate is a deterministic NLP proof of concept (with a companion LLM structured-prompt specification in [`candidate_config.json`](./experiments/phase6_candidate/candidate_config.json)).
-3. **Synthetic Lexical Favorability:** `227 / 228` (`99.56%`) of gold skills in `job-descriptions-tagged.csv` appear verbatim in structured template sentences. On messy real-world postings with paraphrased duties (like `JD024`) and ambiguous short tokens (`R`, `Git`, `Research`), a purely lexical matcher will miss implicit skills and requires hybrid LLM + validator disambiguation.
-4. **Corpus Size & Unused Taxonomy Slice:** `50` concise JDs leave `9 / 54` approved skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) with zero positive ground-truth support, and annotations reflect a single model-blind annotator rather than multi-rater `κ`.
+1. **In-Sample, Template-Derived Benchmark (No Held-Out Test Set):** `JD001`–`JD050` is the same 50-JD template-derived dataset audited in Phases 2–5 (`227 / 228` gold skills appear verbatim in structured sentences). Candidate scores measure *in-sample regression recovery*, **not** out-of-sample generalization.
+2. **Regex Proof of Concept (Not an LLM):** Because no external LLM API keys or baseline model endpoints exist in this offline workspace, the Phase 6 candidate is a deterministic regex/rule proof of concept (with a reference LLM prompt spec in [`candidate_config.json`](./experiments/phase6_candidate/candidate_config.json)), so it misses paraphrased semantic entailments (`JD024`).
+3. **Causal Explanations for Baseline Errors Are Hypotheses:** Mechanistic explanations for the baseline's errors (e.g., single-pass list truncation, company-name leakage) are hypotheses consistent with observed outputs; confirming them causally would require controlled ablations on the original model.
+4. **Corpus Size, Single Annotator & Unused Taxonomy Slice:** `50` concise JDs leave `9 / 54` approved skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) with zero positive ground-truth support, and gold labels come from a single model-blind annotator.
 
 ---
 
@@ -99,20 +100,23 @@ SkillLens/
 │   ├── evaluation-rubric.md                         # Locked Phase 3 TP/FP/FN, tier, ambiguity, and metric rules
 │   ├── normalization-map.json                       # Locked 6-entry canonical alias table & non-equivalences
 │   └── annotation-log.md                            # Phase 4 model-blind annotation process & adjudications
-├── src/                                             # Deterministic Python 3.10+ standard-library pipeline scripts
+├── src/                                             # Deterministic Python 3.10+ standard-library pipeline package
+│   ├── __init__.py
 │   ├── README.md
-│   ├── integrity.py                                 # Shared line-ending-normalized SHA-256 integrity helper
+│   ├── integrity.py                                 # Shared LF-normalized SHA-256 & manifest helpers
 │   ├── audit_datasets.py                            # Phase 2 read-only dataset & vocabulary audit
 │   ├── validate_annotations.py                      # Phase 4 read-only, model-blind annotation validator
-│   └── evaluate_model.py                            # Phase 5 baseline metric scorer & 3-pattern error analyzer
+│   ├── evaluate_model.py                            # Phase 5 baseline metric scorer & 3-pattern error analyzer
+│   └── templates/                                   # Markdown report templates populated from computed data
 ├── analysis/                                        # Detailed audit and baseline evaluation reports
 │   ├── README.md
 │   ├── dataset-audit.md                             # Phase 2 dataset audit report
 │   └── evaluation-report.md                         # Phase 5 baseline metrics, error analysis & improvement proposal
-├── results/                                         # Machine-readable baseline metrics and discrepancy tables
+├── results/                                         # Machine-readable baseline metrics, manifest, and label tables
 │   ├── README.md
+│   ├── manifest.json                                # Regenerated SHA-256 manifest of generated output files
 │   ├── audit_summary.json                           # JSON output from src/audit_datasets.py
-│   ├── metrics.json                                 # Baseline normalized & strict metrics + SHA-256 fingerprints
+│   ├── metrics.json                                 # Baseline normalized & strict metrics + input SHA-256 hashes
 │   ├── labels.csv                                   # Per-JD right, wrong (P2/P3), and missing skill labels
 │   ├── per_jd_metrics.csv                           # Per-JD baseline scores across JD001–JD050
 │   ├── error_examples.csv                           # All 88 baseline errors categorized by pattern & subtype
@@ -120,10 +124,11 @@ SkillLens/
 ├── experiments/                                     # Isolated candidate experiments (baseline untouched)
 │   └── phase6_candidate/
 │       ├── README.md
-│       ├── candidate_config.json                    # Clause modality rules, thresholds & reference LLM prompt spec
+│       ├── candidate_config.json                    # General modality rules, dataset_specific_rules & LLM prompt spec
 │       ├── run_candidate_experiment.py              # Clause-grounded two-tier extractor, validator & comparator
+│       ├── test_extractor.py                        # Stress tests for edge cases, context guards, and negations
 │       ├── candidate_predictions.json               # Validated two-tier predictions + verbatim evidence clauses
-│       ├── candidate_metrics.json                   # Candidate metrics & baseline-vs-candidate deltas
+│       ├── candidate_metrics.json                   # Candidate metrics (general & dataset-specific) + deltas
 │       ├── candidate_per_jd_metrics.csv             # Side-by-side per-JD baseline vs. candidate comparison
 │       └── comparison_report.md                     # Detailed candidate comparison, trade-offs & limitations
 └── report/                                          # Final submission reports
@@ -152,6 +157,9 @@ python src/evaluate_model.py
 
 # 4. Run the isolated Phase 6 Clause-Grounded Two-Tier candidate experiment
 python experiments/phase6_candidate/run_candidate_experiment.py
+
+# 5. Run candidate extractor stress tests (edge cases, short-token guards, negations)
+python experiments/phase6_candidate/test_extractor.py
 ```
 
-Every script verifies line-ending-normalized SHA-256 checksums (`\r\n` normalized to `\n`) of locked source files before and after execution, exits non-zero on any integrity failure, and produces deterministic, identical outputs across both CRLF and LF checkouts.
+Every script verifies line-ending-normalized SHA-256 checksums (`\r\n` normalized to `\n`) of locked input files in `data/` and `evaluation/`, tracks generated output digests in [`results/manifest.json`](./results/manifest.json), exits non-zero on any integrity failure, and produces deterministic outputs across CRLF and LF checkouts.

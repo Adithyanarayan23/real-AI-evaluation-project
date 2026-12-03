@@ -15,7 +15,9 @@ Centralizing executable logic in `src/` ensures that every number cited in `anal
 Scripts follow clear single-responsibility boundaries and read-only access to `data/` and `evaluation/`:
 
 - **`integrity.py` *(Shared Helper)***
-  - Provides `sha256_normalized(path)` and `EXPECTED_SOURCE_SHA256`, normalizing `\r\n` to `\n` before hashing so source integrity checks succeed identically on both CRLF and LF checkouts while rejecting any content modification.
+  - Provides `sha256_normalized(path)`, `EXPECTED_SOURCE_SHA256`, `update_output_manifest()`, and `verify_outputs_against_manifest()` so locked input hashes stay fixed while generated output digests are tracked in `results/manifest.json`.
+- **`templates/` *(Report Markdown Templates)***
+  - `string.Template` Markdown files (`dataset_audit.md.tpl`, `error_analysis_section.md.tpl`, `error_analysis.md.tpl`, `evaluation_report.md.tpl`, `comparison_report.md.tpl`) populated dynamically from computed statistics without hard-coded report numbers.
 - **`audit_datasets.py` *(Phase 2 — Implemented)***
   - Organized into six self-documented sections: (1) Dataset Loading, (2) Data Quality Analysis, (3) Model Tag Analysis, (4) Vocabulary Comparison, (5) File Integrity, and (6) Report Generation.
   - Performs a strictly read-only inspection of `data/job-descriptions-tagged.csv` and `data/skill-list.csv`, verifying line-ending-normalized SHA-256 hashes before and after execution and refusing to overwrite outputs if integrity fails.

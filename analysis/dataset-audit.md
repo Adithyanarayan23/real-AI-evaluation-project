@@ -24,20 +24,20 @@
 - **Missing or blank values per column:** `jd_id`=0, `title`=0, `company`=0, `description`=0, `model_tags`=0
 - **Malformed or unusually short descriptions:** `0`
 - **Description length:** `253–316` chars (mean `284.96`); `40–52` words (mean `48.02`)
-- **Role & company coverage:** `10` internship titles (5 JDs each) across `10` companies (2–9 JDs each)
-- **Recurring prose clauses across all 50 JDs:**
-  - Primary skill clauses (50/50 JDs): `"You will use"` (19), `"We need someone who knows"` (14), `"Required:"` (10), `"You must be comfortable with"` (7)
-  - Optional/bonus skill clauses (50/50 JDs): `"Bonus if you have used"` (20), `"Nice to have:"` (15), `"is a plus, not a must."` (15)
+- **Role & company coverage:** `10` internship titles across `10` companies
+- **Recurring prose clauses across all `50` JDs:**
+  - Primary skill clauses: `"You will use"` (19), `"We need someone who knows"` (14), `"Required:"` (10), `"You must be comfortable with"` (7)
+  - Optional/bonus skill clauses: `"Bonus if you have used"` (20), `"Nice to have:"` (15), `"is a plus, not a must."` (15)
   - Shared sentence `"Good communication matters in this team."` in `50/50` JDs
 
 ## 3. Model Tag Analysis (`model_tags`)
-- **Delimiter consistency:** `True` (strictly `; `-separated; `0` delimiter issues; `0` within-JD duplicate tags)
+- **Delimiter consistency:** `True` (`0` delimiter issues; `0` within-JD duplicate tags)
 - **Tag totals:** `200` total predicted tag instances across `61` unique tag strings
 - **Predicted tags per JD:** min `1` (JD010), max `7` (JD011), mean `4.00`, median `4.0`
 - **Distribution (`tag_count: jd_count`):** `1` tags=1 JDs, `2` tags=5 JDs, `3` tags=14 JDs, `4` tags=12 JDs, `5` tags=10 JDs, `6` tags=7 JDs, `7` tags=1 JDs
 - **Formatting checks:** `0` extra-space tags, `0` lowercase-initial tags, `0` case collisions; punctuated tags: `Node.js`
 
-### Tag Frequencies (All 61 Unique Predicted Strings)
+### Tag Frequencies (All `61` Unique Predicted Strings)
 | Count | Unique Strings | Predicted Tags |
 | ---: | ---: | :--- |
 | 10 | 1 | `Python` |
@@ -63,17 +63,17 @@
 ## 4. Approved Skill List Audit (`skill-list.csv`)
 - **Approved skill column:** `skill` | **Total skills:** `54` (`54` unique)
 - **Duplicates, blanks & spacing:** `0` exact duplicates, `0` case-insensitive duplicates, `0` blanks, `0` spacing anomalies
-- **Ordering & conventions:** ASCII-sorted = `True`; punctuated skills: `C++`, `Node.js`; British spelling: `Financial Modelling`; lexical neighbor pairs: `Copy Editing / Copywriting`, `Email Marketing / Social Media Marketing`, `Research / User Research`; no generic soft-skill labels (only `Written English`)
-- **Approved skills never appearing verbatim in any JD description (9):** `AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`
+- **Ordering & conventions:** ASCII-sorted = `True`; punctuated skills: `C++`, `Node.js`; British spelling: `Financial Modelling`; lexical neighbor pairs: `Copy Editing / Copywriting`, `Email Marketing / Social Media Marketing`, `Research / User Research`
+- **Approved skills never appearing verbatim in any JD description (`9`):** `AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`
 
 ## 5. Vocabulary Comparison (`model_tags` vs. `skill-list.csv`)
-| Comparison Category | Unique Strings | Tag Instances | Share of 200 Instances |
+| Comparison Category | Unique Strings | Tag Instances | Share of `200` Instances |
 | :--- | ---: | ---: | ---: |
 | Exact taxonomy matches | 48 | 166 | 83.0% |
 | Non-exact predicted strings | 13 | 34 | 17.0% |
 | Approved skills never predicted | 6 | 0 | — |
 
-### 5.1 Non-Exact Predicted Tags With Alias / Spelling Candidates (8 Strings, 18 Instances)
+### 5.1 Non-Exact Predicted Tags With Alias / Spelling Candidates (`8` Strings, `18` Instances)
 | Predicted Tag | Count | JDs | Candidate Approved Skill | Relationship |
 | :--- | ---: | :--- | :--- | :--- |
 | `API` | 1 | `JD023` | `REST APIs` | shortened form / token subset |
@@ -85,7 +85,7 @@
 | `Postgres` | 1 | `JD033` | `PostgreSQL` | shortened form / token subset |
 | `Social Media` | 1 | `JD045` | `Social Media Marketing` | shortened form / token subset |
 
-### 5.2 Out-of-Vocabulary Soft-Skill Tags With No Lexical Match (5 Strings, 16 Instances)
+### 5.2 Out-of-Vocabulary Soft-Skill Tags With No Lexical Match (`5` Strings, `16` Instances)
 | Predicted Tag | Count | JDs | Preliminary Observation |
 | :--- | ---: | :--- | :--- |
 | `Communication` | 2 | `JD023`, `JD031` | Out-of-list soft skill / competency |
@@ -94,7 +94,7 @@
 | `Teamwork` | 3 | `JD001`, `JD019`, `JD039` | Out-of-list soft skill / competency |
 | `Time Management` | 1 | `JD008` | Out-of-list soft skill / competency |
 
-### 5.3 Approved Skills Not Observed Among Predictions (6 Skills)
+### 5.3 Approved Skills Not Observed Among Predictions (`6` Skills)
 | Approved Skill | Predicted Count | Verbatim JD Mentions | Preliminary Note |
 | :--- | ---: | ---: | :--- |
 | `AWS` | 0 | 0 | Not an automatic false negative; requires per-JD check |
@@ -105,6 +105,6 @@
 | `R` | 0 | 0 | Not an automatic false negative; requires per-JD check |
 
 ## 6. Limitations & Dataset Readiness Conclusion
-1. **Audit Scope Limitation:** String matching measures taxonomy alignment only, not factual correctness for individual job descriptions. Non-exact matches are not automatically errors, and unpredicted skills are not automatically false negatives.
-2. **Questions Deferred to Phase 3 Methodology:** Labeling guidelines must explicitly define (a) how optional/bonus skills (`Bonus`, `Nice to have`, `plus, not a must`) are treated relative to required skills, and (b) how strict exact-match scoring vs. alias-normalized scoring is reported.
-3. **Readiness Conclusion:** Both `data/job-descriptions-tagged.csv` (50 valid, unique records) and `data/skill-list.csv` (54 unique canonical skills) are clean, intact, and **ready for Phase 3 (Evaluation Methodology & Ground-Truth Labeling)**.
+1. **Audit Scope Limitation:** String matching measures taxonomy alignment only, not factual correctness for individual job descriptions.
+2. **Questions Deferred to Phase 3 Methodology:** Labeling guidelines define how optional/bonus skills are treated relative to required skills and how strict exact-match scoring vs. alias-normalized scoring is reported.
+3. **Readiness Conclusion:** Both `data/job-descriptions-tagged.csv` (`50` valid, unique records) and `data/skill-list.csv` (`54` unique canonical skills) are clean, intact, and ready for evaluation.

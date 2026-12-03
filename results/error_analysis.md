@@ -6,91 +6,82 @@
 
 ## 1. Error Distribution Overview
 
-Across all 50 job descriptions under the locked Phase 3 normalized evaluation policy (`TP = 170`, `FP = 30`, `FN = 58`), the model produces **`88` total error instances** (`30` False Positives and `58` False Negatives). Every error maps cleanly into one of **three mutually exclusive mechanistic failure patterns**:
+Across all `50` job descriptions under the locked Phase 3 normalized evaluation policy (`TP = 170`, `FP = 30`, `FN = 58`), the model produces **`88` total error instances** (`30` False Positives and `58` False Negatives). Every error maps into one of **three mutually exclusive failure patterns**:
 
 | Pattern ID | Error Pattern | Error Instances | Breakdown (FP / FN) | Share of All 88 Errors | Affected JDs |
 | :--- | :--- | ---: | :--- | ---: | ---: |
-| **Pattern 1** | Skill Under-Extraction (List Truncation & Optional-Clause Dropping) | `56` | `0` FP / `56` FN | `63.64%` | `38 / 50` |
-| **Pattern 2** | Unconstrained Vocabulary Generation (Soft Skills & Non-Canonical Drift) | `20` | `18` FP / `2` FN | `22.73%` | `17 / 50` |
-| **Pattern 3** | Employer-Name / Industry Context Leakage (Hallucinated In-Taxonomy Skills) | `12` | `12` FP / `0` FN | `13.64%` | `12 / 50` |
+| **Pattern 1** | Skill Under-Extraction (Multi-Skill List Truncation & Optional-Clause Dropping) | `56` | `0` FP / `56` FN | `63.64%` | `38 / 50` |
+| **Pattern 2** | Unconstrained Vocabulary Generation (Out-of-Taxonomy Soft Skills & Non-Canonical Drift) | `20` | `18` FP / `2` FN | `22.73%` | `17 / 50` |
+| **Pattern 3** | Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills) | `12` | `12` FP / `0` FN | `13.64%` | `12 / 50` |
 | **Total** | **All Primary Evaluation Errors** | **`88`** | **`30` FP / `58` FN** | **`100.00%`** | **`46 / 50`** |
 
-*(Note: In Strict Raw-String evaluation without alias normalization, `16` additional predictions across `15` JDs—`Excel` [5], `Financial Modeling` [4], `Node` [4], `JS` [1], `ML` [1], `Postgres` [1]—fail exact string matching, adding 16 FPs and 16 FNs and lowering Micro-F1 from `0.7944` to `0.7196`.)*
+*(Note: In Strict Raw-String evaluation without alias normalization, `16` additional predictions across `15` JDs—`Excel` [5], `Financial Modeling` [4], `Node` [4], `JS` [1], `ML` [1], `Postgres` [1]—fail exact string matching, adding `16` FPs and `16` FNs and lowering Micro-F1 from `0.7944` to `0.7196`.)*
 
 ---
 
 ## 2. Detailed Breakdown of the Three Error Patterns
 
 ### Pattern 1 — Skill Under-Extraction: Multi-Skill List Truncation & Optional-Clause Dropping
-- **Magnitude:** **`56` error instances** (`0` FP, `56` FN) — **`63.64%` of all model errors** and **`96.55%` of all False Negatives**, affecting **`38` of 50 JDs**.
-- **Why it occurs:** Single-pass flat tag generation suffers from two extraction omissions:
-  1. **Hedged / Optional Clause Dropping (`30` FNs; Optional-Skill Recall = `40.00%`):** The model omits `60.0%` (`30 / 50`) of explicitly stated preferred/bonus skills. Omission is sharpest on hedged phrasing `"... is a plus, not a must."` (`11 / 15 = 73.3%` missed; recall `26.67%`), where the partial negation `"not a must"` causes the model to discard desirable skills, alongside `"Bonus if you have used ..."` (`11 / 20 = 55.0%` missed) and `"Nice to have: ..."` (`8 / 15 = 53.3%` missed).
-  2. **Coordinated Required-List Truncation (`25` FNs) & Implicit Duty Miss (`1` FN):** When a sentence lists 3–5 required skills, the model frequently stops early after 1–3 tags (missing `25` explicit required skills across `21` JDs), and on `JD024` it misses `Content Writing` entailed by `"You will write guides and product pages."`
-- **Concrete JD Examples:**
-  - **`JD010` (`HR Intern`, Tarang Media):** JD states `"You will use Recruiting, Interviewing and HR Operations every day. Microsoft Excel is a plus, not a must."` Model predicts only `Recruiting`, missing required `Interviewing` and `HR Operations` plus optional `Microsoft Excel` (`3` FNs; JD Recall = `0.2500`).
-  - **`JD043` (`Backend Developer Intern`, Pebble Health):** JD states `"Required: REST APIs, PostgreSQL and Node.js. Nice to have: Git."` Model predicts `Node; Git`, capturing optional `Git` and required `Node.js` (via alias) while dropping required `REST APIs` and `PostgreSQL` (`2` FNs; JD Recall = `0.5000`).
-  - **`JD001` (`Data Analyst Intern`, Kite Learning):** JD states `"Data Cleaning is a plus, not a must."` Model predicts `Statistics; Microsoft Excel; Teamwork; Python`, dropping optional `Data Cleaning` (`1` FN).
-- **Performance Impact:** Directly caps corpus Micro-Recall at `0.7456` (`74.56%`). In the student-matching product, missing `56` valid job skills hides relevant internship opportunities from qualified students who hold those exact skills.
+- **Magnitude:** **`56` error instances** (`0` FP, `56` FN) — **`63.64%` of all model errors** and **`96.55%` of all False Negatives**, affecting **`38` of `50` JDs**.
+- **Observed Mechanism (Hypothesis):** Single-pass flat tag generation is consistent with two extraction omissions (confirming the exact generation dynamics would require prompt/decoding ablations on the original model):
+  1. **Hedged / Optional Clause Dropping (`30` FNs; Optional-Skill Recall = `40.00%`):** The model omits `60.0%` (`30 / 50`) of explicitly stated preferred/bonus skills: `"is a plus, not a must"` (`11/15 = 73.3%` missed); `"Bonus if you have used"` (`11/20 = 55.0%` missed); `"Nice to have"` (`8/15 = 53.3%` missed).
+  2. **Coordinated Required-List Truncation (`25` FNs across `20` JDs) & Implicit Duty Miss (`1` FN):** Multi-skill required sentences frequently lose trailing skills, alongside `1` functional-entailment miss (`JD024` (`Content Writing`)).
+- **Data-Derived JD Examples:**
+  - **`JD010` (`HR Intern`, Tarang Media):** Predicted `Recruiting`; missed `HR Operations` (required), `Interviewing` (required), `Microsoft Excel` (optional) (`3` FN).
+  - **`JD027` (`Finance Intern`, Tarang Media):** Predicted `Problem Solving; Tally; Financial Modeling`; missed `Accounting` (required), `GST` (required), `Microsoft Excel` (optional) (`3` FN).
+  - **`JD002` (`Frontend Developer Intern`, Orbit Logistics):** Predicted `TypeScript; JavaScript; CSS`; missed `HTML` (optional), `React` (required) (`2` FN).
+- **Performance Impact:** Caps corpus Micro-Recall at `0.7456` (`74.56%`). Missing `56` valid job skills hides relevant opportunities from students holding those skills.
 
 ---
 
 ### Pattern 2 — Unconstrained Vocabulary Generation: Out-of-Taxonomy Soft Skills & Non-Canonical Drift
-- **Magnitude:** **`20` primary error instances** (`18` FP, `2` paired FN) — **`22.73%` of all primary errors** and **`60.00%` of all False Positives**, affecting **`17` of 50 JDs** (plus `16` raw-string alias mismatches rescued by normalization).
-- **Why it occurs:** Instead of selecting strictly from `data/skill-list.csv`, the model generates unconstrained free-text phrases from general pretraining:
-  1. **Generic Soft Skills (`16` FPs):** Emits `Leadership` (`7x`), `Teamwork` (`3x`), `Problem Solving` (`3x`), `Communication` (`2x`, triggered by the universal `"Good communication matters in this team."` boilerplate), and `Time Management` (`1x`), none of which exist in the 54-skill platform taxonomy.
-  2. **Overly Broad Truncated Labels (`2` FPs + `2` FNs):** Emits bare `API` instead of `REST APIs` (`JD023`) and bare `Social Media` instead of `Social Media Marketing` (`JD045`), simultaneously incurring 1 FP and 1 FN on each JD.
-  3. **Unnormalized Alias Drift (`16` instances rescued in Primary View):** Emits `Excel` (`5x`), `Financial Modeling` (`4x`), `Node` (`4x`), `JS` (`1x`), `ML` (`1x`), and `Postgres` (`1x`) instead of canonical taxonomy strings.
-- **Concrete JD Examples:**
-  - **`JD023` (`Backend Developer Intern`, Pebble Health):** JD states `"We need someone who knows Python, Docker, Node.js and REST APIs. ... Good communication matters in this team."` Model predicts `Node; Docker; API; Python; PostgreSQL; Communication` — emitting out-of-taxonomy `Communication` (`1` FP from boilerplate) and over-broad `API` (`1` FP + `1` paired FN for `REST APIs`), plus unnormalized `Node`.
-  - **`JD045` (`Marketing Intern`, Pebble Health):** JD states `"You will use Copywriting, Email Marketing and Social Media Marketing every day."` Model predicts `Email Marketing; Social Media` — truncating `Social Media Marketing` into non-taxonomy `Social Media` (`1` FP + `1` paired FN).
-  - **`JD003` (`Backend Developer Intern`, Vayu Mobility):** JD lists technical backend requirements with no leadership duties; model injects `Leadership` (`1` FP).
-- **Performance Impact:** Accounts for `60.0%` of all False Positives (`18 / 30`), reducing Micro-Precision by `~9` percentage points, and without post-hoc alias normalization reduces Strict Raw-String F1 by another `7.48` percentage points (`0.7944 -> 0.7196`).
+- **Magnitude:** **`20` primary error instances** (`18` FP, `2` paired FN) — **`22.73%` of all primary errors** and **`60.00%` of all False Positives**, affecting **`17` of `50` JDs** (plus `16` raw-string alias mismatches rescued by normalization).
+- **Observed Mechanism (Hypothesis):** Predictions include free-text terms outside `data/skill-list.csv`, consistent with unconstrained decoding without a closed vocabulary allowlist:
+  1. **Generic Out-of-Taxonomy Labels (`16` FPs):** Emits `Leadership` (`7x`), `Problem Solving` (`3x`), `Teamwork` (`3x`), `Communication` (`2x`), `Time Management` (`1x`), none of which exist in the `54`-skill taxonomy.
+  2. **Overly Broad Truncated Labels (`2` FPs + `2` FNs):** `API` instead of `REST APIs` (`JD023`); `Social Media` instead of `Social Media Marketing` (`JD045`).
+  3. **Unnormalized Alias Drift (`16` instances rescued in Primary View):** Emits `Excel` [5], `Financial Modeling` [4], `Node` [4], `JS` [1], `ML` [1], `Postgres` [1] instead of canonical taxonomy strings.
+- **Data-Derived JD Examples:**
+  - **`JD023` (`Backend Developer Intern`, Pebble Health):** Predicted `Node; Docker; API; Python; PostgreSQL; Communication` -> `API` (FP), `Communication` (FP), missed `REST APIs` (paired FN).
+  - **`JD045` (`Marketing Intern`, Pebble Health):** Predicted `Email Marketing; Social Media` -> `Social Media` (FP), missed `Social Media Marketing` (paired FN).
+  - **`JD001` (`Data Analyst Intern`, Kite Learning):** Predicted `Statistics; Microsoft Excel; Teamwork; Python` -> `Teamwork` (FP).
+- **Performance Impact:** Accounts for `60.00%` of all False Positives (`18 / 30`), and without post-hoc alias normalization reduces Strict Raw-String F1 by `7.48` percentage points (`0.7944 -> 0.7196`).
 
 ---
 
-### Pattern 3 — Employer-Name / Industry Context Leakage (Hallucinated In-Taxonomy Skills)
-- **Magnitude:** **`12` error instances** (`12` FP, `0` FN) — **`13.64%` of all primary errors**, **`40.00%` of all False Positives**, and **`100.0%` of all in-taxonomy False Positives**, affecting **`12` of 50 JDs**.
-- **Why it occurs:** When formatting the prompt input, passing the employer's company name (`Orbit Logistics`, `Lumen Cloud Systems`, `Kosha Fintech`, `Nimbus AI Labs`) causes the LLM to associate the company's industry vertical with stereotypical enterprise tools in its weights, hallucinating valid taxonomy skills that have zero textual basis in the role description:
-  - `Orbit Logistics` → `SAP` (`4` FPs: `JD004`, `JD040`, `JD044`, `JD047`)
-  - `Lumen Cloud Systems` → `Kubernetes` (`3` FPs: `JD007`, `JD012`, `JD025`)
-  - `Kosha Fintech` → `Blockchain` (`3` FPs: `JD018`, `JD030`, `JD035`)
-  - `Nimbus AI Labs` → `Machine Learning` (`2` FPs: `JD005`, `JD041`)
-- **Concrete JD Examples:**
-  - **`JD007` (`Finance Intern`, Lumen Cloud Systems):** JD states `"You will help close the books each month. We need someone who knows Financial Modelling, Microsoft Excel, Accounting and GST. Bonus if you have used Tally."` Model predicts `Kubernetes` (`1` FP) purely from `"Lumen Cloud Systems"`.
-  - **`JD030` (`HR Intern`, Kosha Fintech):** JD states `"Required: Microsoft Excel, HR Operations and Recruiting. Interviewing is a plus, not a must."` Model predicts `Blockchain` (`1` FP) purely from `"Kosha Fintech"`.
-  - **`JD004` (`Content Writer Intern`, Orbit Logistics) & `JD005` (`Marketing Intern`, Nimbus AI Labs):** Model predicts `SAP` on a Content Writer role (`JD004`) and `Machine Learning` on a Marketing role (`JD005`) solely due to company names.
-- **Performance Impact:** Particularly harmful to student job-matching trust: unlike out-of-taxonomy soft skills (which could be filtered by a simple allowlist), `SAP`, `Kubernetes`, `Blockchain`, and `Machine Learning` **are valid entries in `skill-list.csv`**, meaning an allowlist filter cannot catch them—they actively route engineering/cloud/ML students to unrelated HR, Finance, Content Writing, and Marketing internships.
+### Pattern 3 — Candidate Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills)
+- **Magnitude:** **`12` error instances** (`12` FP, `0` FN) — **`13.64%` of all primary errors**, **`40.00%` of all False Positives**, and **`100.0%` of all in-taxonomy False Positives**, affecting **`12` of `50` JDs**.
+- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster by `(company, skill)` pair. This pattern is **consistent with company-name leakage; testing this causally would require an ablation that removes or swaps the `company` field** when running the baseline model. Recurring pairs (`>= 2` occurrences) derived from the data:
+  - `Orbit Logistics` -> `SAP` (`4` FPs: `JD004`, `JD040`, `JD044`, `JD047`)
+  - `Kosha Fintech` -> `Blockchain` (`3` FPs: `JD018`, `JD030`, `JD035`)
+  - `Lumen Cloud Systems` -> `Kubernetes` (`3` FPs: `JD007`, `JD012`, `JD025`)
+  - `Nimbus AI Labs` -> `Machine Learning` (`2` FPs: `JD005`, `JD041`)
+- **Data-Derived JD Examples:**
+  - **`JD004` (`Content Writer Intern`, Orbit Logistics):** Predicted unsupported in-taxonomy tag `SAP` (`1` FP; absent from description).
+  - **`JD005` (`Marketing Intern`, Nimbus AI Labs):** Predicted unsupported in-taxonomy tag `Machine Learning` (`1` FP; absent from description).
+  - **`JD007` (`Finance Intern`, Lumen Cloud Systems):** Predicted unsupported in-taxonomy tag `Kubernetes` (`1` FP; absent from description).
+- **Performance Impact:** Because these predicted tags belong to `skill-list.csv`, an allowlist filter alone cannot catch them without checking textual support in the job description.
 
 ---
 
 ## 3. Single Proposed Evidence-Based Improvement
 
 ### Target Problem
-**Pattern 1 — Skill Under-Extraction (`56 / 88 = 63.64%` of all primary errors; Micro-Recall = `0.7456`; Optional-Skill Recall = `0.4000`, and `0.2667` on `"is a plus, not a must"` clauses, alongside `25` dropped explicit required skills).**
+**Pattern 1 — Skill Under-Extraction (`56 / 88 = 63.64%` of all primary errors; Micro-Recall = `0.7456`; Optional-Skill Recall = `0.4000`, alongside `25` dropped explicit required skills).**
 
 ### Proposed Change: Clause-Grounded Two-Tier Structured Extraction (`required_skills` + `optional_skills`)
-Replace single-pass flat semicolon tag generation with a **structured JSON extraction schema** that separates skill extraction into two explicit arrays—`required_skills` and `optional_skills`—where each item must cite its verbatim supporting clause from the job description (`{"skill": "<enum from skill-list.csv>", "tier": "required" | "optional", "evidence_clause": "<verbatim sentence>"}`), before deterministically unioning `required_skills ∪ optional_skills` into the job's canonical tag set:
-1. Explicitly instruct the model to scan every requirement clause sequentially and extract **every** skill in coordinated lists (`X, Y, Z and W`) into `required_skills`.
-2. Explicitly instruct the model that preferred/hedged clauses (`"Bonus if you have used ..."`, `"Nice to have: ..."`, and `"... is a plus, not a must."`) **must** be extracted into `optional_skills` rather than discarded.
-
-*(Note: Not implemented in this phase per Phase 5 scope boundaries.)*
+Replace flat semicolon tag generation with a **structured JSON extraction schema** that separates extraction into `required_skills` and `optional_skills`, requiring each item to cite a verbatim supporting clause from the job description before unioning `required_skills ∪ optional_skills`:
+1. Scan every requirement clause sequentially and extract all skills in coordinated lists into `required_skills`.
+2. Route preferred/hedged clauses (`Bonus`, `Nice to have`, `is a plus, not a must`) into `optional_skills` instead of dropping them.
 
 ### Why This Change Should Help
-- **Eliminates optional/hedged ambiguity:** Giving `"Bonus"`, `"Nice to have"`, and `"plus, not a must"` skills a dedicated `optional_skills` slot removes the implicit binary threshold that currently causes the model to drop `60.0%` of optional skills (`73.3%` on `"not a must"`).
-- **Prevents early stopping on multi-skill lists:** Requiring `evidence_clause` alignment per extracted item forces exhaustive enumeration across 4–5 item requirement lists (directly addressing multi-skill truncations like `JD010`, `JD027`, `JD043`, and `JD049`).
+- **Addresses optional/hedged omissions:** Dedicated `optional_skills` slots target the `60.0%` (`30 / 50`) optional-skill miss rate.
+- **Addresses multi-skill list omissions:** Per-clause evidence grounding targets the `25` explicit required-skill omissions across `20` JDs (`JD002`, `JD003`, `JD008`, `JD009`).
 
 ### Potential Trade-Offs
-1. **Over-extraction / Precision sensitivity:** Prompting for exhaustive recall across both required and optional clauses could tempt the model to extract generic task nouns (`"APIs"` in `JD013`) or boilerplate (`"communication"`) if enum/evidence constraints are loosely followed.
-2. **Higher output token budget & latency:** Emitting structured JSON objects with evidence spans uses ~2.5x more output tokens than a 4-tag semicolon string, modestly increasing cost/latency during job-ingestion batch runs.
-3. **Downstream ranking calibration:** Recovering optional skills increases average tags per JD toward the gold mean (`4.56` vs. current `4.00`); if downstream student matching weights all flat tags identically, optional skills should ideally carry lower match weight than required skills using the preserved `tier` field.
+1. **Over-extraction risk:** Exhaustive recall prompts can extract generic nouns unless constrained by closed-taxonomy validation.
+2. **Higher output token budget:** Structured JSON with evidence clauses uses more output tokens than a flat tag string.
+3. **Downstream tier weighting:** Recovering optional skills raises average tags per JD toward the gold mean (`4.56` vs. baseline `4.00`); downstream rankers should weight `optional_skills` below `required_skills`.
 
-### Concrete Evaluation Test
-1. Construct a **held-out 50-JD benchmark** stratified across the same 10 internship tracks (5 JDs per track) and annotated model-blind under the locked Phase 3 rubric, while retaining the current 50-JD dataset (`JD001`–`JD050`) as a development regression check.
-2. Run an **offline A/B evaluation** on the same base LLM at `temperature = 0`:
-   - **Control (A):** Existing flat semicolon-tag prompt + locked Phase 3 normalization.
-   - **Treatment (B):** Proposed Two-Tier Clause-Grounded JSON prompt + identical Phase 3 normalization (`src/evaluate_model.py`).
-
-### Measurable Success Criteria
-- **Primary Metric:** Corpus **Micro-F1** improves by **≥ +6.0 percentage points** (from `0.7944` baseline to **≥ `0.8550`**), driven by **Micro-Recall** rising from `0.7456` to **≥ `0.8800`**.
-- **Sub-Metric Targets:** **Optional-Skill Recall** increases from `0.4000` to **≥ `0.8000`**, and **Required-Skill Recall** increases from `0.8427` to **≥ `0.9200`**.
-- **Precision Guardrail:** Corpus **Micro-Precision** does not regress by more than `1.0` percentage point (remains **≥ `0.8400`** vs. `0.8500` baseline).
+### Concrete Evaluation Test & Target Criteria
+1. Evaluate on a **held-out benchmark** of unseen or reworded JDs annotated model-blind under the locked rubric, comparing Control (flat tags) vs. Treatment (two-tier clause-grounded JSON) at `temperature = 0`.
+2. **Targets:** Micro-F1 >= `0.8550` (vs. `0.7944` baseline), Micro-Recall >= `0.8800` (vs. `0.7456`), Optional-Skill Recall >= `0.8000` (vs. `0.4000`), Required-Skill Recall >= `0.9200` (vs. `0.8427`), and Micro-Precision >= `0.8400` (vs. `0.8500`).

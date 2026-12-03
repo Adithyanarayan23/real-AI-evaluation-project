@@ -13,9 +13,9 @@
 - **Primary Failure Patterns (`88` Total Primary Errors):**
   1. **Skill Under-Extraction & Optional-Clause Dropping (`56 / 88` errors = `63.64%`):** Dropped `60.0%` (`30 / 50`) of optional/preferred skills (`73.3%` dropped when phrased as `"... is a plus, not a must."`) and truncated `25` explicit required skills in multi-skill lists (`+1` implicit duty skill).
   2. **Unconstrained Vocabulary & Non-Canonical Tags (`20 / 88` errors = `22.73%`):** Emitted `16` out-of-taxonomy soft skills (`Leadership`, `Teamwork`, `Problem Solving`, `Communication`, `Time Management`) and `2` overly broad truncated tags (`API`, `Social Media` — each causing `1` FP + `1` paired FN), plus `16` raw alias variants rescued by normalization.
-  3. **Employer / Industry Context Leakage (`12 / 88` errors = `13.64%`; `100%` of in-taxonomy FPs):** Hallucinated canonical tech skills (`SAP`, `Kubernetes`, `Blockchain`, `Machine Learning`) purely from employer company names (`Orbit Logistics`, `Lumen Cloud Systems`, `Kosha Fintech`, `Nimbus AI Labs`).
-- **Improvement Approach & Candidate Performance:** In an isolated experiment (`experiments/phase6_candidate/`), we implemented a **deterministic offline Clause-Grounded Two-Tier Extractor** (`required_skills` + `optional_skills` with clause-modality classification, company-header exclusion, closed-taxonomy longest-span matching, and output validation). On the `JD001`–`JD050` regression benchmark, errors fell from `88` to `1` (**Micro-Precision = `1.0000`**, **Micro-Recall = `0.9956`**, **Micro-F1 = `0.9978`**, **Optional Recall = `1.0000`**, **Exact-Set Match = `49 / 50 = 98.00%`**), missing only `1` implicit functional entailment (`Content Writing` on `JD024`).
-- **Key Caveats:** The candidate is a **deterministic rule-and-taxonomy proof of concept** (not a live LLM inference run) evaluated on the **same 50-JD development corpus** whose error structure informed its design, and `227 / 228` gold skills in this synthetic dataset appear verbatim in clean template sentences. The `0.9978` F1 score confirms structural error elimination on this benchmark, **not** generalization to noisy real-world job postings.
+  3. **Candidate Employer / Industry Context Leakage (`12 / 88` errors = `13.64%`; `100%` of in-taxonomy FPs):** Unsupported canonical tech skills (`SAP`, `Kubernetes`, `Blockchain`, `Machine Learning`) cluster exclusively by employer company name (`Orbit Logistics`, `Lumen Cloud Systems`, `Kosha Fintech`, `Nimbus AI Labs`), consistent with employer-name leakage (testing causation would require a company-removal ablation).
+- **Improvement Approach & Candidate Performance:** In an isolated experiment (`experiments/phase6_candidate/`), we implemented a **deterministic offline Clause-Grounded Two-Tier Extractor** (`required_skills` + `optional_skills` with word-boundary clause-modality regexes, company-scaffolding removal, context-guarded longest-span taxonomy matching, and output validation). On the `JD001`–`JD050` in-sample benchmark, errors fell from `88` to `1` both with `dataset_specific_rules` **OFF** (primary) and **ON** (**Micro-Precision = `1.0000`**, **Micro-Recall = `0.9956`**, **Micro-F1 = `0.9978`**, **Optional Recall = `1.0000`**, **Exact-Set Match = `49 / 50 = 98.00%`**; `2 / 227` vs. `0 / 227` internal tier mismatches on `JD029`, `JD038`), missing only `1` implicit functional entailment (`Content Writing` on `JD024`).
+- **Known Limitations:** The benchmark is **in-sample and template-derived** (`227 / 228` gold skills appear verbatim in structured clauses), the candidate is a **regex proof of concept (not an LLM)**, and **causal explanations for the baseline's errors are hypotheses** rather than proven ablations. The `0.9978` F1 score is **not** evidence of generalization to real-world job postings.
 
 ---
 
@@ -74,8 +74,8 @@ Every single baseline error (`30` FPs + `58` FNs = `88` instances; full log in [
   - `JD045` (*Marketing Intern, Pebble Health*): Truncates `Social Media Marketing` into `Social Media` (`1` FP + `1` FN) while also dropping `Copywriting` and `Canva`.
 - **Impact:** Accounts for `60.0%` of all False Positives and causes a `-7.48 pp` F1 drop if downstream systems match raw strings without normalization.
 
-### Pattern 3 — Employer / Industry Context Leakage (`12 / 88` Errors = `13.64%`; `12` FP, `0` FN across `12` JDs)
-- **Mechanism:** Passing `company` in the model input causes company-name priors to leak stereotypical industry tools onto unrelated roles—accounting for **`100%` of all in-taxonomy False Positives**:
+### Pattern 3 — Candidate Employer / Industry Context Leakage (`12 / 88` Errors = `13.64%`; `12` FP, `0` FN across `12` JDs)
+- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster exclusively by `(company, skill)` pair—consistent with company-name leakage, though confirming causation would require re-running the baseline model with the `company` field hidden—accounting for **`100%` of all in-taxonomy False Positives**:
   - `Orbit Logistics` → `SAP` (`JD004` Content Writer, `JD040` HR, `JD044` Content Writer, `JD047` Finance)
   - `Lumen Cloud Systems` → `Kubernetes` (`JD007` Finance, `JD012` Frontend, `JD025` Marketing)
   - `Kosha Fintech` → `Blockchain` (`JD018` ML, `JD030` HR, `JD035` Marketing)
@@ -90,48 +90,48 @@ To target Pattern 1 (`63.64%` of errors) without corrupting the locked baseline,
 
 > **Transparency Note:** Because no external LLM API credentials or baseline model weights exist in this offline workspace, the Phase 6 candidate is implemented and executed as a **deterministic rule-and-taxonomy NLP proof of concept** (`offline_deterministic_clause_extractor`), accompanied by a reference LLM structured-output prompt specification in `candidate_config.json` for future live model testing.
 
-1. **Input Isolation & Clause Processing:** Reads only `jd_id` and `description` (`company` is excluded), segments `description` into individual sentences, and filters out opening role/company announcement headers (`"Join X as a Y..."`, `"X is hiring/needs a Y..."`), stipend lines, and team boilerplate (`"Good communication matters in this team."`).
-2. **Required vs. Optional Modality Classification:** Classifies each active clause as `optional` when optionality cues appear (`Nice to have`, `Bonus`, `is a plus`, `preferred`, `optional`, `good to have`)—unless negated without a positive optional cue—and `required` otherwise, preserving tier metadata on every extracted skill.
-3. **Closed-Taxonomy Longest-Span Matching & Alias Normalization:** Compiles whole-token regex patterns exclusively from the `54` canonical skills (`data/skill-list.csv`) and `6` locked aliases (`evaluation/normalization-map.json`), ordered longest-span-first with non-overlapping span consumption so multi-skill lists are enumerated completely and multi-word skills (`User Research`, `Social Media Marketing`) never fragment.
-4. **Evidence Grounding & Output Validation (`validate_structured_prediction`):** Every extracted item retains its exact verbatim `evidence_clause` from `description` and passes a schema/taxonomy validator (`50 / 50` JDs `VALID`; malformed records, ungrounded quotes, or out-of-taxonomy strings are rejected cleanly without silent fuzzy repair).
+1. **Input Isolation, Header Scaffolding & Title Extraction:** Reads `jd_id`, `title`, and `description` (`company` is excluded). Skills in `title` or remaining after stripping opening company/announcement scaffolding (`"Join X as..."`, `"X is hiring/needs..."`) are extracted with `tier="required"` and `basis="title"`. Start-anchored regexes exclude metadata lines (`Stipend:`) and generic soft-skill team boilerplate without hard-coding exact dataset sentences (template-specific rules live in `dataset_specific_rules`, which is `OFF` by default).
+2. **Word-Boundary Modality Classification & Sub-Clause Splitting:** Splits sentences on `;`, `,`, or `but` when followed by an optional or negation cue, classifying active segments via whole-phrase word-boundary regexes (`optional` on cues like `Nice to have`, `Bonus`, `is a plus`, `preferred`; `excluded_negated` on pure negations like `No prior experience`; `required` otherwise).
+3. **Context-Guarded Longest-Span Matching & Plural Handling:** Matches canonical skills, singular/plural variants (`REST API` / `REST APIs`), collocations (`postgres sql` → `PostgreSQL`), and case-insensitive aliases longest-span-first, while guarding ambiguous short tokens (`Excel`, `R`, `ML`, `JS`, `Node`, `Git`) against verb or `&`-compound collisions (`"excel at"`, `"R&D"`).
+4. **Evidence Grounding & Output Validation (`validate_structured_prediction`):** Every extracted item retains its verbatim `evidence_clause` and `matched_text` and passes schema/taxonomy validation (`50 / 50` JDs `VALID`), verified by `experiments/phase6_candidate/test_extractor.py`.
 
 ---
 
 ## 6. Baseline vs. Candidate Comparison
 
-| Metric | Baseline (Normalized) | Candidate (Normalized) | Net Change | Baseline (Strict Raw) | Candidate (Strict Raw) |
+| Metric | Baseline (Normalized) | Candidate — General (`OFF`) | Candidate — Dataset Rules (`ON`) | Net Change (General − Baseline) | Baseline (Strict Raw) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **True Positives (`TP`)** | `170` | **`227`** | `+57` | `154` | `227` |
-| **False Positives (`FP`)** | `30` | **`0`** | `-30` | `46` | `0` |
-| **False Negatives (`FN`)** | `58` | **`1`** | `-57` | `74` | `1` |
-| **Micro-Precision** | `0.8500` | **`1.0000`** | `+15.00 pp` | `0.7700` | `1.0000` |
-| **Micro-Recall** | `0.7456` | **`0.9956`** | `+25.00 pp` | `0.6754` | `0.9956` |
-| **Micro-F1** | `0.7944` | **`0.9978`** | `+20.34 pp` | `0.7196` | `0.9978` |
-| **Macro-F1 (`50` JDs)** | `0.7783` | **`0.9978`** | `+21.95 pp` | `0.7060` | `0.9978` |
-| **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | **`0.9944` (`177/178`)** | `+15.17 pp` | `0.7528` | `0.9944` |
-| **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `+60.00 pp` | `0.4000` | `1.0000` |
-| **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | **`49 / 50` (`98.00%`)** | `+45 JDs` (`+90.00 pp`) | `2 / 50` | `49 / 50` |
-| **Pattern 1 / Pattern 2 / Pattern 3 Errors** | `56 / 20 / 12` (`88`) | **`1 / 0 / 0` (`1`)** | **`-87` (`-98.86%`)** | — | — |
+| **True Positives (`TP`)** | `170` | **`227`** | `227` | `+57` | `154` |
+| **False Positives (`FP`)** | `30` | **`0`** | `0` | `-30` | `46` |
+| **False Negatives (`FN`)** | `58` | **`1`** | `1` | `-57` | `74` |
+| **Micro-Precision** | `0.8500` | **`1.0000`** | `1.0000` | `+15.00 pp` | `0.7700` |
+| **Micro-Recall** | `0.7456` | **`0.9956`** | `0.9956` | `+25.00 pp` | `0.6754` |
+| **Micro-F1** | `0.7944` | **`0.9978`** | `0.9978` | `+20.34 pp` | `0.7196` |
+| **Macro-F1 (`50` JDs)** | `0.7783` | **`0.9978`** | `0.9978` | `+21.95 pp` | `0.7060` |
+| **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` | `0.7528` |
+| **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` | `0.4000` |
+| **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` (`+90.00 pp`) | `2 / 50` |
+| **Tier Mismatches Among TPs** | — | **`2 / 227`** | `0 / 227` | — | — |
+| **Pattern 1 / Pattern 2 / Pattern 3 Errors** | `56 / 20 / 12` (`88`) | **`1 / 0 / 0` (`1`)** | `1 / 0 / 0` (`1`) | **`-87` (`-98.86%`)** | — |
 
-- **What improved & why:** All `5` pre-specified experimental targets (`Micro-F1 ≥ 0.8550`, `Micro-Recall ≥ 0.8800`, `Optional Recall ≥ 0.8000`, `Required Recall ≥ 0.9200`, `Micro-Precision ≥ 0.8400`) were exceeded on this benchmark (`46 / 50` JDs improved, `4 / 50` stayed at `1.0000`, `0 / 50` worsened). Explicit optional-clause routing recovered `30 / 30` missed optional skills; exhaustive span scanning recovered `25 / 25` truncated explicit required skills; closed-taxonomy matching eliminated all `20` Pattern 2 errors; and excluding `company` / role headers eliminated all `12` Pattern 3 company-leakage FPs while preserving exact tier distinctions on `JD029`, `JD038`, and `JD047`.
-- **The single remaining error (`JD024`):** `Content Writing` (`FN`) on `JD024` (*Content Writer Intern*: `"You will write guides and product pages."`). Because the deterministic extractor intentionally refuses to guess skills from role titles or free-form task prose, it misses unstated functional entailments.
-- **Why `0.9978` F1 must NOT be interpreted as generalization:** This benchmark is the exact `50`-JD development corpus inspected during error analysis, and `227` of its `228` gold skills are written verbatim in clean, predictable sentences. On unstructured real-world postings with paraphrased duties, bullet fragments, and ambiguous acronyms, a purely lexical extractor would miss paraphrased skills (lower recall) and risk polysemy collisions (lower precision).
+- **What improved & how `dataset_specific_rules` (`OFF` vs. `ON`) behaves:** Set-level `TP/FP/FN` (`227/0/1`, `F1 = 0.9978`) are identical with `dataset_specific_rules` `OFF` (primary) and `ON`. With `OFF`, general title extraction marks `Customer Support` (`JD029`) and `Machine Learning` (`JD038`) as `required` from the internship title even though the body lists them in an optional clause (`2 / 227` tier-label differences vs. `0 / 227` with `ON`).
+- **The single remaining error (`JD024`):** `Content Writing` (`FN`) on `JD024` (*Content Writer Intern*: `"You will write guides and product pages."`). Because the regex proof of concept matches explicit skill mentions rather than paraphrased duties, it misses unstated functional entailments.
+- **Why `0.9978` F1 must NOT be interpreted as generalization:** This benchmark is the exact `50`-JD template-derived development corpus inspected during error analysis, and `227` of its `228` gold skills are written verbatim in structured sentences.
 
 ---
 
-## 7. Limitations
+## 7. Known Limitations
 
-1. **Same 50 JDs Used for Error Diagnosis and Candidate Benchmarking (No Held-Out Test Set):** Designing clause rules after auditing `JD001`–`JD050` and evaluating on the same `50` JDs measures *in-sample regression recovery*, not out-of-sample generalization.
-2. **Deterministic Proof of Concept vs. Live LLM Inference:** The candidate demonstrates the value of input isolation, two-tier schema separation, and closed-taxonomy validation deterministically, but does not measure how an actual LLM behaves under the structured prompt in `candidate_config.json`.
-3. **Lexical Matching Advantage on Template-Generated Prose:** In `job-descriptions-tagged.csv`, `99.56%` (`227 / 228`) of gold skills appear as exact canonical strings in explicit clauses, heavily favoring exact taxonomy matching over semantic inference.
-4. **Small Sample Size & Unused Taxonomy Coverage:** `50` short (`40–52` word) internship postings leave `9 / 54` taxonomy skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) with zero positive ground-truth support.
-5. **Single-Annotator Ground Truth & Closed-Taxonomy Ceiling:** Although model-blind and rubric-governed, annotations were produced by a single annotator without inter-annotator agreement (`Cohen's κ`), and closed-world evaluation cannot measure extraction of emerging skills absent from `skill-list.csv`.
+1. **In-Sample, Template-Derived Benchmark (No Held-Out Test Set):** `JD001`–`JD050` is the same `50`-JD synthetic template dataset (`227 / 228` explicit canonical mentions) used for error diagnosis and candidate benchmarking; scores measure *in-sample regression recovery*, not out-of-sample generalization.
+2. **Regex Proof of Concept (Not an LLM):** The candidate is a deterministic regex/rule proof of concept rather than live LLM inference, so it cannot infer paraphrased semantic entailments (`JD024`) and relies on heuristic sub-clause splitting.
+3. **Causal Explanations for Baseline Errors Are Hypotheses:** Explanations for the baseline's failure modes (such as single-pass list truncation and employer-name context leakage) are hypotheses consistent with observed outputs; proving causation requires controlled prompt/input ablations on the original model.
+4. **Small Sample Size, Single Annotator & Unused Taxonomy Coverage:** `50` short (`40–52` word) internship postings leave `9 / 54` taxonomy skills (`AWS`, `Blockchain`, `C++`, `Java`, `Jira`, `Kubernetes`, `Looker`, `R`, `SAP`) with zero positive ground-truth support, and gold labels come from a single model-blind annotator without multi-rater `κ`.
 
 ---
 
 ## 8. Conclusion & Realistic Future Work
 
-SkillLens demonstrates that the baseline AI tagger's `0.7944` Micro-F1 (`88` errors across `46 / 50` postings) stems not from random noise, but from three preventable pipeline design flaws: **single-pass under-extraction of multi-skill and hedged optional clauses (`63.6%`)**, **unconstrained free-text vocabulary generation (`22.7%`)**, and **passing employer names that trigger industry-stereotype hallucinations (`13.6%`)**. Enforcing input isolation, two-tier (`required` vs. `optional`) clause extraction, and closed-taxonomy validation resolves all explicit extraction and hallucination errors on the benchmark while exposing the clear boundary where semantic LLM reasoning is still needed (`JD024`).
+SkillLens shows that the baseline AI tagger's `0.7944` Micro-F1 (`88` errors across `46 / 50` postings) decomposes into three distinct failure patterns: **under-extraction of multi-skill and hedged optional clauses (`63.6%`)**, **unconstrained free-text vocabulary generation (`22.7%`)**, and **unsupported in-taxonomy predictions clustered by employer name (`13.6%`, consistent with company-name leakage)**. Enforcing input isolation, two-tier (`required` vs. `optional`) clause extraction, and closed-taxonomy validation resolves explicit extraction and vocabulary errors on the in-sample benchmark while illustrating where semantic LLM reasoning is still required (`JD024`).
 
 **Recommended Next Steps (Not Implemented Here):**
 1. **Independent Held-Out Benchmark:** Collect and model-blind annotate `100–200` unseen job postings from real student job boards (varying length, formatting, and phrasing) locked away from prompt/rule tuning.

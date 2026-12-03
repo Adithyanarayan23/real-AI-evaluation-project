@@ -15,25 +15,23 @@ import sys
 from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
+from string import Template
 
-from integrity import EXPECTED_SOURCE_SHA256, normalized_bytes, sha256_normalized
+try:
+    from src.integrity import EXPECTED_SOURCE_SHA256, normalized_bytes, sha256_normalized, update_output_manifest
+except ModuleNotFoundError:
+    from integrity import EXPECTED_SOURCE_SHA256, normalized_bytes, sha256_normalized, update_output_manifest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
 SKILLS_CSV_PATH = REPO_ROOT / "data" / "skill-list.csv"
 REPORT_MD_PATH = REPO_ROOT / "analysis" / "dataset-audit.md"
 SUMMARY_JSON_PATH = REPO_ROOT / "results" / "audit_summary.json"
+MANIFEST_JSON_PATH = REPO_ROOT / "results" / "manifest.json"
 
 
-# ============================================================
-# SECTION 1: DATASET LOADING
-#
-# Purpose:
-# Locate, read, and validate the two original CSV datasets before
-# analysis begins. Verifying file existence, UTF-8/ASCII encoding,
-# required headers, and uniform row widths upfront prevents silent
-# miscounts or crashes on malformed inputs.
-# ============================================================
+# Section 1: Dataset loading and CSV schema validation.
 
 def load_csv_dataset(path: Path, required_columns: list[str]) -> tuple[list[dict[str, str]], dict]:
     """Read a CSV file in read-only mode and validate its encoding, headers, and row widths."""
@@ -76,15 +74,7 @@ def load_csv_dataset(path: Path, required_columns: list[str]) -> tuple[list[dict
     return records, meta
 
 
-# ============================================================
-# SECTION 2: DATA QUALITY ANALYSIS
-#
-# Purpose:
-# Determine whether both source datasets are structurally sound
-# and suitable for evaluation. Checks column types, missing cells,
-# duplicate IDs/rows, description lengths, recurring prose clauses,
-# and skill-list duplicates, spelling conventions, and overlaps.
-# ============================================================
+# Section 2: Data quality and taxonomy structure checks.
 
 def infer_column_type(values: list[str], col_name: str) -> str:
     """Infer a readable column type from observed non-empty cell values."""
@@ -164,15 +154,7 @@ def analyze_data_quality(
     }
 
 
-# ============================================================
-# SECTION 3: MODEL TAG ANALYSIS
-#
-# Purpose:
-# Inspect the AI-generated `model_tags` strings independently
-# before evaluating correctness. Parsing `; `-delimited tags,
-# counting tags per JD, tallying frequencies, and checking surface
-# formatting isolates tag mechanics from factual accuracy.
-# ============================================================
+# Section 3: Model tag parsing and frequency summary.
 
 def analyze_model_tags(jd_rows: list[dict[str, str]]) -> dict:
     """Parse `model_tags` and summarize volume, per-JD counts, frequencies, and formatting."""
@@ -215,15 +197,7 @@ def analyze_model_tags(jd_rows: list[dict[str, str]]) -> dict:
     }
 
 
-# ============================================================
-# SECTION 4: VOCABULARY COMPARISON
-#
-# Purpose:
-# Compare predicted tag strings against `skill-list.csv`. String
-# mismatches (e.g., `Excel` vs `Microsoft Excel` or `JS` vs
-# `JavaScript`) do not automatically prove content errors, and
-# unpredicted approved skills are not automatic false negatives.
-# ============================================================
+# Section 4: Vocabulary comparison against skill-list.csv.
 
 def find_alias_candidates(tag: str, approved_skills: list[str]) -> list[dict[str, str]]:
     """Identify potential canonical matches in `skill-list.csv` via spelling, acronym, or token rules."""
@@ -280,14 +254,7 @@ def compare_vocabularies(tag_analysis: dict, approved_skills: list[str], jd_rows
     }
 
 
-# ============================================================
-# SECTION 5: FILE INTEGRITY
-#
-# Purpose:
-# Compute line-ending-normalized SHA-256 hashes of both source CSV
-# files, verify them against locked baselines, and assert that the
-# audit leaves them untouched before and after writing outputs.
-# ============================================================
+# Section 5: Line-ending-normalized SHA-256 file integrity checks.
 
 def snapshot_hashes(paths: list[Path]) -> dict[str, dict]:
     """Compute normalized byte sizes and line-ending-normalized SHA-256 digests for source files."""
@@ -322,17 +289,10 @@ def assert_unmodified(before: dict[str, dict], paths: list[Path]) -> dict[str, d
     return after
 
 
-# ============================================================
-# SECTION 6: REPORT GENERATION
-#
-# Purpose:
-# Consolidate findings from Sections 1–5 into deterministic
-# `analysis/dataset-audit.md` and optional `results/audit_summary.json`
-# outputs, including scope limitations and Phase 3 readiness.
-# ============================================================
+# Section 6: Markdown and JSON report generation.
 
 def render_markdown_report(audit: dict) -> str:
-    """Format the complete Phase 2 dataset audit report as Markdown."""
+    """Format the Phase 2 dataset audit report from `src/templates/dataset_audit.md.tpl`."""
     integ, dq, mt, vc = audit["file_integrity"], audit["data_quality"], audit["model_tag_analysis"], audit["vocabulary_comparison"]
     jd_s, sk_s, jd_q, sk_q = dq["jd_structure"], dq["skill_structure"], dq["jd_quality"], dq["skill_list_quality"]
     alias_rows = [r for r in vc["non_exact_predictions"] if r["candidates"]]
@@ -342,6 +302,12 @@ def render_markdown_report(audit: dict) -> str:
     for x in mt["tag_frequencies"]:
         freq_by_count.setdefault(x["count"], []).append(x["tag"])
 
+    file_integrity_table = "\n".join([
+        "| File | Path | Rows | Columns | Encoding | Hash Basis | Normalized Size (Bytes) | SHA-256 (LF-Normalized) |",
+        "| :--- | :--- | ---: | ---: | :--- | :--- | ---: | :--- |",
+        f"| `{jd_s['file_name']}` | `{jd_s['relative_path']}` | {jd_s['num_rows']} | {jd_s['num_columns']} | {jd_s['encoding']} | `{jd_s['hash_normalization']}` | {integ[jd_s['file_name']]['normalized_size_bytes']:,} | `{integ[jd_s['file_name']]['sha256']}` |",
+        f"| `{sk_s['file_name']}` | `{sk_s['relative_path']}` | {sk_s['num_rows']} | {sk_s['num_columns']} | {sk_s['encoding']} | `{sk_s['hash_normalization']}` | {integ[sk_s['file_name']]['normalized_size_bytes']:,} | `{integ[sk_s['file_name']]['sha256']}` |",
+    ])
     freq_table = "\n".join(f"| {cnt} | {len(ts)} | {', '.join(f'`{t}`' for t in ts)} |" for cnt, ts in sorted(freq_by_count.items(), reverse=True))
     competing = "\n".join(
         f"- `{r['predicted_tag']}` ({r['count']}x) vs. " + ", ".join(f"`{k}` ({v}x)" for k, v in r["canonical_co_predicted"].items())
@@ -357,82 +323,76 @@ def render_markdown_report(audit: dict) -> str:
     jd_types = "\n".join(f"- `{c}`: {jd_s['column_types'][c]}" for c in jd_s["column_names"])
     sk_types = "\n".join(f"- `{c}`: {sk_s['column_types'][c]}" for c in sk_s["column_names"])
 
-    return f"""# SkillLens — Phase 2: Read-Only Dataset Audit Report
-
-> **Scope Notice:** Generated deterministically by [`src/audit_datasets.py`](../src/audit_datasets.py). All findings are descriptive, read-only observations. No source files were modified, no ground-truth labels were assigned, and no model tags were judged correct or incorrect.
-
-## 1. File Integrity & Dataset Structure
-| File | Path | Rows | Columns | Encoding | Hash Basis | Normalized Size (Bytes) | SHA-256 (LF-Normalized) |
-| :--- | :--- | ---: | ---: | :--- | :--- | ---: | :--- |
-| `{jd_s['file_name']}` | `{jd_s['relative_path']}` | {jd_s['num_rows']} | {jd_s['num_columns']} | {jd_s['encoding']} | `{jd_s['hash_normalization']}` | {integ[jd_s['file_name']]['normalized_size_bytes']:,} | `{integ[jd_s['file_name']]['sha256']}` |
-| `{sk_s['file_name']}` | `{sk_s['relative_path']}` | {sk_s['num_rows']} | {sk_s['num_columns']} | {sk_s['encoding']} | `{sk_s['hash_normalization']}` | {integ[sk_s['file_name']]['normalized_size_bytes']:,} | `{integ[sk_s['file_name']]['sha256']}` |
-
-**`data/job-descriptions-tagged.csv` columns**
-{jd_types}
-
-**`data/skill-list.csv` columns**
-{sk_types}
-
-## 2. Job Description Dataset Quality (`job-descriptions-tagged.csv`)
-- **Total job descriptions:** `{jd_q['total_jds']}` (`{jd_q['jd_id_range']}`)
-- **Uniqueness & duplicates:** `{jd_q['unique_jd_ids']}` unique `jd_id`s (`{len(jd_q['duplicate_jd_ids'])}` duplicate IDs, `{jd_q['duplicate_rows']}` duplicate rows, `{jd_q['duplicate_descriptions']}` duplicate descriptions)
-- **Missing or blank values per column:** {', '.join(f'`{k}`={v}' for k, v in jd_q['missing_by_column'].items())}
-- **Malformed or unusually short descriptions:** `{len(jd_q['short_or_malformed_jds'])}`
-- **Description length:** `{jd_q['char_length']['min']}–{jd_q['char_length']['max']}` chars (mean `{jd_q['char_length']['mean']}`); `{jd_q['word_count']['min']}–{jd_q['word_count']['max']}` words (mean `{jd_q['word_count']['mean']}`)
-- **Role & company coverage:** `{len(jd_q['title_counts'])}` internship titles (5 JDs each) across `{len(jd_q['company_counts'])}` companies (2–9 JDs each)
-- **Recurring prose clauses across all 50 JDs:**
-  - Primary skill clauses (50/50 JDs): {', '.join(f'`"{k}"` ({v})' for k, v in jd_q['requirement_clause_counts'].items())}
-  - Optional/bonus skill clauses (50/50 JDs): {', '.join(f'`"{k}"` ({v})' for k, v in jd_q['optional_clause_counts'].items())}
-  - Shared sentence `"Good communication matters in this team."` in `{jd_q['communication_boilerplate_count']}/50` JDs
-
-## 3. Model Tag Analysis (`model_tags`)
-- **Delimiter consistency:** `{mt['is_consistently_structured']}` (strictly `; `-separated; `{len(mt['delimiter_issue_jds'])}` delimiter issues; `{len(mt['within_jd_duplicate_jds'])}` within-JD duplicate tags)
-- **Tag totals:** `{mt['total_tag_instances']}` total predicted tag instances across `{mt['unique_tag_strings']}` unique tag strings
-- **Predicted tags per JD:** min `{mt['tags_per_jd']['min']}` ({', '.join(mt['tags_per_jd']['min_jds'])}), max `{mt['tags_per_jd']['max']}` ({', '.join(mt['tags_per_jd']['max_jds'])}), mean `{mt['tags_per_jd']['mean']:.2f}`, median `{mt['tags_per_jd']['median']}`
-- **Distribution (`tag_count: jd_count`):** {', '.join(f'`{k}` tags={v} JDs' for k, v in mt['tags_per_jd']['distribution'].items())}
-- **Formatting checks:** `{len(mt['formatting']['extra_space_tags'])}` extra-space tags, `{len(mt['formatting']['lowercase_initial_tags'])}` lowercase-initial tags, `{len(mt['formatting']['case_collisions'])}` case collisions; punctuated tags: {', '.join(f'`{t}`' for t in mt['formatting']['punctuated_tags'])}
-
-### Tag Frequencies (All 61 Unique Predicted Strings)
-| Count | Unique Strings | Predicted Tags |
-| ---: | ---: | :--- |
-{freq_table}
-
-### Competing Surface Variants Within `model_tags`
-{competing}
-
-## 4. Approved Skill List Audit (`skill-list.csv`)
-- **Approved skill column:** `{sk_q['skill_column']}` | **Total skills:** `{sk_q['total_approved_skills']}` (`{sk_q['unique_approved_skills']}` unique)
-- **Duplicates, blanks & spacing:** `{len(sk_q['duplicate_skills'])}` exact duplicates, `{len(sk_q['case_insensitive_duplicates'])}` case-insensitive duplicates, `{sk_q['blank_entries']}` blanks, `{len(sk_q['spacing_issues'])}` spacing anomalies
-- **Ordering & conventions:** ASCII-sorted = `{sk_q['is_ascii_sorted']}`; punctuated skills: {', '.join(f'`{s}`' for s in sk_q['punctuated_skills'])}; British spelling: {', '.join(f'`{s}`' for s in sk_q['british_spelling_terms'])}; lexical neighbor pairs: {', '.join(f'`{p}`' for p in sk_q['lexical_neighbor_pairs'])}; no generic soft-skill labels (only `Written English`)
-- **Approved skills never appearing verbatim in any JD description ({len(sk_q['skills_never_verbatim_in_jd_text'])}):** {', '.join(f'`{s}`' for s in sk_q['skills_never_verbatim_in_jd_text'])}
-
-## 5. Vocabulary Comparison (`model_tags` vs. `skill-list.csv`)
-| Comparison Category | Unique Strings | Tag Instances | Share of 200 Instances |
-| :--- | ---: | ---: | ---: |
-| Exact taxonomy matches | {vc['exact_match_unique_count']} | {vc['exact_match_instance_count']} | {vc['exact_match_instance_pct']:.1f}% |
-| Non-exact predicted strings | {vc['non_exact_unique_count']} | {vc['non_exact_instance_count']} | {vc['non_exact_instance_pct']:.1f}% |
-| Approved skills never predicted | {vc['unpredicted_approved_count']} | 0 | — |
-
-### 5.1 Non-Exact Predicted Tags With Alias / Spelling Candidates (8 Strings, 18 Instances)
-| Predicted Tag | Count | JDs | Candidate Approved Skill | Relationship |
-| :--- | ---: | :--- | :--- | :--- |
-{alias_table}
-
-### 5.2 Out-of-Vocabulary Soft-Skill Tags With No Lexical Match (5 Strings, 16 Instances)
-| Predicted Tag | Count | JDs | Preliminary Observation |
-| :--- | ---: | :--- | :--- |
-{oov_table}
-
-### 5.3 Approved Skills Not Observed Among Predictions (6 Skills)
-| Approved Skill | Predicted Count | Verbatim JD Mentions | Preliminary Note |
-| :--- | ---: | ---: | :--- |
-{unpred_table}
-
-## 6. Limitations & Dataset Readiness Conclusion
-1. **Audit Scope Limitation:** String matching measures taxonomy alignment only, not factual correctness for individual job descriptions. Non-exact matches are not automatically errors, and unpredicted skills are not automatically false negatives.
-2. **Questions Deferred to Phase 3 Methodology:** Labeling guidelines must explicitly define (a) how optional/bonus skills (`Bonus`, `Nice to have`, `plus, not a must`) are treated relative to required skills, and (b) how strict exact-match scoring vs. alias-normalized scoring is reported.
-3. **Readiness Conclusion:** Both `data/job-descriptions-tagged.csv` (50 valid, unique records) and `data/skill-list.csv` (54 unique canonical skills) are clean, intact, and **ready for Phase 3 (Evaluation Methodology & Ground-Truth Labeling)**.
-"""
+    tpl = Template((TEMPLATES_DIR / "dataset_audit.md.tpl").read_text(encoding="utf-8"))
+    return tpl.substitute(
+        file_integrity_table=file_integrity_table,
+        jd_types=jd_types,
+        sk_types=sk_types,
+        total_jds=jd_q["total_jds"],
+        jd_id_range=jd_q["jd_id_range"],
+        unique_jd_ids=jd_q["unique_jd_ids"],
+        dup_id_count=len(jd_q["duplicate_jd_ids"]),
+        dup_rows=jd_q["duplicate_rows"],
+        dup_descs=jd_q["duplicate_descriptions"],
+        missing_by_col=", ".join(f"`{k}`={v}" for k, v in jd_q["missing_by_column"].items()),
+        short_jd_count=len(jd_q["short_or_malformed_jds"]),
+        char_min=jd_q["char_length"]["min"],
+        char_max=jd_q["char_length"]["max"],
+        char_mean=jd_q["char_length"]["mean"],
+        word_min=jd_q["word_count"]["min"],
+        word_max=jd_q["word_count"]["max"],
+        word_mean=jd_q["word_count"]["mean"],
+        title_count=len(jd_q["title_counts"]),
+        company_count=len(jd_q["company_counts"]),
+        req_clauses=", ".join(f'`"{k}"` ({v})' for k, v in jd_q["requirement_clause_counts"].items()),
+        opt_clauses=", ".join(f'`"{k}"` ({v})' for k, v in jd_q["optional_clause_counts"].items()),
+        comm_count=jd_q["communication_boilerplate_count"],
+        is_consistent=mt["is_consistently_structured"],
+        delim_issue_count=len(mt["delimiter_issue_jds"]),
+        within_jd_dup_count=len(mt["within_jd_duplicate_jds"]),
+        total_tag_instances=mt["total_tag_instances"],
+        unique_tag_strings=mt["unique_tag_strings"],
+        min_tags=mt["tags_per_jd"]["min"],
+        min_jds=", ".join(mt["tags_per_jd"]["min_jds"]),
+        max_tags=mt["tags_per_jd"]["max"],
+        max_jds=", ".join(mt["tags_per_jd"]["max_jds"]),
+        mean_tags=f"{mt['tags_per_jd']['mean']:.2f}",
+        median_tags=mt["tags_per_jd"]["median"],
+        tag_dist=", ".join(f"`{k}` tags={v} JDs" for k, v in mt["tags_per_jd"]["distribution"].items()),
+        extra_space_count=len(mt["formatting"]["extra_space_tags"]),
+        lower_init_count=len(mt["formatting"]["lowercase_initial_tags"]),
+        case_coll_count=len(mt["formatting"]["case_collisions"]),
+        punct_tags=", ".join(f"`{t}`" for t in mt["formatting"]["punctuated_tags"]),
+        freq_table=freq_table,
+        competing_variants=competing,
+        skill_col=sk_q["skill_column"],
+        total_skills=sk_q["total_approved_skills"],
+        unique_skills=sk_q["unique_approved_skills"],
+        dup_skill_count=len(sk_q["duplicate_skills"]),
+        ci_dup_count=len(sk_q["case_insensitive_duplicates"]),
+        blank_count=sk_q["blank_entries"],
+        spacing_count=len(sk_q["spacing_issues"]),
+        is_sorted=sk_q["is_ascii_sorted"],
+        punct_skills=", ".join(f"`{s}`" for s in sk_q["punctuated_skills"]),
+        uk_skills=", ".join(f"`{s}`" for s in sk_q["british_spelling_terms"]),
+        neighbor_pairs=", ".join(f"`{p}`" for p in sk_q["lexical_neighbor_pairs"]),
+        never_in_prose_count=len(sk_q["skills_never_verbatim_in_jd_text"]),
+        never_in_prose_list=", ".join(f"`{s}`" for s in sk_q["skills_never_verbatim_in_jd_text"]),
+        exact_unique=vc["exact_match_unique_count"],
+        exact_inst=vc["exact_match_instance_count"],
+        exact_pct=f"{vc['exact_match_instance_pct']:.1f}",
+        non_exact_unique=vc["non_exact_unique_count"],
+        non_exact_inst=vc["non_exact_instance_count"],
+        non_exact_pct=f"{vc['non_exact_instance_pct']:.1f}",
+        unpred_count=vc["unpredicted_approved_count"],
+        alias_cand_unique=len(alias_rows),
+        alias_cand_inst=sum(r["count"] for r in alias_rows),
+        alias_table=alias_table,
+        oov_unique=len(oov_rows),
+        oov_inst=sum(r["count"] for r in oov_rows),
+        oov_table=oov_table,
+        unpred_table=unpred_table,
+    )
 
 
 def main() -> int:
@@ -471,9 +431,12 @@ def main() -> int:
 
     REPORT_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_MD_PATH.write_text(render_markdown_report(audit), encoding="utf-8", newline="\n")
+    written_outputs = [REPORT_MD_PATH]
     if not args.no_json:
         SUMMARY_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-        SUMMARY_JSON_PATH.write_text(json.dumps(audit, indent=2) + "\n", encoding="utf-8", newline="\n")
+        SUMMARY_JSON_PATH.write_text(json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+        written_outputs.append(SUMMARY_JSON_PATH)
+    update_output_manifest(MANIFEST_JSON_PATH, REPO_ROOT, written_outputs)
 
     try:
         assert_unmodified(pre_hashes, source_paths)

@@ -1,312 +1,583 @@
 {
-  "experiment_id": "phase6_clause_grounded_two_tier_v1",
-  "execution_mode": "offline_deterministic_clause_extractor",
-  "benchmark_scope": "JD001-JD050 development/regression benchmark (not an independent held-out test set)",
-  "validation_status_counts": {
-    "VALID": 50
-  },
-  "candidate_normalized_metrics": {
-    "tp": 227,
-    "fp": 0,
-    "fn": 1,
-    "total_predictions": 227,
-    "total_gold_skills": 228,
-    "micro_precision": 1.0,
-    "micro_recall": 0.9956,
-    "micro_f1": 0.9978,
-    "macro_precision": 1.0,
-    "macro_recall": 0.996,
-    "macro_f1": 0.9978,
-    "exact_set_match_count": 49,
-    "exact_set_match_accuracy": 0.98,
-    "exact_set_match_jds": [
-      "JD001",
-      "JD002",
-      "JD003",
-      "JD004",
-      "JD005",
-      "JD006",
-      "JD007",
-      "JD008",
-      "JD009",
-      "JD010",
-      "JD011",
-      "JD012",
-      "JD013",
-      "JD014",
-      "JD015",
-      "JD016",
-      "JD017",
-      "JD018",
-      "JD019",
-      "JD020",
-      "JD021",
-      "JD022",
-      "JD023",
-      "JD025",
-      "JD026",
-      "JD027",
-      "JD028",
-      "JD029",
-      "JD030",
-      "JD031",
-      "JD032",
-      "JD033",
-      "JD034",
-      "JD035",
-      "JD036",
-      "JD037",
-      "JD038",
-      "JD039",
-      "JD040",
-      "JD041",
-      "JD042",
-      "JD043",
-      "JD044",
-      "JD045",
-      "JD046",
-      "JD047",
-      "JD048",
-      "JD049",
-      "JD050"
-    ],
-    "required_skill_hits": 177,
-    "required_skill_total": 178,
-    "required_skill_recall": 0.9944,
-    "optional_skill_hits": 50,
-    "optional_skill_total": 50,
-    "optional_skill_recall": 1.0,
-    "optional_recall_by_cue": {
-      "Bonus if you have used": {
-        "hits": 20,
-        "total": 20,
-        "recall": 1.0
-      },
-      "Nice to have": {
-        "hits": 15,
-        "total": 15,
-        "recall": 1.0
-      },
-      "is a plus, not a must": {
-        "hits": 15,
-        "total": 15,
-        "recall": 1.0
-      }
-    },
-    "zero_denominator_occurrences": {
-      "jds_with_zero_predictions": 0,
-      "jds_with_zero_gold_skills": 0,
-      "jds_with_zero_tp_and_zero_f1_denom": 0
-    }
-  },
-  "candidate_strict_raw_string_metrics": {
-    "tp": 227,
-    "fp": 0,
-    "fn": 1,
-    "total_predictions": 227,
-    "total_gold_skills": 228,
-    "micro_precision": 1.0,
-    "micro_recall": 0.9956,
-    "micro_f1": 0.9978,
-    "macro_precision": 1.0,
-    "macro_recall": 0.996,
-    "macro_f1": 0.9978,
-    "exact_set_match_count": 49,
-    "exact_set_match_accuracy": 0.98,
-    "exact_set_match_jds": [
-      "JD001",
-      "JD002",
-      "JD003",
-      "JD004",
-      "JD005",
-      "JD006",
-      "JD007",
-      "JD008",
-      "JD009",
-      "JD010",
-      "JD011",
-      "JD012",
-      "JD013",
-      "JD014",
-      "JD015",
-      "JD016",
-      "JD017",
-      "JD018",
-      "JD019",
-      "JD020",
-      "JD021",
-      "JD022",
-      "JD023",
-      "JD025",
-      "JD026",
-      "JD027",
-      "JD028",
-      "JD029",
-      "JD030",
-      "JD031",
-      "JD032",
-      "JD033",
-      "JD034",
-      "JD035",
-      "JD036",
-      "JD037",
-      "JD038",
-      "JD039",
-      "JD040",
-      "JD041",
-      "JD042",
-      "JD043",
-      "JD044",
-      "JD045",
-      "JD046",
-      "JD047",
-      "JD048",
-      "JD049",
-      "JD050"
-    ],
-    "required_skill_hits": 177,
-    "required_skill_total": 178,
-    "required_skill_recall": 0.9944,
-    "optional_skill_hits": 50,
-    "optional_skill_total": 50,
-    "optional_skill_recall": 1.0,
-    "optional_recall_by_cue": {
-      "Bonus if you have used": {
-        "hits": 20,
-        "total": 20,
-        "recall": 1.0
-      },
-      "Nice to have": {
-        "hits": 15,
-        "total": 15,
-        "recall": 1.0
-      },
-      "is a plus, not a must": {
-        "hits": 15,
-        "total": 15,
-        "recall": 1.0
-      }
-    },
-    "zero_denominator_occurrences": {
-      "jds_with_zero_predictions": 0,
-      "jds_with_zero_gold_skills": 0,
-      "jds_with_zero_tp_and_zero_f1_denom": 0
-    }
-  },
   "baseline_vs_candidate_normalized_delta": {
-    "tp_delta": 57,
-    "fp_delta": -30,
-    "fn_delta": -57,
-    "micro_precision_delta": 0.15,
-    "micro_recall_delta": 0.25,
-    "micro_f1_delta": 0.2034,
-    "macro_f1_delta": 0.2195,
-    "required_skill_recall_delta": 0.1517,
-    "optional_skill_recall_delta": 0.6,
     "exact_set_match_count_delta": 45,
+    "fn_delta": -57,
+    "fp_delta": -30,
     "jds_improved": 46,
     "jds_unchanged": 4,
-    "jds_worsened": 0
+    "jds_worsened": 0,
+    "macro_f1_delta": 0.2195,
+    "micro_f1_delta": 0.2034,
+    "micro_precision_delta": 0.15,
+    "micro_recall_delta": 0.25,
+    "optional_skill_recall_delta": 0.6,
+    "required_skill_recall_delta": 0.1517,
+    "tp_delta": 57
   },
-  "success_criteria_evaluation": {
-    "micro_f1": {
-      "target_min": 0.855,
-      "observed": 0.9978,
-      "margin": 0.1428,
-      "achieved": true
-    },
-    "micro_recall": {
-      "target_min": 0.88,
-      "observed": 0.9956,
-      "margin": 0.1156,
-      "achieved": true
-    },
-    "optional_skill_recall": {
-      "target_min": 0.8,
-      "observed": 1.0,
-      "margin": 0.2,
-      "achieved": true
-    },
-    "required_skill_recall": {
-      "target_min": 0.92,
-      "observed": 0.9944,
-      "margin": 0.0744,
-      "achieved": true
-    },
-    "micro_precision": {
-      "target_min": 0.84,
-      "observed": 1.0,
-      "margin": 0.16,
-      "achieved": true
-    }
-  },
+  "benchmark_scope": "JD001-JD050 development/regression benchmark (not an independent held-out test set)",
   "candidate_error_summary": {
-    "total_primary_errors": 1,
-    "total_fp": 0,
-    "total_fn": 1,
+    "affected_jd_count": 1,
+    "alias_rescues_in_primary_view": {
+      "affected_jd_count": 0,
+      "by_raw_surface_form": {},
+      "total_instances_rescued": 0
+    },
     "patterns": {
       "P1": {
-        "pattern_id": "P1",
-        "pattern_name": "Pattern 1: Skill Under-Extraction (Multi-Skill List Truncation & Optional-Clause Dropping)",
-        "total_error_instances": 1,
-        "fp_count": 0,
-        "fn_count": 1,
-        "share_of_all_errors_pct": 100.0,
-        "share_of_fp_pct": 0.0,
-        "share_of_fn_pct": 100.0,
         "affected_jd_count": 1,
         "affected_jds": [
           "JD024"
         ],
+        "fn_count": 1,
+        "fp_count": 0,
+        "pattern_id": "P1",
+        "pattern_name": "Pattern 1: Skill Under-Extraction (Multi-Skill List Truncation & Optional-Clause Dropping)",
+        "share_of_all_errors_pct": 100.0,
+        "share_of_fn_pct": 100.0,
+        "share_of_fp_pct": 0.0,
         "subtypes": {
           "functional_entailment_omission_fn": 1
-        }
+        },
+        "total_error_instances": 1
       },
       "P2": {
+        "affected_jd_count": 0,
+        "affected_jds": [],
+        "fn_count": 0,
+        "fp_count": 0,
         "pattern_id": "P2",
         "pattern_name": "Pattern 2: Unconstrained Vocabulary Generation (Out-of-Taxonomy Soft Skills & Non-Canonical Drift)",
-        "total_error_instances": 0,
-        "fp_count": 0,
-        "fn_count": 0,
         "share_of_all_errors_pct": 0.0,
-        "share_of_fp_pct": 0.0,
         "share_of_fn_pct": 0.0,
-        "affected_jd_count": 0,
-        "affected_jds": [],
-        "subtypes": {}
+        "share_of_fp_pct": 0.0,
+        "subtypes": {},
+        "total_error_instances": 0
       },
       "P3": {
-        "pattern_id": "P3",
-        "pattern_name": "Pattern 3: Employer-Name / Industry Context Leakage (Hallucinated In-Taxonomy Skills)",
-        "total_error_instances": 0,
-        "fp_count": 0,
-        "fn_count": 0,
-        "share_of_all_errors_pct": 0.0,
-        "share_of_fp_pct": 0.0,
-        "share_of_fn_pct": 0.0,
         "affected_jd_count": 0,
         "affected_jds": [],
-        "subtypes": {}
+        "fn_count": 0,
+        "fp_count": 0,
+        "pattern_id": "P3",
+        "pattern_name": "Pattern 3: Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills)",
+        "share_of_all_errors_pct": 0.0,
+        "share_of_fn_pct": 0.0,
+        "share_of_fp_pct": 0.0,
+        "subtypes": {},
+        "total_error_instances": 0
       }
     },
-    "alias_rescues_in_primary_view": {
-      "total_instances_rescued": 0,
-      "affected_jd_count": 0,
-      "by_raw_surface_form": {}
+    "recurring_company_leakage_pairs": [],
+    "total_fn": 1,
+    "total_fp": 0,
+    "total_primary_errors": 1
+  },
+  "candidate_normalized_metrics": {
+    "exact_set_match_accuracy": 0.98,
+    "exact_set_match_count": 49,
+    "exact_set_match_jds": [
+      "JD001",
+      "JD002",
+      "JD003",
+      "JD004",
+      "JD005",
+      "JD006",
+      "JD007",
+      "JD008",
+      "JD009",
+      "JD010",
+      "JD011",
+      "JD012",
+      "JD013",
+      "JD014",
+      "JD015",
+      "JD016",
+      "JD017",
+      "JD018",
+      "JD019",
+      "JD020",
+      "JD021",
+      "JD022",
+      "JD023",
+      "JD025",
+      "JD026",
+      "JD027",
+      "JD028",
+      "JD029",
+      "JD030",
+      "JD031",
+      "JD032",
+      "JD033",
+      "JD034",
+      "JD035",
+      "JD036",
+      "JD037",
+      "JD038",
+      "JD039",
+      "JD040",
+      "JD041",
+      "JD042",
+      "JD043",
+      "JD044",
+      "JD045",
+      "JD046",
+      "JD047",
+      "JD048",
+      "JD049",
+      "JD050"
+    ],
+    "fn": 1,
+    "fp": 0,
+    "macro_f1": 0.9978,
+    "macro_precision": 1.0,
+    "macro_recall": 0.996,
+    "micro_f1": 0.9978,
+    "micro_precision": 1.0,
+    "micro_recall": 0.9956,
+    "optional_recall_by_cue": {
+      "Bonus if you have used": {
+        "hits": 20,
+        "recall": 1.0,
+        "total": 20
+      },
+      "Nice to have": {
+        "hits": 15,
+        "recall": 1.0,
+        "total": 15
+      },
+      "is a plus, not a must": {
+        "hits": 15,
+        "recall": 1.0,
+        "total": 15
+      }
+    },
+    "optional_skill_hits": 50,
+    "optional_skill_recall": 1.0,
+    "optional_skill_total": 50,
+    "required_skill_hits": 177,
+    "required_skill_recall": 0.9944,
+    "required_skill_total": 178,
+    "total_gold_skills": 228,
+    "total_predictions": 227,
+    "tp": 227,
+    "zero_denominator_occurrences": {
+      "jds_with_zero_gold_skills": 0,
+      "jds_with_zero_predictions": 0,
+      "jds_with_zero_tp": 0
     }
   },
+  "candidate_strict_raw_string_metrics": {
+    "exact_set_match_accuracy": 0.98,
+    "exact_set_match_count": 49,
+    "exact_set_match_jds": [
+      "JD001",
+      "JD002",
+      "JD003",
+      "JD004",
+      "JD005",
+      "JD006",
+      "JD007",
+      "JD008",
+      "JD009",
+      "JD010",
+      "JD011",
+      "JD012",
+      "JD013",
+      "JD014",
+      "JD015",
+      "JD016",
+      "JD017",
+      "JD018",
+      "JD019",
+      "JD020",
+      "JD021",
+      "JD022",
+      "JD023",
+      "JD025",
+      "JD026",
+      "JD027",
+      "JD028",
+      "JD029",
+      "JD030",
+      "JD031",
+      "JD032",
+      "JD033",
+      "JD034",
+      "JD035",
+      "JD036",
+      "JD037",
+      "JD038",
+      "JD039",
+      "JD040",
+      "JD041",
+      "JD042",
+      "JD043",
+      "JD044",
+      "JD045",
+      "JD046",
+      "JD047",
+      "JD048",
+      "JD049",
+      "JD050"
+    ],
+    "fn": 1,
+    "fp": 0,
+    "macro_f1": 0.9978,
+    "macro_precision": 1.0,
+    "macro_recall": 0.996,
+    "micro_f1": 0.9978,
+    "micro_precision": 1.0,
+    "micro_recall": 0.9956,
+    "optional_recall_by_cue": {
+      "Bonus if you have used": {
+        "hits": 20,
+        "recall": 1.0,
+        "total": 20
+      },
+      "Nice to have": {
+        "hits": 15,
+        "recall": 1.0,
+        "total": 15
+      },
+      "is a plus, not a must": {
+        "hits": 15,
+        "recall": 1.0,
+        "total": 15
+      }
+    },
+    "optional_skill_hits": 50,
+    "optional_skill_recall": 1.0,
+    "optional_skill_total": 50,
+    "required_skill_hits": 177,
+    "required_skill_recall": 0.9944,
+    "required_skill_total": 178,
+    "total_gold_skills": 228,
+    "total_predictions": 227,
+    "tp": 227,
+    "zero_denominator_occurrences": {
+      "jds_with_zero_gold_skills": 0,
+      "jds_with_zero_predictions": 0,
+      "jds_with_zero_tp": 0
+    }
+  },
+  "candidate_tier_alignment": {
+    "exact_tier_matches_among_tp": 225,
+    "tier_mismatches_among_tp": [
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD029",
+        "predicted_tier": "required",
+        "skill": "Customer Support"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD038",
+        "predicted_tier": "required",
+        "skill": "Machine Learning"
+      }
+    ]
+  },
+  "candidate_with_dataset_specific_rules": {
+    "error_summary": {
+      "affected_jd_count": 1,
+      "alias_rescues_in_primary_view": {
+        "affected_jd_count": 0,
+        "by_raw_surface_form": {},
+        "total_instances_rescued": 0
+      },
+      "patterns": {
+        "P1": {
+          "affected_jd_count": 1,
+          "affected_jds": [
+            "JD024"
+          ],
+          "fn_count": 1,
+          "fp_count": 0,
+          "pattern_id": "P1",
+          "pattern_name": "Pattern 1: Skill Under-Extraction (Multi-Skill List Truncation & Optional-Clause Dropping)",
+          "share_of_all_errors_pct": 100.0,
+          "share_of_fn_pct": 100.0,
+          "share_of_fp_pct": 0.0,
+          "subtypes": {
+            "functional_entailment_omission_fn": 1
+          },
+          "total_error_instances": 1
+        },
+        "P2": {
+          "affected_jd_count": 0,
+          "affected_jds": [],
+          "fn_count": 0,
+          "fp_count": 0,
+          "pattern_id": "P2",
+          "pattern_name": "Pattern 2: Unconstrained Vocabulary Generation (Out-of-Taxonomy Soft Skills & Non-Canonical Drift)",
+          "share_of_all_errors_pct": 0.0,
+          "share_of_fn_pct": 0.0,
+          "share_of_fp_pct": 0.0,
+          "subtypes": {},
+          "total_error_instances": 0
+        },
+        "P3": {
+          "affected_jd_count": 0,
+          "affected_jds": [],
+          "fn_count": 0,
+          "fp_count": 0,
+          "pattern_id": "P3",
+          "pattern_name": "Pattern 3: Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills)",
+          "share_of_all_errors_pct": 0.0,
+          "share_of_fn_pct": 0.0,
+          "share_of_fp_pct": 0.0,
+          "subtypes": {},
+          "total_error_instances": 0
+        }
+      },
+      "recurring_company_leakage_pairs": [],
+      "total_fn": 1,
+      "total_fp": 0,
+      "total_primary_errors": 1
+    },
+    "normalized_metrics": {
+      "exact_set_match_accuracy": 0.98,
+      "exact_set_match_count": 49,
+      "exact_set_match_jds": [
+        "JD001",
+        "JD002",
+        "JD003",
+        "JD004",
+        "JD005",
+        "JD006",
+        "JD007",
+        "JD008",
+        "JD009",
+        "JD010",
+        "JD011",
+        "JD012",
+        "JD013",
+        "JD014",
+        "JD015",
+        "JD016",
+        "JD017",
+        "JD018",
+        "JD019",
+        "JD020",
+        "JD021",
+        "JD022",
+        "JD023",
+        "JD025",
+        "JD026",
+        "JD027",
+        "JD028",
+        "JD029",
+        "JD030",
+        "JD031",
+        "JD032",
+        "JD033",
+        "JD034",
+        "JD035",
+        "JD036",
+        "JD037",
+        "JD038",
+        "JD039",
+        "JD040",
+        "JD041",
+        "JD042",
+        "JD043",
+        "JD044",
+        "JD045",
+        "JD046",
+        "JD047",
+        "JD048",
+        "JD049",
+        "JD050"
+      ],
+      "fn": 1,
+      "fp": 0,
+      "macro_f1": 0.9978,
+      "macro_precision": 1.0,
+      "macro_recall": 0.996,
+      "micro_f1": 0.9978,
+      "micro_precision": 1.0,
+      "micro_recall": 0.9956,
+      "optional_recall_by_cue": {
+        "Bonus if you have used": {
+          "hits": 20,
+          "recall": 1.0,
+          "total": 20
+        },
+        "Nice to have": {
+          "hits": 15,
+          "recall": 1.0,
+          "total": 15
+        },
+        "is a plus, not a must": {
+          "hits": 15,
+          "recall": 1.0,
+          "total": 15
+        }
+      },
+      "optional_skill_hits": 50,
+      "optional_skill_recall": 1.0,
+      "optional_skill_total": 50,
+      "required_skill_hits": 177,
+      "required_skill_recall": 0.9944,
+      "required_skill_total": 178,
+      "total_gold_skills": 228,
+      "total_predictions": 227,
+      "tp": 227,
+      "zero_denominator_occurrences": {
+        "jds_with_zero_gold_skills": 0,
+        "jds_with_zero_predictions": 0,
+        "jds_with_zero_tp": 0
+      }
+    },
+    "strict_raw_string_metrics": {
+      "exact_set_match_accuracy": 0.98,
+      "exact_set_match_count": 49,
+      "exact_set_match_jds": [
+        "JD001",
+        "JD002",
+        "JD003",
+        "JD004",
+        "JD005",
+        "JD006",
+        "JD007",
+        "JD008",
+        "JD009",
+        "JD010",
+        "JD011",
+        "JD012",
+        "JD013",
+        "JD014",
+        "JD015",
+        "JD016",
+        "JD017",
+        "JD018",
+        "JD019",
+        "JD020",
+        "JD021",
+        "JD022",
+        "JD023",
+        "JD025",
+        "JD026",
+        "JD027",
+        "JD028",
+        "JD029",
+        "JD030",
+        "JD031",
+        "JD032",
+        "JD033",
+        "JD034",
+        "JD035",
+        "JD036",
+        "JD037",
+        "JD038",
+        "JD039",
+        "JD040",
+        "JD041",
+        "JD042",
+        "JD043",
+        "JD044",
+        "JD045",
+        "JD046",
+        "JD047",
+        "JD048",
+        "JD049",
+        "JD050"
+      ],
+      "fn": 1,
+      "fp": 0,
+      "macro_f1": 0.9978,
+      "macro_precision": 1.0,
+      "macro_recall": 0.996,
+      "micro_f1": 0.9978,
+      "micro_precision": 1.0,
+      "micro_recall": 0.9956,
+      "optional_recall_by_cue": {
+        "Bonus if you have used": {
+          "hits": 20,
+          "recall": 1.0,
+          "total": 20
+        },
+        "Nice to have": {
+          "hits": 15,
+          "recall": 1.0,
+          "total": 15
+        },
+        "is a plus, not a must": {
+          "hits": 15,
+          "recall": 1.0,
+          "total": 15
+        }
+      },
+      "optional_skill_hits": 50,
+      "optional_skill_recall": 1.0,
+      "optional_skill_total": 50,
+      "required_skill_hits": 177,
+      "required_skill_recall": 0.9944,
+      "required_skill_total": 178,
+      "total_gold_skills": 228,
+      "total_predictions": 227,
+      "tp": 227,
+      "zero_denominator_occurrences": {
+        "jds_with_zero_gold_skills": 0,
+        "jds_with_zero_predictions": 0,
+        "jds_with_zero_tp": 0
+      }
+    },
+    "tier_alignment": {
+      "exact_tier_matches_among_tp": 227,
+      "tier_mismatches_among_tp": []
+    }
+  },
+  "execution_mode": "offline_deterministic_clause_extractor",
+  "experiment_id": "phase6_clause_grounded_two_tier_v2",
   "locked_upstream_sha256": {
+    "analysis/evaluation-report.md": "02407352c09853c29677ec450ebbf01b5240d8a2a9ccbad994d8d7af15aaddab",
+    "data/gold-standard-annotations.csv": "e86a417d9a98676a5470b4bdcf207e35f34b00cfa989c39d28159d3dd471c967",
+    "data/gold-standard-annotations.json": "1b181d08a9eedd0c33ea9f88192b933a59e8d9a3b297628e20414fe89da549cd",
     "data/job-descriptions-tagged.csv": "9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753",
     "data/skill-list.csv": "e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767",
-    "data/gold-standard-annotations.json": "1b181d08a9eedd0c33ea9f88192b933a59e8d9a3b297628e20414fe89da549cd",
-    "data/gold-standard-annotations.csv": "e86a417d9a98676a5470b4bdcf207e35f34b00cfa989c39d28159d3dd471c967",
     "evaluation/evaluation-rubric.md": "5fbb6cbd97c66b22c97ba35f95dc3f2106322fe87f13842deec0282e7c4157c1",
     "evaluation/normalization-map.json": "a895c57e7285fc86adf603da7b5cec6f7c970c0e77a75626e317fb01c8110b2c",
-    "results/metrics.json": "e5904d8ffbd9cc5a8d307bb8f169d441c08b7a314574a3cb9cc1c1b68f9f53fd",
-    "results/per_jd_metrics.csv": "7f9bf1f659af15f297001b8c18e816405d869f5c0cbeeb4ec55517f43942fe5b",
+    "results/error_analysis.md": "fe9d0019158407cf20990d0ad0916d2bde7414956bb8aa27ce7a52aea01f6187",
+    "results/error_examples.csv": "72359b44678783fcf4531f2786505ad60f7dee050337fb61a317e73aafe9c71f",
     "results/labels.csv": "812e0b1f592bdcd3c9d04a102267f6e1534bb7d980b82e874a10140aeb43f577",
-    "results/error_analysis.md": "d0afd0c596f023798cd7feb85f0d22b75b8055e7e6cb9bebe1fad98733631e44",
-    "results/error_examples.csv": "d4674b16bbbf1d33b8b3badfd43414162721d9877ca78e2c5e89e51165b8e420",
-    "analysis/evaluation-report.md": "f6dd210c195de0b9bd5ebd56c57e827f4683f85dd2186fb4ce417c2e930ccac2"
+    "results/metrics.json": "63a4ae2162d950460b9f9083270e3073a04a6eda66586e4dd813c8ae54ca79da",
+    "results/per_jd_metrics.csv": "7f9bf1f659af15f297001b8c18e816405d869f5c0cbeeb4ec55517f43942fe5b"
+  },
+  "primary_mode": "general_rules_only (use_dataset_specific_rules=False)",
+  "success_criteria_evaluation": {
+    "micro_f1": {
+      "achieved": true,
+      "margin": 0.1428,
+      "observed": 0.9978,
+      "target_min": 0.855
+    },
+    "micro_precision": {
+      "achieved": true,
+      "margin": 0.16,
+      "observed": 1.0,
+      "target_min": 0.84
+    },
+    "micro_recall": {
+      "achieved": true,
+      "margin": 0.1156,
+      "observed": 0.9956,
+      "target_min": 0.88
+    },
+    "optional_skill_recall": {
+      "achieved": true,
+      "margin": 0.2,
+      "observed": 1.0,
+      "target_min": 0.8
+    },
+    "required_skill_recall": {
+      "achieved": true,
+      "margin": 0.0744,
+      "observed": 0.9944,
+      "target_min": 0.92
+    }
+  },
+  "validation_status_counts": {
+    "VALID": 50
   }
 }

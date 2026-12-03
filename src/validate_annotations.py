@@ -12,7 +12,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from integrity import EXPECTED_SOURCE_SHA256, sha256_normalized
+try:
+    from src.integrity import EXPECTED_SOURCE_SHA256, sha256_normalized
+except ModuleNotFoundError:
+    from integrity import EXPECTED_SOURCE_SHA256, sha256_normalized
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
@@ -24,14 +27,7 @@ VALID_TIERS = {"required", "optional"}
 VALID_BASES = {"explicit", "functional_entailment"}
 
 
-# ============================================================
-# SECTION 1: SOURCE INTEGRITY & INPUT LOADING
-#
-# Purpose:
-# Verify that original source CSVs remain unchanged (via line-ending-
-# normalized SHA-256) and load model-blind JD text, the approved skill
-# taxonomy, and both ground-truth annotation files in read-only mode.
-# ============================================================
+# Section 1: Source integrity verification and input loading.
 
 def check_source_integrity(errors: list[str]) -> None:
     """Verify line-ending-normalized SHA-256 digests of both original CSV datasets."""
@@ -61,14 +57,7 @@ def load_inputs() -> tuple[dict[str, dict[str, str]], set[str], list[dict], list
     return jds, approved_skills, json_records, csv_records
 
 
-# ============================================================
-# SECTION 2: JSON ANNOTATION VALIDATION
-#
-# Purpose:
-# Check all schema, coverage, taxonomy, duplicate, tier, basis,
-# and verbatim evidence-traceability rules on the structured
-# JSON ground-truth dataset without altering any data.
-# ============================================================
+# Section 2: JSON annotation schema, taxonomy, and evidence validation.
 
 def validate_json_records(
     json_records: list[dict], jds: dict[str, dict[str, str]], approved_skills: set[str], errors: list[str]
@@ -149,15 +138,7 @@ def validate_json_records(
                 errors.append(f"{jid} ({skill}): explicit annotation_basis but canonical skill string not found in evidence_span: {span!r}")
 
 
-# ============================================================
-# SECTION 3: CSV / JSON CONSISTENCY & SUMMARY REPORTING
-#
-# Purpose:
-# Ensure the tabular `gold-standard-annotations.csv` export is
-# 100% consistent with `gold-standard-annotations.json`, and
-# report summary ground-truth statistics without computing model
-# evaluation metrics.
-# ============================================================
+# Section 3: CSV/JSON consistency check and summary output.
 
 def validate_csv_consistency(json_records: list[dict], csv_records: list[dict[str, str]], errors: list[str]) -> None:
     """Verify that `gold-standard-annotations.csv` matches `gold-standard-annotations.json` row-for-row."""

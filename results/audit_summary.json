@@ -1,90 +1,12 @@
 {
-  "file_integrity": {
-    "job-descriptions-tagged.csv": {
-      "relative_path": "data/job-descriptions-tagged.csv",
-      "normalized_size_bytes": 18728,
-      "sha256": "9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753"
-    },
-    "skill-list.csv": {
-      "relative_path": "data/skill-list.csv",
-      "normalized_size_bytes": 542,
-      "sha256": "e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767"
-    }
-  },
   "data_quality": {
-    "jd_structure": {
-      "file_name": "job-descriptions-tagged.csv",
-      "relative_path": "data/job-descriptions-tagged.csv",
-      "num_rows": 50,
-      "num_columns": 5,
-      "column_names": [
-        "jd_id",
-        "title",
-        "company",
-        "description",
-        "model_tags"
-      ],
-      "encoding": "ASCII (valid UTF-8, no BOM)",
-      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
-      "column_types": {
-        "jd_id": "string (structured ID, `JD###`)",
-        "title": "string (categorical text)",
-        "company": "string (categorical text)",
-        "description": "string (free-text paragraph)",
-        "model_tags": "string (semicolon-delimited tag list, `; `)"
-      }
-    },
-    "skill_structure": {
-      "file_name": "skill-list.csv",
-      "relative_path": "data/skill-list.csv",
-      "num_rows": 54,
-      "num_columns": 1,
-      "column_names": [
-        "skill"
-      ],
-      "encoding": "ASCII (valid UTF-8, no BOM)",
-      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
-      "column_types": {
-        "skill": "string (canonical skill name)"
-      }
-    },
     "jd_quality": {
-      "total_jds": 50,
-      "unique_jd_ids": 50,
-      "jd_id_range": "JD001 to JD050",
-      "duplicate_jd_ids": [],
-      "duplicate_rows": 0,
-      "duplicate_descriptions": 0,
-      "missing_by_column": {
-        "jd_id": 0,
-        "title": 0,
-        "company": 0,
-        "description": 0,
-        "model_tags": 0
-      },
-      "short_or_malformed_jds": [],
       "char_length": {
-        "min": 253,
         "max": 316,
-        "mean": 284.96
+        "mean": 284.96,
+        "min": 253
       },
-      "word_count": {
-        "min": 40,
-        "max": 52,
-        "mean": 48.02
-      },
-      "title_counts": {
-        "Backend Developer Intern": 5,
-        "Content Writer Intern": 5,
-        "Customer Support Intern": 5,
-        "Data Analyst Intern": 5,
-        "Finance Intern": 5,
-        "Frontend Developer Intern": 5,
-        "HR Intern": 5,
-        "Machine Learning Intern": 5,
-        "Marketing Intern": 5,
-        "UI/UX Design Intern": 5
-      },
+      "communication_boilerplate_count": 50,
       "company_counts": {
         "Brightlane Retail": 3,
         "Kite Learning": 6,
@@ -97,40 +19,89 @@
         "Tarang Media": 6,
         "Vayu Mobility": 5
       },
-      "requirement_clause_counts": {
-        "You will use": 19,
-        "We need someone who knows": 14,
-        "Required:": 10,
-        "You must be comfortable with": 7
+      "duplicate_descriptions": 0,
+      "duplicate_jd_ids": [],
+      "duplicate_rows": 0,
+      "jd_id_range": "JD001 to JD050",
+      "missing_by_column": {
+        "company": 0,
+        "description": 0,
+        "jd_id": 0,
+        "model_tags": 0,
+        "title": 0
       },
       "optional_clause_counts": {
         "Bonus if you have used": 20,
         "Nice to have:": 15,
         "is a plus, not a must.": 15
       },
-      "communication_boilerplate_count": 50
+      "requirement_clause_counts": {
+        "Required:": 10,
+        "We need someone who knows": 14,
+        "You must be comfortable with": 7,
+        "You will use": 19
+      },
+      "short_or_malformed_jds": [],
+      "title_counts": {
+        "Backend Developer Intern": 5,
+        "Content Writer Intern": 5,
+        "Customer Support Intern": 5,
+        "Data Analyst Intern": 5,
+        "Finance Intern": 5,
+        "Frontend Developer Intern": 5,
+        "HR Intern": 5,
+        "Machine Learning Intern": 5,
+        "Marketing Intern": 5,
+        "UI/UX Design Intern": 5
+      },
+      "total_jds": 50,
+      "unique_jd_ids": 50,
+      "word_count": {
+        "max": 52,
+        "mean": 48.02,
+        "min": 40
+      }
+    },
+    "jd_structure": {
+      "column_names": [
+        "jd_id",
+        "title",
+        "company",
+        "description",
+        "model_tags"
+      ],
+      "column_types": {
+        "company": "string (categorical text)",
+        "description": "string (free-text paragraph)",
+        "jd_id": "string (structured ID, `JD###`)",
+        "model_tags": "string (semicolon-delimited tag list, `; `)",
+        "title": "string (categorical text)"
+      },
+      "encoding": "ASCII (valid UTF-8, no BOM)",
+      "file_name": "job-descriptions-tagged.csv",
+      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
+      "num_columns": 5,
+      "num_rows": 50,
+      "relative_path": "data/job-descriptions-tagged.csv"
     },
     "skill_list_quality": {
-      "skill_column": "skill",
-      "total_approved_skills": 54,
-      "unique_approved_skills": 54,
       "blank_entries": 0,
-      "duplicate_skills": [],
-      "case_insensitive_duplicates": [],
-      "spacing_issues": [],
-      "punctuated_skills": [
-        "C++",
-        "Node.js"
-      ],
-      "is_ascii_sorted": true,
       "british_spelling_terms": [
         "Financial Modelling"
       ],
+      "case_insensitive_duplicates": [],
+      "duplicate_skills": [],
+      "is_ascii_sorted": true,
       "lexical_neighbor_pairs": [
         "Copy Editing / Copywriting",
         "Email Marketing / Social Media Marketing",
         "Research / User Research"
       ],
+      "punctuated_skills": [
+        "C++",
+        "Node.js"
+      ],
+      "skill_column": "skill",
       "skills_never_verbatim_in_jd_text": [
         "AWS",
         "Blockchain",
@@ -141,26 +112,296 @@
         "Looker",
         "R",
         "SAP"
-      ]
+      ],
+      "spacing_issues": [],
+      "total_approved_skills": 54,
+      "unique_approved_skills": 54
+    },
+    "skill_structure": {
+      "column_names": [
+        "skill"
+      ],
+      "column_types": {
+        "skill": "string (canonical skill name)"
+      },
+      "encoding": "ASCII (valid UTF-8, no BOM)",
+      "file_name": "skill-list.csv",
+      "hash_normalization": "LF-normalized (\\r\\n -> \\n)",
+      "num_columns": 1,
+      "num_rows": 54,
+      "relative_path": "data/skill-list.csv"
+    }
+  },
+  "file_integrity": {
+    "job-descriptions-tagged.csv": {
+      "normalized_size_bytes": 18728,
+      "relative_path": "data/job-descriptions-tagged.csv",
+      "sha256": "9ca7b9560cd12d372a61197807cf2f553dfdd10b691a426bc9429dea6c9e4753"
+    },
+    "skill-list.csv": {
+      "normalized_size_bytes": 542,
+      "relative_path": "data/skill-list.csv",
+      "sha256": "e4d7c48930ca2c361ebf7adf0220b16f50dcf2d41914ac56eda18e7c578c0767"
     }
   },
   "model_tag_analysis": {
-    "is_consistently_structured": true,
     "delimiter_issue_jds": [],
-    "within_jd_duplicate_jds": [],
-    "total_tag_instances": 200,
-    "unique_tag_strings": 61,
+    "formatting": {
+      "case_collisions": {},
+      "extra_space_tags": [],
+      "lowercase_initial_tags": [],
+      "punctuated_tags": [
+        "Node.js"
+      ]
+    },
+    "is_consistently_structured": true,
+    "tag_frequencies": [
+      {
+        "count": 10,
+        "tag": "Python"
+      },
+      {
+        "count": 8,
+        "tag": "Microsoft Excel"
+      },
+      {
+        "count": 7,
+        "tag": "Leadership"
+      },
+      {
+        "count": 6,
+        "tag": "Git"
+      },
+      {
+        "count": 6,
+        "tag": "SQL"
+      },
+      {
+        "count": 6,
+        "tag": "Statistics"
+      },
+      {
+        "count": 5,
+        "tag": "Email Marketing"
+      },
+      {
+        "count": 5,
+        "tag": "Excel"
+      },
+      {
+        "count": 5,
+        "tag": "PyTorch"
+      },
+      {
+        "count": 5,
+        "tag": "Recruiting"
+      },
+      {
+        "count": 5,
+        "tag": "SEO"
+      },
+      {
+        "count": 4,
+        "tag": "Accounting"
+      },
+      {
+        "count": 4,
+        "tag": "Customer Support"
+      },
+      {
+        "count": 4,
+        "tag": "Data Cleaning"
+      },
+      {
+        "count": 4,
+        "tag": "Financial Modeling"
+      },
+      {
+        "count": 4,
+        "tag": "Google Analytics"
+      },
+      {
+        "count": 4,
+        "tag": "Machine Learning"
+      },
+      {
+        "count": 4,
+        "tag": "Node"
+      },
+      {
+        "count": 4,
+        "tag": "Pandas"
+      },
+      {
+        "count": 4,
+        "tag": "Research"
+      },
+      {
+        "count": 4,
+        "tag": "SAP"
+      },
+      {
+        "count": 4,
+        "tag": "Tally"
+      },
+      {
+        "count": 4,
+        "tag": "Wireframing"
+      },
+      {
+        "count": 4,
+        "tag": "Written English"
+      },
+      {
+        "count": 3,
+        "tag": "Blockchain"
+      },
+      {
+        "count": 3,
+        "tag": "CSS"
+      },
+      {
+        "count": 3,
+        "tag": "Canva"
+      },
+      {
+        "count": 3,
+        "tag": "Content Writing"
+      },
+      {
+        "count": 3,
+        "tag": "Copywriting"
+      },
+      {
+        "count": 3,
+        "tag": "Design Systems"
+      },
+      {
+        "count": 3,
+        "tag": "Figma"
+      },
+      {
+        "count": 3,
+        "tag": "HR Operations"
+      },
+      {
+        "count": 3,
+        "tag": "Interviewing"
+      },
+      {
+        "count": 3,
+        "tag": "JavaScript"
+      },
+      {
+        "count": 3,
+        "tag": "Kubernetes"
+      },
+      {
+        "count": 3,
+        "tag": "Problem Solving"
+      },
+      {
+        "count": 3,
+        "tag": "React"
+      },
+      {
+        "count": 3,
+        "tag": "Teamwork"
+      },
+      {
+        "count": 3,
+        "tag": "TypeScript"
+      },
+      {
+        "count": 3,
+        "tag": "User Research"
+      },
+      {
+        "count": 3,
+        "tag": "WordPress"
+      },
+      {
+        "count": 3,
+        "tag": "Zendesk"
+      },
+      {
+        "count": 2,
+        "tag": "Communication"
+      },
+      {
+        "count": 2,
+        "tag": "Docker"
+      },
+      {
+        "count": 2,
+        "tag": "GST"
+      },
+      {
+        "count": 2,
+        "tag": "PostgreSQL"
+      },
+      {
+        "count": 2,
+        "tag": "Prototyping"
+      },
+      {
+        "count": 2,
+        "tag": "Social Media Marketing"
+      },
+      {
+        "count": 2,
+        "tag": "Tableau"
+      },
+      {
+        "count": 1,
+        "tag": "API"
+      },
+      {
+        "count": 1,
+        "tag": "Copy Editing"
+      },
+      {
+        "count": 1,
+        "tag": "Financial Modelling"
+      },
+      {
+        "count": 1,
+        "tag": "HTML"
+      },
+      {
+        "count": 1,
+        "tag": "JS"
+      },
+      {
+        "count": 1,
+        "tag": "ML"
+      },
+      {
+        "count": 1,
+        "tag": "Node.js"
+      },
+      {
+        "count": 1,
+        "tag": "Postgres"
+      },
+      {
+        "count": 1,
+        "tag": "Power BI"
+      },
+      {
+        "count": 1,
+        "tag": "REST APIs"
+      },
+      {
+        "count": 1,
+        "tag": "Social Media"
+      },
+      {
+        "count": 1,
+        "tag": "Time Management"
+      }
+    ],
     "tags_per_jd": {
-      "min": 1,
-      "max": 7,
-      "mean": 4,
-      "median": 4.0,
-      "min_jds": [
-        "JD010"
-      ],
-      "max_jds": [
-        "JD011"
-      ],
       "distribution": {
         "1": 1,
         "2": 5,
@@ -170,31 +411,40 @@
         "6": 7,
         "7": 1
       },
+      "max": 7,
+      "max_jds": [
+        "JD011"
+      ],
+      "mean": 4,
+      "median": 4.0,
+      "min": 1,
+      "min_jds": [
+        "JD010"
+      ],
       "per_jd": [
         {
           "jd_id": "JD001",
-          "title": "Data Analyst Intern",
           "tag_count": 4,
           "tags": [
             "Statistics",
             "Microsoft Excel",
             "Teamwork",
             "Python"
-          ]
+          ],
+          "title": "Data Analyst Intern"
         },
         {
           "jd_id": "JD002",
-          "title": "Frontend Developer Intern",
           "tag_count": 3,
           "tags": [
             "TypeScript",
             "JavaScript",
             "CSS"
-          ]
+          ],
+          "title": "Frontend Developer Intern"
         },
         {
           "jd_id": "JD003",
-          "title": "Backend Developer Intern",
           "tag_count": 5,
           "tags": [
             "REST APIs",
@@ -202,11 +452,11 @@
             "Node",
             "Leadership",
             "Docker"
-          ]
+          ],
+          "title": "Backend Developer Intern"
         },
         {
           "jd_id": "JD004",
-          "title": "Content Writer Intern",
           "tag_count": 5,
           "tags": [
             "SEO",
@@ -214,11 +464,11 @@
             "Research",
             "Content Writing",
             "SAP"
-          ]
+          ],
+          "title": "Content Writer Intern"
         },
         {
           "jd_id": "JD005",
-          "title": "Marketing Intern",
           "tag_count": 6,
           "tags": [
             "Email Marketing",
@@ -227,22 +477,22 @@
             "Copywriting",
             "Machine Learning",
             "Social Media Marketing"
-          ]
+          ],
+          "title": "Marketing Intern"
         },
         {
           "jd_id": "JD006",
-          "title": "UI/UX Design Intern",
           "tag_count": 4,
           "tags": [
             "Design Systems",
             "User Research",
             "Wireframing",
             "Figma"
-          ]
+          ],
+          "title": "UI/UX Design Intern"
         },
         {
           "jd_id": "JD007",
-          "title": "Finance Intern",
           "tag_count": 5,
           "tags": [
             "Financial Modeling",
@@ -250,11 +500,11 @@
             "Microsoft Excel",
             "GST",
             "Kubernetes"
-          ]
+          ],
+          "title": "Finance Intern"
         },
         {
           "jd_id": "JD008",
-          "title": "Machine Learning Intern",
           "tag_count": 5,
           "tags": [
             "Python",
@@ -262,29 +512,29 @@
             "SQL",
             "Time Management",
             "PyTorch"
-          ]
+          ],
+          "title": "Machine Learning Intern"
         },
         {
           "jd_id": "JD009",
-          "title": "Customer Support Intern",
           "tag_count": 3,
           "tags": [
             "Zendesk",
             "Customer Support",
             "Written English"
-          ]
+          ],
+          "title": "Customer Support Intern"
         },
         {
           "jd_id": "JD010",
-          "title": "HR Intern",
           "tag_count": 1,
           "tags": [
             "Recruiting"
-          ]
+          ],
+          "title": "HR Intern"
         },
         {
           "jd_id": "JD011",
-          "title": "Data Analyst Intern",
           "tag_count": 7,
           "tags": [
             "SQL",
@@ -294,71 +544,71 @@
             "Python",
             "Tableau",
             "Microsoft Excel"
-          ]
+          ],
+          "title": "Data Analyst Intern"
         },
         {
           "jd_id": "JD012",
-          "title": "Frontend Developer Intern",
           "tag_count": 4,
           "tags": [
             "TypeScript",
             "Kubernetes",
             "CSS",
             "Git"
-          ]
+          ],
+          "title": "Frontend Developer Intern"
         },
         {
           "jd_id": "JD013",
-          "title": "Backend Developer Intern",
           "tag_count": 3,
           "tags": [
             "Problem Solving",
             "Python",
             "Node"
-          ]
+          ],
+          "title": "Backend Developer Intern"
         },
         {
           "jd_id": "JD014",
-          "title": "Content Writer Intern",
           "tag_count": 2,
           "tags": [
             "Research",
             "SEO"
-          ]
+          ],
+          "title": "Content Writer Intern"
         },
         {
           "jd_id": "JD015",
-          "title": "Marketing Intern",
           "tag_count": 4,
           "tags": [
             "Email Marketing",
             "Copywriting",
             "Leadership",
             "Google Analytics"
-          ]
+          ],
+          "title": "Marketing Intern"
         },
         {
           "jd_id": "JD016",
-          "title": "UI/UX Design Intern",
           "tag_count": 2,
           "tags": [
             "Prototyping",
             "Design Systems"
-          ]
+          ],
+          "title": "UI/UX Design Intern"
         },
         {
           "jd_id": "JD017",
-          "title": "Finance Intern",
           "tag_count": 3,
           "tags": [
             "Tally",
             "Accounting",
             "Financial Modeling"
-          ]
+          ],
+          "title": "Finance Intern"
         },
         {
           "jd_id": "JD018",
-          "title": "Machine Learning Intern",
           "tag_count": 5,
           "tags": [
             "Pandas",
@@ -366,42 +616,42 @@
             "Machine Learning",
             "PyTorch",
             "Blockchain"
-          ]
+          ],
+          "title": "Machine Learning Intern"
         },
         {
           "jd_id": "JD019",
-          "title": "Customer Support Intern",
           "tag_count": 3,
           "tags": [
             "Microsoft Excel",
             "Teamwork",
             "Customer Support"
-          ]
+          ],
+          "title": "Customer Support Intern"
         },
         {
           "jd_id": "JD020",
-          "title": "HR Intern",
           "tag_count": 3,
           "tags": [
             "Recruiting",
             "Interviewing",
             "Excel"
-          ]
+          ],
+          "title": "HR Intern"
         },
         {
           "jd_id": "JD021",
-          "title": "Data Analyst Intern",
           "tag_count": 4,
           "tags": [
             "Tableau",
             "Data Cleaning",
             "SQL",
             "Statistics"
-          ]
+          ],
+          "title": "Data Analyst Intern"
         },
         {
           "jd_id": "JD022",
-          "title": "Frontend Developer Intern",
           "tag_count": 5,
           "tags": [
             "Git",
@@ -409,11 +659,11 @@
             "CSS",
             "TypeScript",
             "JS"
-          ]
+          ],
+          "title": "Frontend Developer Intern"
         },
         {
           "jd_id": "JD023",
-          "title": "Backend Developer Intern",
           "tag_count": 6,
           "tags": [
             "Node",
@@ -422,21 +672,21 @@
             "Python",
             "PostgreSQL",
             "Communication"
-          ]
+          ],
+          "title": "Backend Developer Intern"
         },
         {
           "jd_id": "JD024",
-          "title": "Content Writer Intern",
           "tag_count": 3,
           "tags": [
             "WordPress",
             "Copy Editing",
             "SEO"
-          ]
+          ],
+          "title": "Content Writer Intern"
         },
         {
           "jd_id": "JD025",
-          "title": "Marketing Intern",
           "tag_count": 5,
           "tags": [
             "Email Marketing",
@@ -444,52 +694,52 @@
             "Google Analytics",
             "Kubernetes",
             "Canva"
-          ]
+          ],
+          "title": "Marketing Intern"
         },
         {
           "jd_id": "JD026",
-          "title": "UI/UX Design Intern",
           "tag_count": 4,
           "tags": [
             "Leadership",
             "Design Systems",
             "Wireframing",
             "Figma"
-          ]
+          ],
+          "title": "UI/UX Design Intern"
         },
         {
           "jd_id": "JD027",
-          "title": "Finance Intern",
           "tag_count": 3,
           "tags": [
             "Problem Solving",
             "Tally",
             "Financial Modeling"
-          ]
+          ],
+          "title": "Finance Intern"
         },
         {
           "jd_id": "JD028",
-          "title": "Machine Learning Intern",
           "tag_count": 3,
           "tags": [
             "Pandas",
             "Python",
             "PyTorch"
-          ]
+          ],
+          "title": "Machine Learning Intern"
         },
         {
           "jd_id": "JD029",
-          "title": "Customer Support Intern",
           "tag_count": 3,
           "tags": [
             "Microsoft Excel",
             "Written English",
             "Customer Support"
-          ]
+          ],
+          "title": "Customer Support Intern"
         },
         {
           "jd_id": "JD030",
-          "title": "HR Intern",
           "tag_count": 5,
           "tags": [
             "Excel",
@@ -497,11 +747,11 @@
             "HR Operations",
             "Blockchain",
             "Leadership"
-          ]
+          ],
+          "title": "HR Intern"
         },
         {
           "jd_id": "JD031",
-          "title": "Data Analyst Intern",
           "tag_count": 5,
           "tags": [
             "Data Cleaning",
@@ -509,44 +759,44 @@
             "Communication",
             "Excel",
             "Statistics"
-          ]
+          ],
+          "title": "Data Analyst Intern"
         },
         {
           "jd_id": "JD032",
-          "title": "Frontend Developer Intern",
           "tag_count": 4,
           "tags": [
             "HTML",
             "Git",
             "React",
             "JavaScript"
-          ]
+          ],
+          "title": "Frontend Developer Intern"
         },
         {
           "jd_id": "JD033",
-          "title": "Backend Developer Intern",
           "tag_count": 4,
           "tags": [
             "Node.js",
             "Postgres",
             "Python",
             "Git"
-          ]
+          ],
+          "title": "Backend Developer Intern"
         },
         {
           "jd_id": "JD034",
-          "title": "Content Writer Intern",
           "tag_count": 4,
           "tags": [
             "WordPress",
             "Content Writing",
             "Research",
             "SEO"
-          ]
+          ],
+          "title": "Content Writer Intern"
         },
         {
           "jd_id": "JD035",
-          "title": "Marketing Intern",
           "tag_count": 6,
           "tags": [
             "Google Analytics",
@@ -555,31 +805,31 @@
             "Email Marketing",
             "Social Media Marketing",
             "Copywriting"
-          ]
+          ],
+          "title": "Marketing Intern"
         },
         {
           "jd_id": "JD036",
-          "title": "UI/UX Design Intern",
           "tag_count": 3,
           "tags": [
             "Wireframing",
             "Figma",
             "User Research"
-          ]
+          ],
+          "title": "UI/UX Design Intern"
         },
         {
           "jd_id": "JD037",
-          "title": "Finance Intern",
           "tag_count": 3,
           "tags": [
             "Financial Modelling",
             "Accounting",
             "Tally"
-          ]
+          ],
+          "title": "Finance Intern"
         },
         {
           "jd_id": "JD038",
-          "title": "Machine Learning Intern",
           "tag_count": 6,
           "tags": [
             "SQL",
@@ -588,11 +838,11 @@
             "Pandas",
             "PyTorch",
             "Statistics"
-          ]
+          ],
+          "title": "Machine Learning Intern"
         },
         {
           "jd_id": "JD039",
-          "title": "Customer Support Intern",
           "tag_count": 5,
           "tags": [
             "Zendesk",
@@ -600,11 +850,11 @@
             "Microsoft Excel",
             "Teamwork",
             "Customer Support"
-          ]
+          ],
+          "title": "Customer Support Intern"
         },
         {
           "jd_id": "JD040",
-          "title": "HR Intern",
           "tag_count": 6,
           "tags": [
             "Recruiting",
@@ -613,71 +863,71 @@
             "Leadership",
             "SAP",
             "HR Operations"
-          ]
+          ],
+          "title": "HR Intern"
         },
         {
           "jd_id": "JD041",
-          "title": "Data Analyst Intern",
           "tag_count": 3,
           "tags": [
             "Machine Learning",
             "Data Cleaning",
             "Microsoft Excel"
-          ]
+          ],
+          "title": "Data Analyst Intern"
         },
         {
           "jd_id": "JD042",
-          "title": "Frontend Developer Intern",
           "tag_count": 3,
           "tags": [
             "JavaScript",
             "Git",
             "React"
-          ]
+          ],
+          "title": "Frontend Developer Intern"
         },
         {
           "jd_id": "JD043",
-          "title": "Backend Developer Intern",
           "tag_count": 2,
           "tags": [
             "Node",
             "Git"
-          ]
+          ],
+          "title": "Backend Developer Intern"
         },
         {
           "jd_id": "JD044",
-          "title": "Content Writer Intern",
           "tag_count": 4,
           "tags": [
             "SAP",
             "Research",
             "Content Writing",
             "SEO"
-          ]
+          ],
+          "title": "Content Writer Intern"
         },
         {
           "jd_id": "JD045",
-          "title": "Marketing Intern",
           "tag_count": 2,
           "tags": [
             "Email Marketing",
             "Social Media"
-          ]
+          ],
+          "title": "Marketing Intern"
         },
         {
           "jd_id": "JD046",
-          "title": "UI/UX Design Intern",
           "tag_count": 4,
           "tags": [
             "Wireframing",
             "Prototyping",
             "User Research",
             "Problem Solving"
-          ]
+          ],
+          "title": "UI/UX Design Intern"
         },
         {
           "jd_id": "JD047",
-          "title": "Finance Intern",
           "tag_count": 6,
           "tags": [
             "Accounting",
@@ -686,11 +936,11 @@
             "Tally",
             "GST",
             "Financial Modeling"
-          ]
+          ],
+          "title": "Finance Intern"
         },
         {
           "jd_id": "JD048",
-          "title": "Machine Learning Intern",
           "tag_count": 6,
           "tags": [
             "PyTorch",
@@ -699,494 +949,237 @@
             "Python",
             "Pandas",
             "ML"
-          ]
+          ],
+          "title": "Machine Learning Intern"
         },
         {
           "jd_id": "JD049",
-          "title": "Customer Support Intern",
           "tag_count": 2,
           "tags": [
             "Written English",
             "Zendesk"
-          ]
+          ],
+          "title": "Customer Support Intern"
         },
         {
           "jd_id": "JD050",
-          "title": "HR Intern",
           "tag_count": 4,
           "tags": [
             "Interviewing",
             "Excel",
             "HR Operations",
             "Recruiting"
-          ]
+          ],
+          "title": "HR Intern"
         }
       ]
     },
-    "tag_frequencies": [
-      {
-        "tag": "Python",
-        "count": 10
-      },
-      {
-        "tag": "Microsoft Excel",
-        "count": 8
-      },
-      {
-        "tag": "Leadership",
-        "count": 7
-      },
-      {
-        "tag": "Git",
-        "count": 6
-      },
-      {
-        "tag": "SQL",
-        "count": 6
-      },
-      {
-        "tag": "Statistics",
-        "count": 6
-      },
-      {
-        "tag": "Email Marketing",
-        "count": 5
-      },
-      {
-        "tag": "Excel",
-        "count": 5
-      },
-      {
-        "tag": "PyTorch",
-        "count": 5
-      },
-      {
-        "tag": "Recruiting",
-        "count": 5
-      },
-      {
-        "tag": "SEO",
-        "count": 5
-      },
-      {
-        "tag": "Accounting",
-        "count": 4
-      },
-      {
-        "tag": "Customer Support",
-        "count": 4
-      },
-      {
-        "tag": "Data Cleaning",
-        "count": 4
-      },
-      {
-        "tag": "Financial Modeling",
-        "count": 4
-      },
-      {
-        "tag": "Google Analytics",
-        "count": 4
-      },
-      {
-        "tag": "Machine Learning",
-        "count": 4
-      },
-      {
-        "tag": "Node",
-        "count": 4
-      },
-      {
-        "tag": "Pandas",
-        "count": 4
-      },
-      {
-        "tag": "Research",
-        "count": 4
-      },
-      {
-        "tag": "SAP",
-        "count": 4
-      },
-      {
-        "tag": "Tally",
-        "count": 4
-      },
-      {
-        "tag": "Wireframing",
-        "count": 4
-      },
-      {
-        "tag": "Written English",
-        "count": 4
-      },
-      {
-        "tag": "Blockchain",
-        "count": 3
-      },
-      {
-        "tag": "CSS",
-        "count": 3
-      },
-      {
-        "tag": "Canva",
-        "count": 3
-      },
-      {
-        "tag": "Content Writing",
-        "count": 3
-      },
-      {
-        "tag": "Copywriting",
-        "count": 3
-      },
-      {
-        "tag": "Design Systems",
-        "count": 3
-      },
-      {
-        "tag": "Figma",
-        "count": 3
-      },
-      {
-        "tag": "HR Operations",
-        "count": 3
-      },
-      {
-        "tag": "Interviewing",
-        "count": 3
-      },
-      {
-        "tag": "JavaScript",
-        "count": 3
-      },
-      {
-        "tag": "Kubernetes",
-        "count": 3
-      },
-      {
-        "tag": "Problem Solving",
-        "count": 3
-      },
-      {
-        "tag": "React",
-        "count": 3
-      },
-      {
-        "tag": "Teamwork",
-        "count": 3
-      },
-      {
-        "tag": "TypeScript",
-        "count": 3
-      },
-      {
-        "tag": "User Research",
-        "count": 3
-      },
-      {
-        "tag": "WordPress",
-        "count": 3
-      },
-      {
-        "tag": "Zendesk",
-        "count": 3
-      },
-      {
-        "tag": "Communication",
-        "count": 2
-      },
-      {
-        "tag": "Docker",
-        "count": 2
-      },
-      {
-        "tag": "GST",
-        "count": 2
-      },
-      {
-        "tag": "PostgreSQL",
-        "count": 2
-      },
-      {
-        "tag": "Prototyping",
-        "count": 2
-      },
-      {
-        "tag": "Social Media Marketing",
-        "count": 2
-      },
-      {
-        "tag": "Tableau",
-        "count": 2
-      },
-      {
-        "tag": "API",
-        "count": 1
-      },
-      {
-        "tag": "Copy Editing",
-        "count": 1
-      },
-      {
-        "tag": "Financial Modelling",
-        "count": 1
-      },
-      {
-        "tag": "HTML",
-        "count": 1
-      },
-      {
-        "tag": "JS",
-        "count": 1
-      },
-      {
-        "tag": "ML",
-        "count": 1
-      },
-      {
-        "tag": "Node.js",
-        "count": 1
-      },
-      {
-        "tag": "Postgres",
-        "count": 1
-      },
-      {
-        "tag": "Power BI",
-        "count": 1
-      },
-      {
-        "tag": "REST APIs",
-        "count": 1
-      },
-      {
-        "tag": "Social Media",
-        "count": 1
-      },
-      {
-        "tag": "Time Management",
-        "count": 1
-      }
-    ],
-    "formatting": {
-      "extra_space_tags": [],
-      "lowercase_initial_tags": [],
-      "case_collisions": {},
-      "punctuated_tags": [
-        "Node.js"
-      ]
-    }
+    "total_tag_instances": 200,
+    "unique_tag_strings": 61,
+    "within_jd_duplicate_jds": []
   },
   "vocabulary_comparison": {
-    "exact_match_unique_count": 48,
     "exact_match_instance_count": 166,
     "exact_match_instance_pct": 83.0,
-    "non_exact_unique_count": 13,
-    "non_exact_instance_count": 34,
-    "non_exact_instance_pct": 17.0,
-    "unpredicted_approved_count": 6,
+    "exact_match_unique_count": 48,
     "exact_matches": [
       {
-        "tag": "Accounting",
-        "count": 4
+        "count": 4,
+        "tag": "Accounting"
       },
       {
-        "tag": "Blockchain",
-        "count": 3
+        "count": 3,
+        "tag": "Blockchain"
       },
       {
-        "tag": "CSS",
-        "count": 3
+        "count": 3,
+        "tag": "CSS"
       },
       {
-        "tag": "Canva",
-        "count": 3
+        "count": 3,
+        "tag": "Canva"
       },
       {
-        "tag": "Content Writing",
-        "count": 3
+        "count": 3,
+        "tag": "Content Writing"
       },
       {
-        "tag": "Copy Editing",
-        "count": 1
+        "count": 1,
+        "tag": "Copy Editing"
       },
       {
-        "tag": "Copywriting",
-        "count": 3
+        "count": 3,
+        "tag": "Copywriting"
       },
       {
-        "tag": "Customer Support",
-        "count": 4
+        "count": 4,
+        "tag": "Customer Support"
       },
       {
-        "tag": "Data Cleaning",
-        "count": 4
+        "count": 4,
+        "tag": "Data Cleaning"
       },
       {
-        "tag": "Design Systems",
-        "count": 3
+        "count": 3,
+        "tag": "Design Systems"
       },
       {
-        "tag": "Docker",
-        "count": 2
+        "count": 2,
+        "tag": "Docker"
       },
       {
-        "tag": "Email Marketing",
-        "count": 5
+        "count": 5,
+        "tag": "Email Marketing"
       },
       {
-        "tag": "Figma",
-        "count": 3
+        "count": 3,
+        "tag": "Figma"
       },
       {
-        "tag": "Financial Modelling",
-        "count": 1
+        "count": 1,
+        "tag": "Financial Modelling"
       },
       {
-        "tag": "GST",
-        "count": 2
+        "count": 2,
+        "tag": "GST"
       },
       {
-        "tag": "Git",
-        "count": 6
+        "count": 6,
+        "tag": "Git"
       },
       {
-        "tag": "Google Analytics",
-        "count": 4
+        "count": 4,
+        "tag": "Google Analytics"
       },
       {
-        "tag": "HR Operations",
-        "count": 3
+        "count": 3,
+        "tag": "HR Operations"
       },
       {
-        "tag": "HTML",
-        "count": 1
+        "count": 1,
+        "tag": "HTML"
       },
       {
-        "tag": "Interviewing",
-        "count": 3
+        "count": 3,
+        "tag": "Interviewing"
       },
       {
-        "tag": "JavaScript",
-        "count": 3
+        "count": 3,
+        "tag": "JavaScript"
       },
       {
-        "tag": "Kubernetes",
-        "count": 3
+        "count": 3,
+        "tag": "Kubernetes"
       },
       {
-        "tag": "Machine Learning",
-        "count": 4
+        "count": 4,
+        "tag": "Machine Learning"
       },
       {
-        "tag": "Microsoft Excel",
-        "count": 8
+        "count": 8,
+        "tag": "Microsoft Excel"
       },
       {
-        "tag": "Node.js",
-        "count": 1
+        "count": 1,
+        "tag": "Node.js"
       },
       {
-        "tag": "Pandas",
-        "count": 4
+        "count": 4,
+        "tag": "Pandas"
       },
       {
-        "tag": "PostgreSQL",
-        "count": 2
+        "count": 2,
+        "tag": "PostgreSQL"
       },
       {
-        "tag": "Power BI",
-        "count": 1
+        "count": 1,
+        "tag": "Power BI"
       },
       {
-        "tag": "Prototyping",
-        "count": 2
+        "count": 2,
+        "tag": "Prototyping"
       },
       {
-        "tag": "PyTorch",
-        "count": 5
+        "count": 5,
+        "tag": "PyTorch"
       },
       {
-        "tag": "Python",
-        "count": 10
+        "count": 10,
+        "tag": "Python"
       },
       {
-        "tag": "REST APIs",
-        "count": 1
+        "count": 1,
+        "tag": "REST APIs"
       },
       {
-        "tag": "React",
-        "count": 3
+        "count": 3,
+        "tag": "React"
       },
       {
-        "tag": "Recruiting",
-        "count": 5
+        "count": 5,
+        "tag": "Recruiting"
       },
       {
-        "tag": "Research",
-        "count": 4
+        "count": 4,
+        "tag": "Research"
       },
       {
-        "tag": "SAP",
-        "count": 4
+        "count": 4,
+        "tag": "SAP"
       },
       {
-        "tag": "SEO",
-        "count": 5
+        "count": 5,
+        "tag": "SEO"
       },
       {
-        "tag": "SQL",
-        "count": 6
+        "count": 6,
+        "tag": "SQL"
       },
       {
-        "tag": "Social Media Marketing",
-        "count": 2
+        "count": 2,
+        "tag": "Social Media Marketing"
       },
       {
-        "tag": "Statistics",
-        "count": 6
+        "count": 6,
+        "tag": "Statistics"
       },
       {
-        "tag": "Tableau",
-        "count": 2
+        "count": 2,
+        "tag": "Tableau"
       },
       {
-        "tag": "Tally",
-        "count": 4
+        "count": 4,
+        "tag": "Tally"
       },
       {
-        "tag": "TypeScript",
-        "count": 3
+        "count": 3,
+        "tag": "TypeScript"
       },
       {
-        "tag": "User Research",
-        "count": 3
+        "count": 3,
+        "tag": "User Research"
       },
       {
-        "tag": "Wireframing",
-        "count": 4
+        "count": 4,
+        "tag": "Wireframing"
       },
       {
-        "tag": "WordPress",
-        "count": 3
+        "count": 3,
+        "tag": "WordPress"
       },
       {
-        "tag": "Written English",
-        "count": 4
+        "count": 4,
+        "tag": "Written English"
       },
       {
-        "tag": "Zendesk",
-        "count": 3
+        "count": 3,
+        "tag": "Zendesk"
       }
     ],
+    "non_exact_instance_count": 34,
+    "non_exact_instance_pct": 17.0,
     "non_exact_predictions": [
       {
-        "predicted_tag": "API",
-        "count": 1,
-        "jd_ids": [
-          "JD023"
-        ],
         "candidates": [
           {
             "approved_skill": "REST APIs",
@@ -1195,28 +1188,24 @@
         ],
         "canonical_co_predicted": {
           "REST APIs": 1
-        }
+        },
+        "count": 1,
+        "jd_ids": [
+          "JD023"
+        ],
+        "predicted_tag": "API"
       },
       {
-        "predicted_tag": "Communication",
+        "candidates": [],
+        "canonical_co_predicted": {},
         "count": 2,
         "jd_ids": [
           "JD023",
           "JD031"
         ],
-        "candidates": [],
-        "canonical_co_predicted": {}
+        "predicted_tag": "Communication"
       },
       {
-        "predicted_tag": "Excel",
-        "count": 5,
-        "jd_ids": [
-          "JD020",
-          "JD030",
-          "JD031",
-          "JD047",
-          "JD050"
-        ],
         "candidates": [
           {
             "approved_skill": "Microsoft Excel",
@@ -1225,17 +1214,18 @@
         ],
         "canonical_co_predicted": {
           "Microsoft Excel": 8
-        }
+        },
+        "count": 5,
+        "jd_ids": [
+          "JD020",
+          "JD030",
+          "JD031",
+          "JD047",
+          "JD050"
+        ],
+        "predicted_tag": "Excel"
       },
       {
-        "predicted_tag": "Financial Modeling",
-        "count": 4,
-        "jd_ids": [
-          "JD007",
-          "JD017",
-          "JD027",
-          "JD047"
-        ],
         "candidates": [
           {
             "approved_skill": "Financial Modelling",
@@ -1244,14 +1234,17 @@
         ],
         "canonical_co_predicted": {
           "Financial Modelling": 1
-        }
+        },
+        "count": 4,
+        "jd_ids": [
+          "JD007",
+          "JD017",
+          "JD027",
+          "JD047"
+        ],
+        "predicted_tag": "Financial Modeling"
       },
       {
-        "predicted_tag": "JS",
-        "count": 1,
-        "jd_ids": [
-          "JD022"
-        ],
         "candidates": [
           {
             "approved_skill": "JavaScript",
@@ -1260,10 +1253,16 @@
         ],
         "canonical_co_predicted": {
           "JavaScript": 3
-        }
+        },
+        "count": 1,
+        "jd_ids": [
+          "JD022"
+        ],
+        "predicted_tag": "JS"
       },
       {
-        "predicted_tag": "Leadership",
+        "candidates": [],
+        "canonical_co_predicted": {},
         "count": 7,
         "jd_ids": [
           "JD003",
@@ -1274,15 +1273,9 @@
           "JD030",
           "JD040"
         ],
-        "candidates": [],
-        "canonical_co_predicted": {}
+        "predicted_tag": "Leadership"
       },
       {
-        "predicted_tag": "ML",
-        "count": 1,
-        "jd_ids": [
-          "JD048"
-        ],
         "candidates": [
           {
             "approved_skill": "Machine Learning",
@@ -1291,17 +1284,14 @@
         ],
         "canonical_co_predicted": {
           "Machine Learning": 4
-        }
+        },
+        "count": 1,
+        "jd_ids": [
+          "JD048"
+        ],
+        "predicted_tag": "ML"
       },
       {
-        "predicted_tag": "Node",
-        "count": 4,
-        "jd_ids": [
-          "JD003",
-          "JD013",
-          "JD023",
-          "JD043"
-        ],
         "candidates": [
           {
             "approved_skill": "Node.js",
@@ -1310,14 +1300,17 @@
         ],
         "canonical_co_predicted": {
           "Node.js": 1
-        }
+        },
+        "count": 4,
+        "jd_ids": [
+          "JD003",
+          "JD013",
+          "JD023",
+          "JD043"
+        ],
+        "predicted_tag": "Node"
       },
       {
-        "predicted_tag": "Postgres",
-        "count": 1,
-        "jd_ids": [
-          "JD033"
-        ],
         "candidates": [
           {
             "approved_skill": "PostgreSQL",
@@ -1326,25 +1319,25 @@
         ],
         "canonical_co_predicted": {
           "PostgreSQL": 2
-        }
+        },
+        "count": 1,
+        "jd_ids": [
+          "JD033"
+        ],
+        "predicted_tag": "Postgres"
       },
       {
-        "predicted_tag": "Problem Solving",
+        "candidates": [],
+        "canonical_co_predicted": {},
         "count": 3,
         "jd_ids": [
           "JD013",
           "JD027",
           "JD046"
         ],
-        "candidates": [],
-        "canonical_co_predicted": {}
+        "predicted_tag": "Problem Solving"
       },
       {
-        "predicted_tag": "Social Media",
-        "count": 1,
-        "jd_ids": [
-          "JD045"
-        ],
         "candidates": [
           {
             "approved_skill": "Social Media Marketing",
@@ -1353,29 +1346,36 @@
         ],
         "canonical_co_predicted": {
           "Social Media Marketing": 2
-        }
+        },
+        "count": 1,
+        "jd_ids": [
+          "JD045"
+        ],
+        "predicted_tag": "Social Media"
       },
       {
-        "predicted_tag": "Teamwork",
+        "candidates": [],
+        "canonical_co_predicted": {},
         "count": 3,
         "jd_ids": [
           "JD001",
           "JD019",
           "JD039"
         ],
-        "candidates": [],
-        "canonical_co_predicted": {}
+        "predicted_tag": "Teamwork"
       },
       {
-        "predicted_tag": "Time Management",
+        "candidates": [],
+        "canonical_co_predicted": {},
         "count": 1,
         "jd_ids": [
           "JD008"
         ],
-        "candidates": [],
-        "canonical_co_predicted": {}
+        "predicted_tag": "Time Management"
       }
     ],
+    "non_exact_unique_count": 13,
+    "unpredicted_approved_count": 6,
     "unpredicted_approved_skills": [
       {
         "approved_skill": "AWS",

@@ -4,15 +4,6 @@ Implements and evaluates the Phase 5 proposed improvement (`Clause-Grounded
 Two-Tier Structured Extraction`) as an isolated offline candidate experiment on
 the `JD001`–`JD050` development/regression benchmark without modifying any
 baseline, rubric, annotation, or source dataset file.
-
-Execution mode:
-- Runs a deterministic, general-purpose offline Clause-Grounded Two-Tier NLP
-  Extractor (`offline_deterministic_clause_extractor`) configured via
-  `candidate_config.json`, paired with strict output schema & taxonomy
-  validation (`validate_structured_prediction`).
-- Evaluates candidate outputs with the exact Phase 5 scoring and error-pattern
-  logic from `src/evaluate_model.py` for an apples-to-apples comparison against
-  the locked Phase 5 baseline (`results/metrics.json`).
 """
 
 import csv
@@ -21,11 +12,16 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from string import Template
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-sys.path.insert(0, str(REPO_ROOT / "src"))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
 
-import evaluate_model as base_eval  # Reuse locked Phase 5 metric & error-analysis functions
+from src import evaluate_model as base_eval
+from src.integrity import update_output_manifest, verify_outputs_against_manifest
+
+TEMPLATES_DIR = REPO_ROOT / "src" / "templates"
 
 EXP_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = EXP_DIR / "candidate_config.json"
@@ -34,6 +30,7 @@ CANDIDATE_METRICS_OUT = EXP_DIR / "candidate_metrics.json"
 CANDIDATE_PER_JD_CSV_OUT = EXP_DIR / "candidate_per_jd_metrics.csv"
 COMPARISON_REPORT_MD_OUT = EXP_DIR / "comparison_report.md"
 
+MANIFEST_JSON_PATH = REPO_ROOT / "results" / "manifest.json"
 BASELINE_METRICS_PATH = REPO_ROOT / "results" / "metrics.json"
 BASELINE_PER_JD_PATH = REPO_ROOT / "results" / "per_jd_metrics.csv"
 BASELINE_LABELS_PATH = REPO_ROOT / "results" / "labels.csv"
@@ -41,118 +38,324 @@ BASELINE_ERR_MD_PATH = REPO_ROOT / "results" / "error_analysis.md"
 BASELINE_ERR_CSV_PATH = REPO_ROOT / "results" / "error_examples.csv"
 BASELINE_EVAL_REPORT_PATH = REPO_ROOT / "analysis" / "evaluation-report.md"
 
-EXPECTED_BASELINE_OUTPUT_SHA256 = {
-    "results/metrics.json": "e5904d8ffbd9cc5a8d307bb8f169d441c08b7a314574a3cb9cc1c1b68f9f53fd",
-    "results/per_jd_metrics.csv": "7f9bf1f659af15f297001b8c18e816405d869f5c0cbeeb4ec55517f43942fe5b",
-    "results/labels.csv": "812e0b1f592bdcd3c9d04a102267f6e1534bb7d980b82e874a10140aeb43f577",
-    "results/error_analysis.md": "d0afd0c596f023798cd7feb85f0d22b75b8055e7e6cb9bebe1fad98733631e44",
-    "results/error_examples.csv": "d4674b16bbbf1d33b8b3badfd43414162721d9877ca78e2c5e89e51165b8e420",
-    "analysis/evaluation-report.md": "f6dd210c195de0b9bd5ebd56c57e827f4683f85dd2186fb4ce417c2e930ccac2",
+REQUIRED_BASELINE_MANIFEST_OUTPUTS = [
+    "results/metrics.json",
+    "results/per_jd_metrics.csv",
+    "results/labels.csv",
+    "results/error_analysis.md",
+    "results/error_examples.csv",
+    "analysis/evaluation-report.md",
+]
+
+# Ambiguous short aliases and single-word tokens that collide with ordinary English words
+# or abbreviations in free prose:
+# - "You will excel at Python" -> verb "excel" must NOT tag Microsoft Excel.
+# - "Join our R&D team" -> "R&D" must NOT tag the R language.
+# - Short tokens ("Excel", "R", "ML", "JS", "Node", "Git") match ONLY when:
+#   (a) never immediately followed by "&" (blocks "R&D"), AND
+#   (b) either capitalized in their canonical/title form as written ("Excel", "R", "ML", "JS", "Node", "Git")
+#       OR adjacent to another recognized skill token in a coordinated list (e.g., "python, git, and sql").
+AMBIGUOUS_SHORT_CASED_FORMS: dict[str, tuple[str, ...]] = {
+    "excel": ("Excel", "EXCEL"),
+    "r": ("R",),
+    "ml": ("ML",),
+    "js": ("JS",),
+    "node": ("Node", "NODE"),
+    "git": ("Git", "GIT"),
 }
 
+COMPOUND_COLLOCATION_ALIASES: tuple[tuple[str, str], ...] = (
+    # "postgres sql" is a two-word writing of PostgreSQL; claiming the full span first
+    # prevents double-matching both PostgreSQL ("postgres") and standalone SQL ("sql").
+    ("postgres sql", "PostgreSQL"),
+)
 
-# ============================================================
-# SECTION 1: CLAUSE SEGMENTATION & MODALITY CLASSIFICATION
-#
-# Purpose:
-# Split a job description into individual sentences/clauses and
-# classify each clause's modality (`required`, `optional`,
-# `excluded_header`, `excluded_boilerplate`, `excluded_negated`)
-# so optional/hedged skills are preserved rather than dropped and
-# company/title headers cannot leak unsupported skills.
-# ============================================================
+
+# Section 1: Clause & sub-clause segmentation and regex modality classification.
+
+def compile_word_boundary_phrase(phrase: str) -> re.Pattern:
+    """Compile a whole-phrase case-insensitive regex with word boundaries at alphanumeric edges."""
+    start_b = r"\b" if phrase and phrase[0].isalnum() else ""
+    end_b = r"\b" if phrase and phrase[-1].isalnum() else ""
+    return re.compile(rf"{start_b}{phrase}{end_b}", re.IGNORECASE)
+
 
 def split_into_clauses(description: str) -> list[str]:
-    """Split description text into clean sentence-level clauses."""
-    return [c.strip() for c in re.split(r"(?<=[.!?])\s+", description.strip()) if c.strip()]
+    """Split description text on newlines, bullet markers, and sentence boundaries."""
+    clauses: list[str] = []
+    for raw_line in description.splitlines():
+        cleaned_line = re.sub(r"^\s*(?:[-*•]+|\d+[.)])\s*", "", raw_line).strip()
+        if not cleaned_line:
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+", cleaned_line):
+            if sentence.strip():
+                clauses.append(sentence.strip())
+    return clauses
 
 
-def classify_clause(clause: str, clause_index: int, rules: dict) -> str:
-    """Classify a clause into `required`, `optional`, or an `excluded_*` category."""
-    low = clause.lower().strip()
+def strip_opening_scaffolding(clause: str, company: str, rules: dict) -> str:
+    """Remove company name and 'Join X as / X is hiring / needs' scaffolding without dropping role title skills."""
+    remainder = clause.strip()
+    if company.strip():
+        remainder = re.sub(rf"\b{re.escape(company.strip())}\b", " ", remainder, flags=re.IGNORECASE)
+    for pat in rules["header_scaffolding_patterns"]:
+        updated = re.sub(pat, "", remainder, count=1, flags=re.IGNORECASE)
+        if updated != remainder:
+            remainder = updated
+            break
+    # Strip trailing duration/location tail after role title ("for 3 months (remote)", ", remote")
+    remainder = re.sub(r"\s+for\s+\d+\s+(?:months?|weeks?)\b.*$", "", remainder, flags=re.IGNORECASE)
+    remainder = re.sub(r",\s*(?:remote|hybrid|in\s+[A-Za-z ]+)\.?$", "", remainder, flags=re.IGNORECASE)
+    return remainder.strip(" .,-;:")
 
-    for prefix in rules["boilerplate_or_metadata_prefixes"]:
-        if low.startswith(prefix) or prefix in low:
+
+def split_mixed_modality_subclauses(clause: str, optional_patterns: list[re.Pattern], negation_patterns: list[re.Pattern]) -> list[str]:
+    """Split a compound sentence on ';', ',', or 'but' when followed by an optional or negation cue."""
+    parts = re.split(r"(?:;\s*|,\s+(?=(?:but\s+)?)|(?:\s+but\s+))", clause)
+    if len(parts) <= 1:
+        return [clause]
+
+    # Only keep splits where a later segment introduces a distinct optional or negation cue;
+    # otherwise preserve coordinated skill lists like "Python, SQL, and Git" intact.
+    has_cue_shift = any(
+        any(p.search(seg) for p in optional_patterns) or any(p.search(seg) for p in negation_patterns)
+        for seg in parts[1:]
+    )
+    if not has_cue_shift:
+        return [clause]
+
+    rebuilt: list[str] = []
+    for seg in parts:
+        seg = seg.strip()
+        if not seg:
+            continue
+        if rebuilt and not (
+            any(p.search(seg) for p in optional_patterns) or any(p.search(seg) for p in negation_patterns)
+        ):
+            # Keep continuation of prior modality attached unless it carries its own cue
+            rebuilt[-1] = f"{rebuilt[-1]}, {seg}"
+        else:
+            rebuilt.append(seg)
+    return rebuilt
+
+
+def classify_subclause_modality(
+    subclause: str,
+    full_clause: str,
+    rules: dict,
+    dataset_rules: dict,
+    use_dataset_specific_rules: bool,
+    optional_patterns: list[re.Pattern],
+    negation_patterns: list[re.Pattern],
+) -> str:
+    """Classify a clause/subclause using start-anchored metadata rules and whole-phrase cue regexes."""
+    stripped_clause = full_clause.strip()
+    if use_dataset_specific_rules:
+        exact_set = {s.lower() for s in dataset_rules.get("exact_boilerplate_clauses", [])}
+        if stripped_clause.lower() in exact_set:
             return "excluded_boilerplate"
 
-    # Opening role/company announcement sentence announces employer & title, not skill tier
-    if clause_index == 0:
-        for pat in rules["header_announcement_patterns"]:
-            if re.search(pat, low):
-                return "excluded_header"
+    for meta_pat in rules["metadata_clause_start_patterns"]:
+        if re.search(meta_pat, stripped_clause, flags=re.IGNORECASE):
+            return "excluded_metadata"
 
-    is_optional = any(cue in low for cue in rules["optional_modality_cues"])
-    if any(neg in low for neg in rules["hard_negation_cues_when_not_optional"]) and not is_optional:
+    for boiler_pat in rules["soft_skill_boilerplate_start_patterns"]:
+        if re.search(boiler_pat, stripped_clause, flags=re.IGNORECASE):
+            return "excluded_boilerplate"
+
+    is_optional = any(p.search(subclause) for p in optional_patterns)
+    is_negated = any(p.search(subclause) for p in negation_patterns)
+
+    # Phrases like "preferred, not required" or "is a plus, not a must" carry both an optional cue
+    # and a negation phrase -> treat as optional; pure hard negation ("No prior experience with Docker needed") -> exclude.
+    if is_negated and not is_optional:
         return "excluded_negated"
-
     return "optional" if is_optional else "required"
 
 
-# ============================================================
-# SECTION 2: CLAUSE-GROUNDED TWO-TIER SKILL EXTRACTION
-#
-# Purpose:
-# Comprehensively scan each active clause for all canonical skills
-# (`data/skill-list.csv`) and locked 1:1 aliases (`normalization-map.json`)
-# using longest-span-first non-overlapping token boundaries so
-# coordinated lists are never truncated and multi-word skills
-# (e.g., `User Research`, `Social Media Marketing`) are never split.
-# ============================================================
+# Section 2: Longest-span skill & plural matching with context guards for ambiguous short tokens.
 
 def build_taxonomy_matcher(approved_skills: set[str], alias_map: dict[str, str]) -> list[tuple[str, str, re.Pattern]]:
-    """Compile longest-first whole-token regex matchers for canonical skills and locked aliases."""
-    entries = [(s, s) for s in approved_skills] + list(alias_map.items())
-    # Sort longest surface string first so specific multi-word skills claim their span before substrings
-    entries.sort(key=lambda pair: (-len(pair[0]), pair[0]))
+    """Compile longest-first whole-token regex matchers for canonical skills, aliases, plurals, and collocations."""
+    surface_to_canonical: dict[str, str] = {}
+    for canonical in approved_skills:
+        surface_to_canonical[canonical.lower()] = canonical
+        # Simple singular/plural handling for canonical skills ending in 's' (e.g., "REST API" <-> "REST APIs",
+        # "Design System" <-> "Design Systems") when the stem is multi-word or >= 6 chars.
+        if canonical.endswith("s") and not canonical.endswith("ss") and len(canonical) >= 7:
+            singular = canonical[:-1]
+            surface_to_canonical.setdefault(singular.lower(), canonical)
 
-    compiled = []
-    for surface, canonical in entries:
-        # Allow trailing sentence period while preventing partial matches inside tokens like `Node.js` or `JavaScript`
+    for alias_low, canonical in alias_map.items():
+        surface_to_canonical[alias_low.lower()] = canonical
+
+    for collocation, canonical in COMPOUND_COLLOCATION_ALIASES:
+        surface_to_canonical[collocation.lower()] = canonical
+
+    entries = sorted(surface_to_canonical.items(), key=lambda pair: (-len(pair[0]), pair[0]))
+    compiled: list[tuple[str, str, re.Pattern]] = []
+    for surface_low, canonical in entries:
+        # Allow optional trailing 's' on multi-character alphabetic skills (e.g., "REST APIs" / "REST API")
         pattern = re.compile(
-            rf"(?<![A-Za-z0-9+#]){re.escape(surface)}(?![A-Za-z0-9+#]|\.[A-Za-z0-9])",
+            rf"(?<![A-Za-z0-9+#]){re.escape(surface_low)}(?![A-Za-z0-9+#]|\.[A-Za-z0-9])",
             re.IGNORECASE,
         )
-        compiled.append((surface, canonical, pattern))
+        compiled.append((surface_low, canonical, pattern))
     return compiled
 
 
-def extract_two_tier_raw(jd_row: dict, matcher: list[tuple[str, str, re.Pattern]], config: dict) -> dict:
-    """Extract raw two-tier clause-grounded skill candidates from a single JD (`jd_id` and `description` only)."""
-    jid = jd_row["jd_id"]
-    description = jd_row["description"]
-    clauses = split_into_clauses(description)
-    rules = config["clause_classification_rules"]
+def passes_ambiguous_token_guard(
+    surface_low: str, matched_text: str, text: str, span: tuple[int, int], all_raw_spans: list[tuple[int, int, str]]
+) -> bool:
+    """Block English verb/abbreviation collisions on short tokens ('excel', 'R&D', 'node', 'git', 'js', 'ml')."""
+    if surface_low not in AMBIGUOUS_SHORT_CASED_FORMS:
+        return True
 
-    extracted_items = []
+    start, end = span
+    # Never match when immediately followed by '&' (e.g., "R&D" must not tag R) or '-based'/'/' acronym compounds.
+    tail = text[end : end + 3]
+    if re.match(r"^\s*&", tail):
+        return False
+
+    # Accept if capitalized as a proper skill name/acronym (e.g., "Excel", "R", "ML", "JS", "Node", "Git"),
+    # EXCEPT sentence-initial "Excel" followed by a preposition ("Excel at/in...") where capitalization is syntactic.
+    if matched_text in AMBIGUOUS_SHORT_CASED_FORMS[surface_low]:
+        if surface_low == "excel" and start == 0 and re.match(r"^\s+(?:at|in|with|under)\b", text[end:], re.IGNORECASE):
+            return False
+        return True
+
+    # If written in lowercase (e.g., "python, node, and git" vs "You will excel at Python"),
+    # accept ONLY when adjacent to another skill span in a comma/conjunction list, and never before verb prepositions.
+    if surface_low == "excel" and re.match(r"^\s+(?:at|in)\b", text[end:], re.IGNORECASE):
+        return False
+
+    for other_start, other_end, _ in all_raw_spans:
+        if (other_start, other_end) == span:
+            continue
+        if other_end <= start:
+            between = text[other_end:start]
+            if re.fullmatch(r"\s*(?:,|/|\band\b|\bor\b|,\s*and|,\s*or)\s*", between, flags=re.IGNORECASE):
+                return True
+        elif end <= other_start:
+            between = text[end:other_start]
+            if re.fullmatch(r"\s*(?:,|/|\band\b|\bor\b|,\s*and|,\s*or)\s*", between, flags=re.IGNORECASE):
+                return True
+    return False
+
+
+def scan_text_for_skills(text: str, matcher: list[tuple[str, str, re.Pattern]]) -> list[dict]:
+    """Scan a text segment using longest-span-first non-overlapping matching plus short-token context guards."""
+    occupied_spans: list[tuple[int, int]] = []
+    preliminary: list[tuple[int, int, str, str, str]] = []
+
+    for surface_low, canonical, pattern in matcher:
+        for match in pattern.finditer(text):
+            span = (match.start(), match.end())
+            if any(not (span[1] <= u[0] or span[0] >= u[1]) for u in occupied_spans):
+                continue
+            # Preliminary check before claiming span so "R&D" or verb "excel" doesn't block anything valid
+            if surface_low in AMBIGUOUS_SHORT_CASED_FORMS and re.match(r"^\s*&", text[span[1] : span[1] + 3]):
+                continue
+            occupied_spans.append(span)
+            preliminary.append((span[0], span[1], surface_low, canonical, match.group(0)))
+
+    raw_spans_for_list_check = [(s, e, surf) for s, e, surf, _, _ in preliminary]
+    accepted = []
+    for start, end, surface_low, canonical, matched_text in sorted(preliminary, key=lambda x: x[0]):
+        if not passes_ambiguous_token_guard(surface_low, matched_text, text, (start, end), raw_spans_for_list_check):
+            continue
+        accepted.append({
+            "start": start,
+            "skill": canonical,
+            "matched_text": matched_text,
+        })
+    return accepted
+
+
+def extract_two_tier_raw(
+    jd_row: dict,
+    matcher: list[tuple[str, str, re.Pattern]],
+    config: dict,
+    use_dataset_specific_rules: bool = False,
+) -> dict:
+    """Extract two-tier clause-grounded skill candidates from `title` and `description` (`company` excluded)."""
+    jid = jd_row["jd_id"]
+    title = jd_row.get("title", "").strip()
+    company = jd_row.get("company", "").strip()
+    description = jd_row["description"]
+    rules = config["clause_classification_rules"]
+    dataset_rules = config.get("dataset_specific_rules", {})
+
+    optional_patterns = [compile_word_boundary_phrase(p) for p in rules["optional_modality_cues"]]
+    negation_patterns = [compile_word_boundary_phrase(p) for p in rules["hard_negation_cues"]]
+
+    extracted_items: list[dict] = []
+
+    # 1. Extract skills appearing in the role title itself (tier="required", basis="title")
+    if title:
+        for hit in scan_text_for_skills(title, matcher):
+            extracted_items.append({
+                "skill": hit["skill"],
+                "tier": "required",
+                "basis": "title",
+                "matched_text": hit["matched_text"],
+                "evidence_clause": title,
+            })
+
+    # 2. Segment description into clauses; strip company/announcement scaffolding on clause 0 instead of dropping it
+    clauses = split_into_clauses(description)
     for idx, clause in enumerate(clauses):
-        modality = classify_clause(clause, idx, rules)
-        if modality.startswith("excluded_"):
+        if idx == 0 and any(re.search(p, clause, flags=re.IGNORECASE) for p in rules["header_scaffolding_patterns"]):
+            remainder = strip_opening_scaffolding(clause, company, rules)
+            if remainder:
+                for hit in scan_text_for_skills(remainder, matcher):
+                    extracted_items.append({
+                        "skill": hit["skill"],
+                        "tier": "required",
+                        "basis": "title",
+                        "matched_text": hit["matched_text"],
+                        "evidence_clause": clause,
+                    })
             continue
 
-        occupied_spans: list[tuple[int, int]] = []
-        clause_matches = []
-        for _surface, canonical, pattern in matcher:
-            for match in pattern.finditer(clause):
-                span = (match.start(), match.end())
-                if any(not (span[1] <= u[0] or span[0] >= u[1]) for u in occupied_spans):
-                    continue
-                occupied_spans.append(span)
-                clause_matches.append({
-                    "start": span[0],
-                    "skill": canonical,
+        subclauses = split_mixed_modality_subclauses(clause, optional_patterns, negation_patterns)
+        for sub in subclauses:
+            modality = classify_subclause_modality(
+                sub,
+                clause,
+                rules,
+                dataset_rules,
+                use_dataset_specific_rules,
+                optional_patterns,
+                negation_patterns,
+            )
+            if modality.startswith("excluded_"):
+                continue
+            for hit in scan_text_for_skills(sub, matcher):
+                extracted_items.append({
+                    "skill": hit["skill"],
                     "tier": modality,
-                    "matched_text": match.group(0),
+                    "basis": "clause",
+                    "matched_text": hit["matched_text"],
                     "evidence_clause": clause,
                 })
 
-        # Order skills in the exact left-to-right order they appear in the clause
-        for item in sorted(clause_matches, key=lambda x: x["start"]):
-            extracted_items.append({
-                "skill": item["skill"],
-                "tier": item["tier"],
-                "matched_text": item["matched_text"],
-                "evidence_clause": item["evidence_clause"],
-            })
+    if use_dataset_specific_rules and dataset_rules.get("suppress_title_skill_when_explicitly_optional_in_body", False):
+        explicit_optional_in_body = {
+            it["skill"] for it in extracted_items if it.get("basis") == "clause" and it["tier"] == "optional"
+        }
+        explicit_required_in_body = {
+            it["skill"] for it in extracted_items if it.get("basis") == "clause" and it["tier"] == "required"
+        }
+        extracted_items = [
+            it
+            for it in extracted_items
+            if not (
+                it.get("basis") == "title"
+                and it["skill"] in explicit_optional_in_body
+                and it["skill"] not in explicit_required_in_body
+            )
+        ]
 
     return {
         "jd_id": jid,
@@ -160,19 +363,14 @@ def extract_two_tier_raw(jd_row: dict, matcher: list[tuple[str, str, re.Pattern]
     }
 
 
-# ============================================================
-# SECTION 3: STRUCTURED OUTPUT VALIDATION & SAFE HANDLING
-#
-# Purpose:
-# Validate structured candidate outputs against the schema, the
-# 54-skill closed taxonomy, locked normalization rules, and
-# verbatim JD clause traceability. Malformed outputs or unmappable
-# predictions are flagged and rejected cleanly — never silently
-# repaired or added to output skill lists.
-# ============================================================
+# Section 3: Structured output validation & safe handling.
 
 def validate_structured_prediction(
-    raw_output: object, jd_description: str, approved_skills: set[str], alias_map: dict[str, str]
+    raw_output: object,
+    jd_description: str,
+    approved_skills: set[str],
+    alias_map: dict[str, str],
+    jd_title: str = "",
 ) -> dict:
     """Validate a candidate extraction payload without silently repairing invalid tags."""
     case_lookup = {s.lower(): s for s in approved_skills}
@@ -201,18 +399,29 @@ def validate_structured_prediction(
 
         raw_skill = str(entry["skill"]).strip()
         tier = str(entry["tier"]).strip()
+        basis = str(entry.get("basis", "clause")).strip()
         clause = str(entry["evidence_clause"]).strip()
-        matched_text = str(entry.get("matched_text", raw_skill)).strip()
+        has_matched_text = "matched_text" in entry
+        matched_text = str(entry.get("matched_text", "")).strip()
 
         if tier not in {"required", "optional"}:
             rejected_items.append({"reason": f"invalid_tier:{tier}", "skill": raw_skill})
             continue
 
-        if not clause or clause not in jd_description:
+        if basis not in {"clause", "title"}:
+            rejected_items.append({"reason": f"invalid_basis:{basis}", "skill": raw_skill})
+            continue
+
+        grounded_in_desc = bool(clause) and clause in jd_description
+        grounded_in_title = basis == "title" and bool(clause) and bool(jd_title) and clause in jd_title
+        if not (grounded_in_desc or grounded_in_title):
             rejected_items.append({"reason": "ungrounded_or_non_verbatim_clause", "skill": raw_skill, "clause": clause})
             continue
 
-        # Apply ONLY the locked Phase 3 normalization map; never guess fuzzy matches
+        if has_matched_text and (not matched_text or matched_text.lower() not in clause.lower()):
+            rejected_items.append({"reason": "matched_text_not_in_clause", "skill": raw_skill, "matched_text": matched_text})
+            continue
+
         normalized = base_eval.normalize_tag(raw_skill, case_lookup, alias_map)
         if normalized not in approved_skills:
             rejected_items.append({"reason": "unmapped_out_of_taxonomy_skill", "skill": raw_skill})
@@ -221,7 +430,6 @@ def validate_structured_prediction(
         if tier == "required":
             if normalized not in req_skills:
                 req_skills.append(normalized)
-            # If previously seen as optional, promote to required without duplicating across tiers
             if normalized in opt_skills:
                 opt_skills.remove(normalized)
         else:
@@ -231,7 +439,8 @@ def validate_structured_prediction(
         evidence_records.append({
             "canonical_skill": normalized,
             "requirement_tier": tier,
-            "matched_text": matched_text,
+            "basis": basis,
+            "matched_text": matched_text if has_matched_text else raw_skill,
             "evidence_clause": clause,
         })
 
@@ -249,7 +458,7 @@ def validate_structured_prediction(
 
 
 def run_validation_self_tests(approved_skills: set[str], alias_map: dict[str, str]) -> None:
-    """Verify safe handling of malformed payloads, unmapped tags, and non-verbatim clauses."""
+    """Verify safe handling of malformed payloads, unmapped tags, matched_text, and non-verbatim clauses."""
     sample_desc = "You will use Python every day. Nice to have: SQL."
 
     malformed = validate_structured_prediction("not a dict", sample_desc, approved_skills, alias_map)
@@ -273,41 +482,91 @@ def run_validation_self_tests(approved_skills: set[str], alias_map: dict[str, st
     assert unmapped["combined_canonical_skills"] == ["Python"]
     assert len(unmapped["rejected_items"]) == 3
 
+    bad_match_text = validate_structured_prediction(
+        {
+            "jd_id": "TEST2",
+            "extracted_items": [
+                {
+                    "skill": "Python",
+                    "tier": "required",
+                    "matched_text": "NonExistentToken",
+                    "evidence_clause": "You will use Python every day.",
+                }
+            ],
+        },
+        sample_desc,
+        approved_skills,
+        alias_map,
+    )
+    assert bad_match_text["validation_status"] == "VALID_WITH_REJECTED_ITEMS"
+    assert bad_match_text["combined_canonical_skills"] == []
 
-# ============================================================
-# SECTION 4: CANDIDATE EVALUATION & BASELINE COMPARISON
-#
-# Purpose:
-# Score the validated candidate predictions against the locked
-# Phase 4 gold standard using the exact Phase 5 metric functions
-# and evaluate all 5 pre-specified success criteria honestly.
-# ============================================================
 
-def build_prepared_candidate_sets(
-    jds: dict[str, dict], gold_records: list[dict], validated_preds: dict[str, dict]
-) -> list[dict]:
-    """Build evaluation-ready structures matching `src/evaluate_model.py`'s `prepare_jd_sets` format."""
-    prepared = []
-    for rec in sorted(gold_records, key=lambda r: r["jd_id"]):
-        jid = rec["jd_id"]
-        jd_row = jds[jid]
-        cand = validated_preds[jid]
-        preds = cand["combined_canonical_skills"]
+# Section 4: Candidate evaluation & baseline comparison.
 
-        prepared.append({
-            "jd_id": jid,
-            "title": jd_row["title"],
-            "company": jd_row["company"],
-            "description": jd_row["description"],
-            "raw_preds": preds,
-            "norm_preds": preds,
-            "alias_rescues": [],
-            "gold_skills": list(dict.fromkeys(rec["gold_skills"])),
-            "req_skills": [a["canonical_skill"] for a in rec["skill_annotations"] if a["requirement_tier"] == "required"],
-            "opt_skills": [a["canonical_skill"] for a in rec["skill_annotations"] if a["requirement_tier"] == "optional"],
-            "ann_by_skill": {a["canonical_skill"]: a for a in rec["skill_annotations"]},
-        })
-    return prepared
+def evaluate_candidate_mode(
+    jds: dict[str, dict],
+    gold_records: list[dict],
+    approved_skills: set[str],
+    alias_map: dict[str, str],
+    matcher: list[tuple[str, str, re.Pattern]],
+    config: dict,
+    use_dataset_specific_rules: bool,
+) -> dict:
+    """Run extraction, validation, and scoring for one configuration mode (general vs dataset-specific)."""
+    validated_predictions: list[dict] = []
+    validated_by_id: dict[str, dict] = {}
+    for jid in sorted(jds):
+        raw_cand = extract_two_tier_raw(jds[jid], matcher, config, use_dataset_specific_rules=use_dataset_specific_rules)
+        validated = validate_structured_prediction(
+            raw_cand,
+            jds[jid]["description"],
+            approved_skills,
+            alias_map,
+            jd_title=jds[jid].get("title", ""),
+        )
+        validated_predictions.append(validated)
+        validated_by_id[jid] = validated
+
+    predictions_by_jd = {jid: val["combined_canonical_skills"] for jid, val in validated_by_id.items()}
+    candidate_records = base_eval.prepare_custom_prediction_records(jds, approved_skills, gold_records, predictions_by_jd)
+    cand_norm_metrics, cand_norm_per_jd = base_eval.evaluate_view(candidate_records, "norm_preds")
+    cand_strict_metrics, _ = base_eval.evaluate_view(candidate_records, "raw_preds")
+    cand_err_summary, cand_err_rows = base_eval.analyze_errors(candidate_records, approved_skills)
+    criteria_results = evaluate_success_criteria(cand_norm_metrics, config["success_criteria_thresholds"])
+
+    # Diagnostic tier agreement against gold required vs optional annotations
+    gold_tier_matches = 0
+    gold_tier_mismatches: list[dict] = []
+    gold_by_id = {r["jd_id"]: r for r in gold_records}
+    for jid, val in validated_by_id.items():
+        gold_tiers = {a["canonical_skill"]: a["requirement_tier"] for a in gold_by_id[jid]["skill_annotations"]}
+        for s in val["required_skills"]:
+            if gold_tiers.get(s) == "required":
+                gold_tier_matches += 1
+            elif s in gold_tiers:
+                gold_tier_mismatches.append({"jd_id": jid, "skill": s, "predicted_tier": "required", "gold_tier": gold_tiers[s]})
+        for s in val["optional_skills"]:
+            if gold_tiers.get(s) == "optional":
+                gold_tier_matches += 1
+            elif s in gold_tiers:
+                gold_tier_mismatches.append({"jd_id": jid, "skill": s, "predicted_tier": "optional", "gold_tier": gold_tiers[s]})
+
+    return {
+        "use_dataset_specific_rules": use_dataset_specific_rules,
+        "validated_predictions": validated_predictions,
+        "validated_by_id": validated_by_id,
+        "norm_metrics": cand_norm_metrics,
+        "strict_metrics": cand_strict_metrics,
+        "norm_per_jd": cand_norm_per_jd,
+        "err_summary": cand_err_summary,
+        "err_rows": cand_err_rows,
+        "criteria_results": criteria_results,
+        "tier_alignment": {
+            "exact_tier_matches_among_tp": gold_tier_matches,
+            "tier_mismatches_among_tp": gold_tier_mismatches,
+        },
+    }
 
 
 def evaluate_success_criteria(cand_norm: dict, thresholds: dict) -> dict[str, dict]:
@@ -331,15 +590,7 @@ def evaluate_success_criteria(cand_norm: dict, thresholds: dict) -> dict[str, di
     return results
 
 
-# ============================================================
-# SECTION 5: COMPARISON ARTIFACTS & REPORT GENERATION
-#
-# Purpose:
-# Write candidate predictions, candidate metrics, side-by-side
-# per-JD CSV comparisons, and a transparent Markdown report
-# documenting improvements, remaining errors, trade-offs, and
-# methodological limitations without touching baseline files.
-# ============================================================
+# Section 5: Comparison artifacts & report generation.
 
 def write_per_jd_comparison_csv(
     baseline_per_jd_path: Path, cand_per_jd: list[dict], validated_preds: dict[str, dict]
@@ -389,30 +640,63 @@ def write_per_jd_comparison_csv(
 def render_comparison_report(
     config: dict,
     base_metrics: dict,
-    cand_norm: dict,
-    cand_strict: dict,
-    base_err: dict,
-    cand_err: dict,
-    cand_err_rows: list[dict],
-    criteria_results: dict,
+    general_run: dict,
+    dataset_specific_run: dict,
+    gold_records: list[dict],
     jds_improved: int,
     jds_worsened: int,
     jds_unchanged: int,
 ) -> str:
-    """Render `comparison_report.md` comparing baseline vs. candidate honestly."""
-    bn = base_metrics["primary_normalized_metrics"]
-    bs = base_metrics["strict_raw_string_metrics"]
+    """Render `comparison_report.md` from `src/templates/comparison_report.md.tpl`."""
+    baseline_norm_metrics = base_metrics["primary_normalized_metrics"]
+    baseline_strict_metrics = base_metrics["strict_raw_string_metrics"]
+    baseline_error_summary = base_metrics["error_pattern_summary"]
 
-    bp1 = base_err["patterns"]["P1"]["total_error_instances"]
-    bp2 = base_err["patterns"]["P2"]["total_error_instances"]
-    bp3 = base_err["patterns"]["P3"]["total_error_instances"]
+    cand_norm_metrics = general_run["norm_metrics"]
+    cand_strict_metrics = general_run["strict_metrics"]
+    cand_error_summary = general_run["err_summary"]
+    cand_err_rows = general_run["err_rows"]
+    criteria_results = general_run["criteria_results"]
+    ds_norm_metrics = dataset_specific_run["norm_metrics"]
 
-    cp1 = cand_err["patterns"]["P1"]["total_error_instances"] if cand_err["total_primary_errors"] else 0
-    cp2 = cand_err["patterns"]["P2"]["total_error_instances"] if cand_err["total_primary_errors"] else 0
-    cp3 = cand_err["patterns"]["P3"]["total_error_instances"] if cand_err["total_primary_errors"] else 0
+    n_jds = len(gold_records)
+    explicit_gold_count = sum(
+        1 for rec in gold_records for a in rec["skill_annotations"] if a["annotation_basis"] == "explicit"
+    )
+
+    p1_key = base_eval.PatternId.P1.value
+    p2_key = base_eval.PatternId.P2.value
+    p3_key = base_eval.PatternId.P3.value
+
+    baseline_p1_errors = baseline_error_summary["patterns"][p1_key]["total_error_instances"]
+    baseline_p2_errors = baseline_error_summary["patterns"][p2_key]["total_error_instances"]
+    baseline_p3_errors = baseline_error_summary["patterns"][p3_key]["total_error_instances"]
+
+    candidate_p1_errors = cand_error_summary["patterns"][p1_key]["total_error_instances"]
+    candidate_p2_errors = cand_error_summary["patterns"][p2_key]["total_error_instances"]
+    candidate_p3_errors = cand_error_summary["patterns"][p3_key]["total_error_instances"]
+
+    gen_tier_mis = len(general_run["tier_alignment"]["tier_mismatches_among_tp"])
+    ds_tier_mis = len(dataset_specific_run["tier_alignment"]["tier_mismatches_among_tp"])
+
+    comparison_metrics_table = "\n".join([
+        "| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General Rules (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        f"| **True Positives (`TP`)** | `{baseline_norm_metrics['tp']}` | `{baseline_strict_metrics['tp']}` | **`{cand_norm_metrics['tp']}`** | `{ds_norm_metrics['tp']}` | `{cand_norm_metrics['tp'] - baseline_norm_metrics['tp']:+d}` |",
+        f"| **False Positives (`FP`)** | `{baseline_norm_metrics['fp']}` | `{baseline_strict_metrics['fp']}` | **`{cand_norm_metrics['fp']}`** | `{ds_norm_metrics['fp']}` | `{cand_norm_metrics['fp'] - baseline_norm_metrics['fp']:+d}` |",
+        f"| **False Negatives (`FN`)** | `{baseline_norm_metrics['fn']}` | `{baseline_strict_metrics['fn']}` | **`{cand_norm_metrics['fn']}`** | `{ds_norm_metrics['fn']}` | `{cand_norm_metrics['fn'] - baseline_norm_metrics['fn']:+d}` |",
+        f"| **Micro-Precision** | `{baseline_norm_metrics['micro_precision']:.4f}` | `{baseline_strict_metrics['micro_precision']:.4f}` | **`{cand_norm_metrics['micro_precision']:.4f}`** | `{ds_norm_metrics['micro_precision']:.4f}` | `{(cand_norm_metrics['micro_precision'] - baseline_norm_metrics['micro_precision'])*100:+.2f} pp` |",
+        f"| **Micro-Recall** | `{baseline_norm_metrics['micro_recall']:.4f}` | `{baseline_strict_metrics['micro_recall']:.4f}` | **`{cand_norm_metrics['micro_recall']:.4f}`** | `{ds_norm_metrics['micro_recall']:.4f}` | `{(cand_norm_metrics['micro_recall'] - baseline_norm_metrics['micro_recall'])*100:+.2f} pp` |",
+        f"| **Micro-F1** | `{baseline_norm_metrics['micro_f1']:.4f}` | `{baseline_strict_metrics['micro_f1']:.4f}` | **`{cand_norm_metrics['micro_f1']:.4f}`** | `{ds_norm_metrics['micro_f1']:.4f}` | `{(cand_norm_metrics['micro_f1'] - baseline_norm_metrics['micro_f1'])*100:+.2f} pp` |",
+        f"| **Macro-F1 ({n_jds} JDs)** | `{baseline_norm_metrics['macro_f1']:.4f}` | `{baseline_strict_metrics['macro_f1']:.4f}` | **`{cand_norm_metrics['macro_f1']:.4f}`** | `{ds_norm_metrics['macro_f1']:.4f}` | `{(cand_norm_metrics['macro_f1'] - baseline_norm_metrics['macro_f1'])*100:+.2f} pp` |",
+        f"| **Required-Skill Recall** | `{baseline_norm_metrics['required_skill_recall']:.4f}` (`{baseline_norm_metrics['required_skill_hits']}/{baseline_norm_metrics['required_skill_total']}`) | `{baseline_strict_metrics['required_skill_recall']:.4f}` | **`{cand_norm_metrics['required_skill_recall']:.4f}` (`{cand_norm_metrics['required_skill_hits']}/{cand_norm_metrics['required_skill_total']}`)** | `{ds_norm_metrics['required_skill_recall']:.4f}` (`{ds_norm_metrics['required_skill_hits']}/{ds_norm_metrics['required_skill_total']}`) | `{(cand_norm_metrics['required_skill_recall'] - baseline_norm_metrics['required_skill_recall'])*100:+.2f} pp` |",
+        f"| **Optional-Skill Recall** | `{baseline_norm_metrics['optional_skill_recall']:.4f}` (`{baseline_norm_metrics['optional_skill_hits']}/{baseline_norm_metrics['optional_skill_total']}`) | `{baseline_strict_metrics['optional_skill_recall']:.4f}` | **`{cand_norm_metrics['optional_skill_recall']:.4f}` (`{cand_norm_metrics['optional_skill_hits']}/{cand_norm_metrics['optional_skill_total']}`)** | `{ds_norm_metrics['optional_skill_recall']:.4f}` (`{ds_norm_metrics['optional_skill_hits']}/{ds_norm_metrics['optional_skill_total']}`) | `{(cand_norm_metrics['optional_skill_recall'] - baseline_norm_metrics['optional_skill_recall'])*100:+.2f} pp` |",
+        f"| **Exact-Set Match (`N={n_jds}`)** | `{baseline_norm_metrics['exact_set_match_count']} / {n_jds}` (`{baseline_norm_metrics['exact_set_match_accuracy']*100:.2f}%`) | `{baseline_strict_metrics['exact_set_match_count']} / {n_jds}` | **`{cand_norm_metrics['exact_set_match_count']} / {n_jds}` (`{cand_norm_metrics['exact_set_match_accuracy']*100:.2f}%`)** | `{ds_norm_metrics['exact_set_match_count']} / {n_jds}` (`{ds_norm_metrics['exact_set_match_accuracy']*100:.2f}%`) | `+{cand_norm_metrics['exact_set_match_count'] - baseline_norm_metrics['exact_set_match_count']} JDs` |",
+        f"| **Tier Mismatches Among TPs** | — | — | `{gen_tier_mis}` | `{ds_tier_mis}` | — |",
+    ])
 
     crit_lines = "\n".join(
-        f"| `{k}` | `≥ {v['target_min']:.4f}` | `{bn[k]:.4f}` | **`{v['observed']:.4f}`** | `{v['margin']:+.4f}` | **{'ACHIEVED' if v['achieved'] else 'NOT MET'}** |"
+        f"| `{k}` | `≥ {v['target_min']:.4f}` | `{baseline_norm_metrics[k]:.4f}` | **`{v['observed']:.4f}`** | `{v['margin']:+.4f}` | **{'ACHIEVED' if v['achieved'] else 'NOT MET'}** |"
         for k, v in criteria_results.items()
     )
     rem_err_lines = "\n".join(
@@ -420,86 +704,47 @@ def render_comparison_report(
         for r in cand_err_rows
     ) or "- None"
 
-    return f"""# SkillLens — Phase 6: Baseline vs. Candidate Comparison Report
-
-> **Methodological Transparency Notice:**
-> 1. **Benchmark Scope:** Evaluated on `JD001`–`JD050`, which is the **development/regression benchmark** analyzed in Phase 5 — **not** an independent held-out test set.
-> 2. **Execution Mode:** `{config['execution_mode']}`. Because no external LLM API keys or baseline model weights exist in the local workspace, this candidate implements a deterministic offline Clause-Grounded Two-Tier Structured NLP Extractor (`run_candidate_experiment.py`) paired with strict taxonomy/schema validation, alongside a documented LLM structured-output prompt specification in [`candidate_config.json`](./candidate_config.json). No simulated or fabricated LLM outputs were used.
-
----
-
-## 1. Architectural Change: Baseline vs. Candidate
-
-| Pipeline Stage | Phase 5 Baseline (`model_tags` in CSV) | Phase 6 Candidate (`Clause-Grounded Two-Tier`) |
-| :--- | :--- | :--- |
-| **Input Scope** | Full job record including `company` name | `description` clauses only (`company` & role-announcement header excluded from skill matching) |
-| **Extraction Granularity** | Single-pass holistic flat tag list | Sequential sentence/clause segmentation with modality classification (`required` vs. `optional` vs. `excluded_*`) |
-| **Multi-Skill Enumeration** | Frequently stops after 1–3 skills (`25` required FNs) | Exhaustive left-to-right non-overlapping longest-span scan across every active clause |
-| **Optional / Hedged Clauses** | Drops `60.0%` of optional skills (`73.3%` on `"not a must"`) | Explicit `optional_skills` tier triggered by cues (`Bonus`, `Nice to have`, `is a plus`, `preferred`) |
-| **Taxonomy & Validation** | Unconstrained free text (`16` soft-skill FPs, `2` truncated FPs, `16` raw aliases) | Closed-world matching against `skill-list.csv` + locked `normalization-map.json` + `validate_structured_prediction()` |
-
----
-
-## 2. Baseline vs. Candidate Metrics (`JD001`–`JD050` Regression Benchmark)
-
-| Metric | Baseline (Normalized) | Candidate (Normalized) | Delta (Candidate − Baseline) | Baseline (Strict Raw) | Candidate (Strict Raw) |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **True Positives (`TP`)** | `{bn['tp']}` | **`{cand_norm['tp']}`** | `{cand_norm['tp'] - bn['tp']:+d}` | `{bs['tp']}` | `{cand_strict['tp']}` |
-| **False Positives (`FP`)** | `{bn['fp']}` | **`{cand_norm['fp']}`** | `{cand_norm['fp'] - bn['fp']:+d}` | `{bs['fp']}` | `{cand_strict['fp']}` |
-| **False Negatives (`FN`)** | `{bn['fn']}` | **`{cand_norm['fn']}`** | `{cand_norm['fn'] - bn['fn']:+d}` | `{bs['fn']}` | `{cand_strict['fn']}` |
-| **Micro-Precision** | `{bn['micro_precision']:.4f}` | **`{cand_norm['micro_precision']:.4f}`** | `{(cand_norm['micro_precision'] - bn['micro_precision'])*100:+.2f} pp` | `{bs['micro_precision']:.4f}` | `{cand_strict['micro_precision']:.4f}` |
-| **Micro-Recall** | `{bn['micro_recall']:.4f}` | **`{cand_norm['micro_recall']:.4f}`** | `{(cand_norm['micro_recall'] - bn['micro_recall'])*100:+.2f} pp` | `{bs['micro_recall']:.4f}` | `{cand_strict['micro_recall']:.4f}` |
-| **Micro-F1** | `{bn['micro_f1']:.4f}` | **`{cand_norm['micro_f1']:.4f}`** | `{(cand_norm['micro_f1'] - bn['micro_f1'])*100:+.2f} pp` | `{bs['micro_f1']:.4f}` | `{cand_strict['micro_f1']:.4f}` |
-| **Macro-Precision (50 JDs)** | `{bn['macro_precision']:.4f}` | **`{cand_norm['macro_precision']:.4f}`** | `{(cand_norm['macro_precision'] - bn['macro_precision'])*100:+.2f} pp` | `{bs['macro_precision']:.4f}` | `{cand_strict['macro_precision']:.4f}` |
-| **Macro-Recall (50 JDs)** | `{bn['macro_recall']:.4f}` | **`{cand_norm['macro_recall']:.4f}`** | `{(cand_norm['macro_recall'] - bn['macro_recall'])*100:+.2f} pp` | `{bs['macro_recall']:.4f}` | `{cand_strict['macro_recall']:.4f}` |
-| **Macro-F1 (50 JDs)** | `{bn['macro_f1']:.4f}` | **`{cand_norm['macro_f1']:.4f}`** | `{(cand_norm['macro_f1'] - bn['macro_f1'])*100:+.2f} pp` | `{bs['macro_f1']:.4f}` | `{cand_strict['macro_f1']:.4f}` |
-| **Required-Skill Recall (`178`)** | `{bn['required_skill_recall']:.4f}` (`{bn['required_skill_hits']}/178`) | **`{cand_norm['required_skill_recall']:.4f}` (`{cand_norm['required_skill_hits']}/178`)** | `{(cand_norm['required_skill_recall'] - bn['required_skill_recall'])*100:+.2f} pp` | `{bs['required_skill_recall']:.4f}` | `{cand_strict['required_skill_recall']:.4f}` |
-| **Optional-Skill Recall (`50`)** | `{bn['optional_skill_recall']:.4f}` (`{bn['optional_skill_hits']}/50`) | **`{cand_norm['optional_skill_recall']:.4f}` (`{cand_norm['optional_skill_hits']}/50`)** | `{(cand_norm['optional_skill_recall'] - bn['optional_skill_recall'])*100:+.2f} pp` | `{bs['optional_skill_recall']:.4f}` | `{cand_strict['optional_skill_recall']:.4f}` |
-| **Exact-Set Match (`N=50`)** | `{bn['exact_set_match_count']} / 50` (`{bn['exact_set_match_accuracy']*100:.2f}%`) | **`{cand_norm['exact_set_match_count']} / 50` (`{cand_norm['exact_set_match_accuracy']*100:.2f}%`)** | `+{cand_norm['exact_set_match_count'] - bn['exact_set_match_count']} JDs` (`+{(cand_norm['exact_set_match_accuracy'] - bn['exact_set_match_accuracy'])*100:.2f} pp`) | `{bs['exact_set_match_count']} / 50` | `{cand_strict['exact_set_match_count']} / 50` |
-
-- **Per-JD Win / Tie / Loss Summary:** Improved on **`{jds_improved} / 50` JDs**, unchanged (already `1.0000` F1) on **`{jds_unchanged} / 50` JDs**, and worsened on **`{jds_worsened} / 50` JDs**.
-- **Strict vs. Normalized Alignment:** Because the candidate resolves canonical names directly during extraction, its Strict Raw-String F1 (`{cand_strict['micro_f1']:.4f}`) equals its Normalized F1 (`{cand_norm['micro_f1']:.4f}`), eliminating the baseline's `-7.48 pp` raw-string formatting penalty.
-
----
-
-## 3. Evaluation Against Pre-Specified Success Criteria
-
-| Success Criterion | Target Threshold | Baseline | Candidate | Margin vs. Target | Status |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-{crit_lines}
-
-All 5 experimental thresholds are achieved on the development/regression benchmark *(subject to the synthetic-corpus and non-held-out caveats in Section 5)*.
-
----
-
-## 4. Error-Pattern Shifts: What Improved, Remained, or Worsened
-
-| Error Pattern | Baseline Errors | Candidate Errors | Net Change | Explanation |
-| :--- | ---: | ---: | ---: | :--- |
-| **Pattern 1:** Skill Under-Extraction | `{bp1}` (`0` FP, `56` FN) | **`{cp1}`** (`0` FP, `{cp1}` FN) | `{cp1 - bp1:+d}` | Recovered all `30` dropped optional skills (`40% → 100%` recall, including `11/11` `"plus, not a must"` misses) and all `25` truncated explicit required skills; `1` implicit functional-entailment FN remains (`JD024`). |
-| **Pattern 2:** Unconstrained Vocabulary Generation | `{bp2}` (`18` FP, `2` FN) | **`{cp2}`** (`0` FP, `0` FN) | `{cp2 - bp2:+d}` | Closed-taxonomy matching + longest-span tokenization eliminated all `16` soft-skill FPs and resolved both truncated pairs (`REST APIs` on `JD023`, `Social Media Marketing` on `JD045`). |
-| **Pattern 3:** Employer-Name Context Leakage | `{bp3}` (`12` FP, `0` FN) | **`{cp3}`** (`0` FP, `0` FN) | `{cp3 - bp3:+d}` | Excluding `company` and role-announcement headers eliminated all `12` hallucinated sector tags (`SAP`, `Kubernetes`, `Blockchain`, `Machine Learning`). |
-| **Total Primary Errors** | **`{base_err['total_primary_errors']}`** | **`{cand_err['total_primary_errors']}`** | **`{cand_err['total_primary_errors'] - base_err['total_primary_errors']:+d}`** | **`98.86%` error reduction on regression benchmark (`0` new errors introduced).** |
-
-### Remaining Candidate Error (`1` Instance)
-{rem_err_lines}
-
-### Errors That Worsened
-- **None (`0` JDs worsened; `0` new FPs or FNs introduced)** on `JD001`–`JD050`. Additionally, tier preservation between `required_skills` and `optional_skills` matched the gold-standard tiers on `227 / 227` extracted skills (including eponymous internship optional skills on `JD029`, `JD038`, and `JD047`).
-
----
-
-## 5. Trade-Offs & Limitations
-
-1. **Development Benchmark Over-Optimism (Not a Held-Out Test Set):** `JD001`–`JD050` is the same 50-JD dataset audited and analyzed in Phases 2–5, and its synthetic sentences state 227 of 228 gold skills using canonical taxonomy names. Real-world job descriptions contain messier prose, bullet fragments, typos, and paraphrased competencies where a deterministic extractor will achieve substantially lower recall than `0.9956`.
-2. **Inability to Capture Implicit Semantic Entailment (`JD024` Trade-Off):** Because the offline deterministic extractor deliberately avoids inferring skills from job titles or free-form task descriptions (preventing false positives on `"build and test the APIs"` in `JD013` or `"set up interviews"` in `JD030`/`JD050`), it **cannot** infer `Content Writing` from `"You will write guides and product pages."` on `JD024`. Capturing unstated semantic entailments requires pairing the structured two-tier schema (`candidate_config.json`) with an LLM and retaining `validate_structured_prediction()` as a post-generation guardrail.
-3. **Polysemy Risk on Unstructured Wild Text:** Short canonical tokens in `skill-list.csv` such as `R`, `Git`, `C++`, or `Research` did not appear as incidental English words in this clean 50-JD corpus, but on noisy real-world postings (e.g., `"R&D team"` or `"market research"` outside content/UX roles), purely lexical matching can introduce false positives without contextual LLM disambiguation.
-4. **Tier Weighting in Downstream Matching:** Surfacing all `50` optional skills raises average tags per JD from `4.00` (baseline) to `4.54` (gold `4.56`). Downstream student-matching rankers should consume `required_skills` and `optional_skills` with distinct weights rather than treating optional bonus skills as mandatory filters.
-"""
+    tpl = Template((TEMPLATES_DIR / "comparison_report.md.tpl").read_text(encoding="utf-8"))
+    return tpl.substitute(
+        n_jds=n_jds,
+        execution_mode=config["execution_mode"],
+        comparison_metrics_table=comparison_metrics_table,
+        jds_improved=jds_improved,
+        jds_unchanged=jds_unchanged,
+        jds_worsened=jds_worsened,
+        cand_strict_f1=f"{cand_strict_metrics['micro_f1']:.4f}",
+        cand_tp=cand_norm_metrics["tp"],
+        cand_fp=cand_norm_metrics["fp"],
+        cand_fn=cand_norm_metrics["fn"],
+        cand_f1=f"{cand_norm_metrics['micro_f1']:.4f}",
+        ds_tp=ds_norm_metrics["tp"],
+        ds_fp=ds_norm_metrics["fp"],
+        ds_fn=ds_norm_metrics["fn"],
+        ds_f1=f"{ds_norm_metrics['micro_f1']:.4f}",
+        gen_tier_mismatches=gen_tier_mis,
+        ds_tier_mismatches=ds_tier_mis,
+        criteria_rows=crit_lines,
+        base_p1=baseline_p1_errors,
+        cand_p1=candidate_p1_errors,
+        delta_p1=f"{candidate_p1_errors - baseline_p1_errors:+d}",
+        base_p2=baseline_p2_errors,
+        cand_p2=candidate_p2_errors,
+        delta_p2=f"{candidate_p2_errors - baseline_p2_errors:+d}",
+        base_p3=baseline_p3_errors,
+        cand_p3=candidate_p3_errors,
+        delta_p3=f"{candidate_p3_errors - baseline_p3_errors:+d}",
+        base_total_err=baseline_error_summary["total_primary_errors"],
+        cand_total_err=cand_error_summary["total_primary_errors"],
+        delta_total_err=f"{cand_error_summary['total_primary_errors'] - baseline_error_summary['total_primary_errors']:+d}",
+        rem_err_count=len(cand_err_rows),
+        rem_err_lines=rem_err_lines,
+        explicit_gold_count=explicit_gold_count,
+        total_gold=cand_norm_metrics["total_gold_skills"],
+    )
 
 
 def main() -> int:
-    """Run the read-only Phase 6 candidate experiment and write comparison artifacts."""
+    """Run the read-only Phase 6 candidate experiment (both with and without dataset-specific rules)."""
     locked_files = [
         base_eval.JD_CSV_PATH,
         base_eval.SKILLS_CSV_PATH,
@@ -518,9 +763,7 @@ def main() -> int:
     try:
         pre_hashes = base_eval.snapshot_hashes(locked_files)
         base_eval.verify_locked_inputs(pre_hashes)
-        for rel, expected in EXPECTED_BASELINE_OUTPUT_SHA256.items():
-            if pre_hashes.get(rel) != expected:
-                raise RuntimeError(f"Integrity mismatch on {rel}: expected {expected}, got {pre_hashes.get(rel)}")
+        verify_outputs_against_manifest(MANIFEST_JSON_PATH, REPO_ROOT, REQUIRED_BASELINE_MANIFEST_OUTPUTS)
         config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         jds, approved_skills, alias_map, gold_records = base_eval.load_evaluation_inputs()
         baseline_metrics_payload = json.loads(BASELINE_METRICS_PATH.read_text(encoding="utf-8"))
@@ -531,19 +774,22 @@ def main() -> int:
     run_validation_self_tests(approved_skills, alias_map)
     matcher = build_taxonomy_matcher(approved_skills, alias_map)
 
-    validated_predictions: list[dict] = []
-    validated_by_id: dict[str, dict] = {}
-    for jid in sorted(jds):
-        raw_cand = extract_two_tier_raw(jds[jid], matcher, config)
-        validated = validate_structured_prediction(raw_cand, jds[jid]["description"], approved_skills, alias_map)
-        validated_predictions.append(validated)
-        validated_by_id[jid] = validated
+    # Primary candidate evaluation runs with dataset_specific_rules OFF (general extractor)
+    general_run = evaluate_candidate_mode(
+        jds, gold_records, approved_skills, alias_map, matcher, config, use_dataset_specific_rules=False
+    )
+    # Secondary comparison run with dataset_specific_rules ON
+    dataset_specific_run = evaluate_candidate_mode(
+        jds, gold_records, approved_skills, alias_map, matcher, config, use_dataset_specific_rules=True
+    )
 
-    prepared_cand = build_prepared_candidate_sets(jds, gold_records, validated_by_id)
-    cand_norm_metrics, cand_norm_per_jd = base_eval.evaluate_view(prepared_cand, "norm_preds")
-    cand_strict_metrics, _ = base_eval.evaluate_view(prepared_cand, "raw_preds")
-    cand_err_summary, cand_err_rows = base_eval.analyze_errors(prepared_cand, approved_skills)
-    criteria_results = evaluate_success_criteria(cand_norm_metrics, config["success_criteria_thresholds"])
+    cand_norm_metrics = general_run["norm_metrics"]
+    cand_strict_metrics = general_run["strict_metrics"]
+    cand_norm_per_jd = general_run["norm_per_jd"]
+    cand_err_summary = general_run["err_summary"]
+    criteria_results = general_run["criteria_results"]
+    validated_predictions = general_run["validated_predictions"]
+    validated_by_id = general_run["validated_by_id"]
 
     with BASELINE_PER_JD_PATH.open("r", encoding="utf-8", newline="") as fh:
         base_f1_map = {r["jd_id"]: float(r["f1_norm"]) for r in csv.DictReader(fh)}
@@ -551,25 +797,33 @@ def main() -> int:
     jds_worsened = sum(1 for r in cand_norm_per_jd if r["f1"] < base_f1_map[r["jd_id"]] - 1e-9)
     jds_unchanged = len(cand_norm_per_jd) - jds_improved - jds_worsened
 
-    bn = baseline_metrics_payload["primary_normalized_metrics"]
+    baseline_norm_metrics = baseline_metrics_payload["primary_normalized_metrics"]
     metrics_out_payload = {
         "experiment_id": config["experiment_id"],
         "execution_mode": config["execution_mode"],
         "benchmark_scope": config["benchmark_scope"],
+        "primary_mode": "general_rules_only (use_dataset_specific_rules=False)",
         "validation_status_counts": dict(sorted(Counter(p["validation_status"] for p in validated_predictions).items())),
         "candidate_normalized_metrics": cand_norm_metrics,
         "candidate_strict_raw_string_metrics": cand_strict_metrics,
+        "candidate_tier_alignment": general_run["tier_alignment"],
+        "candidate_with_dataset_specific_rules": {
+            "normalized_metrics": dataset_specific_run["norm_metrics"],
+            "strict_raw_string_metrics": dataset_specific_run["strict_metrics"],
+            "tier_alignment": dataset_specific_run["tier_alignment"],
+            "error_summary": dataset_specific_run["err_summary"],
+        },
         "baseline_vs_candidate_normalized_delta": {
-            "tp_delta": cand_norm_metrics["tp"] - bn["tp"],
-            "fp_delta": cand_norm_metrics["fp"] - bn["fp"],
-            "fn_delta": cand_norm_metrics["fn"] - bn["fn"],
-            "micro_precision_delta": round(cand_norm_metrics["micro_precision"] - bn["micro_precision"], 4),
-            "micro_recall_delta": round(cand_norm_metrics["micro_recall"] - bn["micro_recall"], 4),
-            "micro_f1_delta": round(cand_norm_metrics["micro_f1"] - bn["micro_f1"], 4),
-            "macro_f1_delta": round(cand_norm_metrics["macro_f1"] - bn["macro_f1"], 4),
-            "required_skill_recall_delta": round(cand_norm_metrics["required_skill_recall"] - bn["required_skill_recall"], 4),
-            "optional_skill_recall_delta": round(cand_norm_metrics["optional_skill_recall"] - bn["optional_skill_recall"], 4),
-            "exact_set_match_count_delta": cand_norm_metrics["exact_set_match_count"] - bn["exact_set_match_count"],
+            "tp_delta": cand_norm_metrics["tp"] - baseline_norm_metrics["tp"],
+            "fp_delta": cand_norm_metrics["fp"] - baseline_norm_metrics["fp"],
+            "fn_delta": cand_norm_metrics["fn"] - baseline_norm_metrics["fn"],
+            "micro_precision_delta": round(cand_norm_metrics["micro_precision"] - baseline_norm_metrics["micro_precision"], 4),
+            "micro_recall_delta": round(cand_norm_metrics["micro_recall"] - baseline_norm_metrics["micro_recall"], 4),
+            "micro_f1_delta": round(cand_norm_metrics["micro_f1"] - baseline_norm_metrics["micro_f1"], 4),
+            "macro_f1_delta": round(cand_norm_metrics["macro_f1"] - baseline_norm_metrics["macro_f1"], 4),
+            "required_skill_recall_delta": round(cand_norm_metrics["required_skill_recall"] - baseline_norm_metrics["required_skill_recall"], 4),
+            "optional_skill_recall_delta": round(cand_norm_metrics["optional_skill_recall"] - baseline_norm_metrics["optional_skill_recall"], 4),
+            "exact_set_match_count_delta": cand_norm_metrics["exact_set_match_count"] - baseline_norm_metrics["exact_set_match_count"],
             "jds_improved": jds_improved,
             "jds_unchanged": jds_unchanged,
             "jds_worsened": jds_worsened,
@@ -579,19 +833,16 @@ def main() -> int:
         "locked_upstream_sha256": pre_hashes,
     }
 
-    CANDIDATE_PREDS_OUT.write_text(json.dumps(validated_predictions, indent=2) + "\n", encoding="utf-8", newline="\n")
-    CANDIDATE_METRICS_OUT.write_text(json.dumps(metrics_out_payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+    CANDIDATE_PREDS_OUT.write_text(json.dumps(validated_predictions, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    CANDIDATE_METRICS_OUT.write_text(json.dumps(metrics_out_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     write_per_jd_comparison_csv(BASELINE_PER_JD_PATH, cand_norm_per_jd, validated_by_id)
     COMPARISON_REPORT_MD_OUT.write_text(
         render_comparison_report(
             config,
             baseline_metrics_payload,
-            cand_norm_metrics,
-            cand_strict_metrics,
-            baseline_metrics_payload["error_pattern_summary"],
-            cand_err_summary,
-            cand_err_rows,
-            criteria_results,
+            general_run,
+            dataset_specific_run,
+            gold_records,
             jds_improved,
             jds_worsened,
             jds_unchanged,
@@ -604,16 +855,23 @@ def main() -> int:
         post_hashes = base_eval.snapshot_hashes(locked_files)
         if post_hashes != pre_hashes:
             raise RuntimeError("Integrity violation: a locked baseline or source file was modified!")
+        verify_outputs_against_manifest(MANIFEST_JSON_PATH, REPO_ROOT, REQUIRED_BASELINE_MANIFEST_OUTPUTS)
+        update_output_manifest(
+            MANIFEST_JSON_PATH,
+            REPO_ROOT,
+            [CANDIDATE_PREDS_OUT, CANDIDATE_METRICS_OUT, CANDIDATE_PER_JD_CSV_OUT, COMPARISON_REPORT_MD_OUT],
+        )
     except (FileNotFoundError, RuntimeError) as exc:
         print(f"EXPERIMENT STOPPED: {exc}", file=sys.stderr)
         return 1
 
+    ds_norm = dataset_specific_run["norm_metrics"]
     all_met = all(v["achieved"] for v in criteria_results.values())
     print(
-        f"Phase 6 candidate complete | TP={cand_norm_metrics['tp']}, FP={cand_norm_metrics['fp']}, "
-        f"FN={cand_norm_metrics['fn']}, P={cand_norm_metrics['micro_precision']:.4f}, "
-        f"R={cand_norm_metrics['micro_recall']:.4f}, F1={cand_norm_metrics['micro_f1']:.4f} "
-        f"(Baseline F1={bn['micro_f1']:.4f}) | All 5 criteria met: {all_met}"
+        f"Phase 6 candidate complete | General (dataset_rules=OFF): TP={cand_norm_metrics['tp']}, "
+        f"FP={cand_norm_metrics['fp']}, FN={cand_norm_metrics['fn']}, F1={cand_norm_metrics['micro_f1']:.4f} | "
+        f"Dataset-rules=ON: TP={ds_norm['tp']}, FP={ds_norm['fp']}, FN={ds_norm['fn']}, F1={ds_norm['micro_f1']:.4f} | "
+        f"(Baseline F1={baseline_norm_metrics['micro_f1']:.4f}) | All 5 criteria met: {all_met}"
     )
     return 0
 

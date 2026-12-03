@@ -1,0 +1,17 @@
+{
+  "generated_outputs_sha256": {
+    "analysis/dataset-audit.md": "2ce1c3247071bbf15ab8393cb830fe5f64e2696406a2182892ba7dbc44870f06",
+    "analysis/evaluation-report.md": "02407352c09853c29677ec450ebbf01b5240d8a2a9ccbad994d8d7af15aaddab",
+    "experiments/phase6_candidate/candidate_metrics.json": "e8b473aba1d5688217ac11c7e92a3a3e7c2daf3c7ceec6022321003e48fe593b",
+    "experiments/phase6_candidate/candidate_per_jd_metrics.csv": "c6f4420e95fd68b81a23e5767927a238be405f732bc4e836d88ffbc2f0abecf1",
+    "experiments/phase6_candidate/candidate_predictions.json": "f47b0336cb057d42f83c5ad306a59ec2cd5fe0f169f90f4d1eb1715eb68a9b5c",
+    "experiments/phase6_candidate/comparison_report.md": "9d254be310e8ecc13092404f7e01970ca756a9d67cda74e2cb8c29776017e301",
+    "results/audit_summary.json": "4724f5a4526c6ea70ea68f2e83cff69dadb9f3a1d4bbecfe41512c89b598ac29",
+    "results/error_analysis.md": "fe9d0019158407cf20990d0ad0916d2bde7414956bb8aa27ce7a52aea01f6187",
+    "results/error_examples.csv": "72359b44678783fcf4531f2786505ad60f7dee050337fb61a317e73aafe9c71f",
+    "results/labels.csv": "812e0b1f592bdcd3c9d04a102267f6e1534bb7d980b82e874a10140aeb43f577",
+    "results/metrics.json": "63a4ae2162d950460b9f9083270e3073a04a6eda66586e4dd813c8ae54ca79da",
+    "results/per_jd_metrics.csv": "7f9bf1f659af15f297001b8c18e816405d869f5c0cbeeb4ec55517f43942fe5b"
+  },
+  "hash_basis": "sha256_lf_normalized (\\r\\n -> \\n)"
+}
