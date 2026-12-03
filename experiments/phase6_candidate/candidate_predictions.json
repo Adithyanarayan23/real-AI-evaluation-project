@@ -158,19 +158,20 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD003",
-    "optional_skills": [],
+    "optional_skills": [
+      "Python"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Docker",
       "REST APIs",
       "PostgreSQL",
       "Node.js",
-      "Git",
-      "Python"
+      "Git"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -209,17 +210,18 @@
         "canonical_skill": "SEO",
         "evidence_clause": "Bonus if you have used SEO.",
         "matched_text": "SEO",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD004",
-    "optional_skills": [],
+    "optional_skills": [
+      "SEO"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Content Writing",
       "Research",
-      "WordPress",
-      "SEO"
+      "WordPress"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -266,18 +268,19 @@
         "canonical_skill": "Social Media Marketing",
         "evidence_clause": "Bonus if you have used Social Media Marketing.",
         "matched_text": "Social Media Marketing",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD005",
-    "optional_skills": [],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Canva",
       "Email Marketing",
       "Copywriting",
-      "Google Analytics",
-      "Social Media Marketing"
+      "Google Analytics"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -383,18 +386,19 @@
         "canonical_skill": "Tally",
         "evidence_clause": "Bonus if you have used Tally.",
         "matched_text": "Tally",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD007",
-    "optional_skills": [],
+    "optional_skills": [
+      "Tally"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Financial Modelling",
       "Microsoft Excel",
       "Accounting",
-      "GST",
-      "Tally"
+      "GST"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -449,19 +453,20 @@
         "canonical_skill": "Pandas",
         "evidence_clause": "Bonus if you have used Pandas.",
         "matched_text": "Pandas",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD008",
-    "optional_skills": [],
+    "optional_skills": [
+      "Pandas"
+    ],
     "rejected_items": [],
     "required_skills": [
       "PyTorch",
       "Python",
       "SQL",
       "Machine Learning",
-      "Statistics",
-      "Pandas"
+      "Statistics"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -500,17 +505,18 @@
         "canonical_skill": "Zendesk",
         "evidence_clause": "Bonus if you have used Zendesk.",
         "matched_text": "Zendesk",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD009",
-    "optional_skills": [],
+    "optional_skills": [
+      "Zendesk"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Customer Support",
       "Microsoft Excel",
-      "Written English",
-      "Zendesk"
+      "Written English"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -615,19 +621,20 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD011",
-    "optional_skills": [],
+    "optional_skills": [
+      "Python"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Data Cleaning",
       "SQL",
       "Tableau",
       "Microsoft Excel",
-      "Power BI",
-      "Python"
+      "Power BI"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -666,17 +673,18 @@
         "canonical_skill": "HTML",
         "evidence_clause": "Bonus if you have used HTML.",
         "matched_text": "HTML",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD012",
-    "optional_skills": [],
+    "optional_skills": [
+      "HTML"
+    ],
     "rejected_items": [],
     "required_skills": [
       "CSS",
       "TypeScript",
-      "Git",
-      "HTML"
+      "Git"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -823,18 +831,19 @@
         "canonical_skill": "Social Media Marketing",
         "evidence_clause": "Bonus if you have used Social Media Marketing.",
         "matched_text": "Social Media Marketing",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD015",
-    "optional_skills": [],
+    "optional_skills": [
+      "Social Media Marketing"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Email Marketing",
       "Copywriting",
       "Google Analytics",
-      "Canva",
-      "Social Media Marketing"
+      "Canva"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -923,17 +932,18 @@
         "canonical_skill": "GST",
         "evidence_clause": "Bonus if you have used GST.",
         "matched_text": "GST",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD017",
-    "optional_skills": [],
+    "optional_skills": [
+      "GST"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Tally",
       "Accounting",
-      "Financial Modelling",
-      "GST"
+      "Financial Modelling"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -980,18 +990,19 @@
         "canonical_skill": "Statistics",
         "evidence_clause": "Bonus if you have used Statistics.",
         "matched_text": "Statistics",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD018",
-    "optional_skills": [],
+    "optional_skills": [
+      "Statistics"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Machine Learning",
       "Pandas",
       "SQL",
-      "PyTorch",
-      "Statistics"
+      "PyTorch"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -1030,17 +1041,18 @@
         "canonical_skill": "Zendesk",
         "evidence_clause": "Bonus if you have used Zendesk.",
         "matched_text": "Zendesk",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD019",
-    "optional_skills": [],
+    "optional_skills": [
+      "Zendesk"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Microsoft Excel",
       "Customer Support",
-      "Written English",
-      "Zendesk"
+      "Written English"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -1264,18 +1276,19 @@
         "canonical_skill": "PostgreSQL",
         "evidence_clause": "Bonus if you have used PostgreSQL.",
         "matched_text": "PostgreSQL",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD023",
-    "optional_skills": [],
+    "optional_skills": [
+      "PostgreSQL"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Python",
       "Docker",
       "Node.js",
-      "REST APIs",
-      "PostgreSQL"
+      "REST APIs"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -1523,17 +1536,18 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD028",
-    "optional_skills": [],
+    "optional_skills": [
+      "Python"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Machine Learning",
       "Pandas",
-      "PyTorch",
-      "Python"
+      "PyTorch"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -1739,18 +1753,19 @@
         "canonical_skill": "CSS",
         "evidence_clause": "Bonus if you have used CSS.",
         "matched_text": "CSS",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD032",
-    "optional_skills": [],
+    "optional_skills": [
+      "CSS"
+    ],
     "rejected_items": [],
     "required_skills": [
       "React",
       "HTML",
       "JavaScript",
-      "Git",
-      "CSS"
+      "Git"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -2007,17 +2022,18 @@
         "canonical_skill": "GST",
         "evidence_clause": "Bonus if you have used GST.",
         "matched_text": "GST",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD037",
-    "optional_skills": [],
+    "optional_skills": [
+      "GST"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Financial Modelling",
       "Tally",
-      "Accounting",
-      "GST"
+      "Accounting"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -2072,19 +2088,20 @@
         "canonical_skill": "Machine Learning",
         "evidence_clause": "Bonus if you have used Machine Learning.",
         "matched_text": "Machine Learning",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD038",
-    "optional_skills": [],
+    "optional_skills": [
+      "Machine Learning"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Pandas",
       "SQL",
       "Python",
       "PyTorch",
-      "Statistics",
-      "Machine Learning"
+      "Statistics"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -2223,17 +2240,18 @@
         "canonical_skill": "SQL",
         "evidence_clause": "Bonus if you have used SQL.",
         "matched_text": "SQL",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD041",
-    "optional_skills": [],
+    "optional_skills": [
+      "SQL"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Power BI",
       "Data Cleaning",
-      "Microsoft Excel",
-      "SQL"
+      "Microsoft Excel"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -2372,17 +2390,18 @@
         "canonical_skill": "Research",
         "evidence_clause": "Bonus if you have used Research.",
         "matched_text": "Research",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD044",
-    "optional_skills": [],
+    "optional_skills": [
+      "Research"
+    ],
     "rejected_items": [],
     "required_skills": [
       "SEO",
       "Content Writing",
-      "Copy Editing",
-      "Research"
+      "Copy Editing"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"
@@ -2605,19 +2624,20 @@
         "canonical_skill": "PyTorch",
         "evidence_clause": "Bonus if you have used PyTorch.",
         "matched_text": "PyTorch",
-        "requirement_tier": "required"
+        "requirement_tier": "optional"
       }
     ],
     "jd_id": "JD048",
-    "optional_skills": [],
+    "optional_skills": [
+      "PyTorch"
+    ],
     "rejected_items": [],
     "required_skills": [
       "Pandas",
       "Python",
       "Machine Learning",
       "SQL",
-      "Statistics",
-      "PyTorch"
+      "Statistics"
     ],
     "title_only_skills": [],
     "validation_status": "VALID"

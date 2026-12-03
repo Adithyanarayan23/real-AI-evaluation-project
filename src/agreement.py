@@ -141,7 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if not args.rater.is_file():
-        print(f"AGREEMENT NOT RUN: {args.rater} is missing. A human rater must fill results/rater2-blank.csv "
+        rel_rater = args.rater.relative_to(REPO_ROOT).as_posix() if args.rater.is_relative_to(REPO_ROOT) else args.rater.name
+        print(f"AGREEMENT NOT RUN: {rel_rater} is missing. A human rater must fill results/rater2-blank.csv "
               "and save it as results/rater2.csv.", file=sys.stderr)
         return 1
 

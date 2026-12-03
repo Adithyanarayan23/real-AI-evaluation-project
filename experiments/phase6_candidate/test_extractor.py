@@ -173,6 +173,25 @@ def test_broadened_general_optional_cues_and_parenthetical() -> None:
     assert res_paren["optional_skills"] == ["Python"], res_paren
 
 
+def test_general_bonus_prepositional_and_conditional_vs_compensation() -> None:
+    res_for = _extract("Required: SQL and Python. Bonus for Docker or Kubernetes experience.")
+    assert res_for["required_skills"] == ["SQL", "Python"], res_for
+    assert res_for["optional_skills"] == ["Docker", "Kubernetes"], res_for
+
+    res_if = _extract("Required: React and TypeScript. Bonus if familiar with Figma.")
+    assert res_if["required_skills"] == ["React", "TypeScript"], res_if
+    assert res_if["optional_skills"] == ["Figma"], res_if
+
+    res_to = _extract("Required: Python. Bonus to have PyTorch experience.")
+    assert res_to["required_skills"] == ["Python"], res_to
+    assert res_to["optional_skills"] == ["PyTorch"], res_to
+
+    # Compensation "Performance bonus..." must not misclassify required skills or leak optionality
+    res_comp = _extract("You will use Python and SQL daily. Performance bonus after 6 months.")
+    assert res_comp["required_skills"] == ["Python", "SQL"], res_comp
+    assert res_comp["optional_skills"] == [], res_comp
+
+
 def test_bulleted_newline_and_plural_text() -> None:
     desc = (
         "Responsibilities & Requirements:\n"
@@ -237,6 +256,7 @@ def main() -> int:
         test_or_list_is_a_plus_both_optional,
         test_slash_list_inherits_tier,
         test_broadened_general_optional_cues_and_parenthetical,
+        test_general_bonus_prepositional_and_conditional_vs_compensation,
         test_bulleted_newline_and_plural_text,
         test_lowercase_skills_and_coordinated_short_tokens,
         test_preferred_not_required_stays_optional,

@@ -1,5 +1,5 @@
 {
-  "experiment_id": "phase6_clause_grounded_two_tier_v4",
+  "experiment_id": "phase6_clause_grounded_two_tier_v5",
   "experiment_name": "Clause-Grounded Two-Tier Structured Skill Extraction",
   "benchmark_scope": "JD001-JD050 development/regression benchmark (not an independent held-out test set)",
   "execution_mode": "offline_deterministic_clause_extractor",
@@ -15,7 +15,8 @@
   ],
   "clause_classification_rules": {
     "metadata_clause_start_patterns": [
-      "^(?:stipend|salary|compensation|pay|location|duration)\\s*:"
+      "^(?:stipend|salary|compensation|pay|location|duration)\\s*:",
+      "^(?:performance|annual|signing|joining|relocation|quarterly|retention)\\s+bonus\\b"
     ],
     "soft_skill_boilerplate_start_patterns": [
       "^(?:good|strong|clear|effective|excellent)?\\s*(?:interpersonal\\s+)?(?:communication|teamwork|collaboration)\\s+(?:skills?\\s+)?(?:matters?|is\\s+(?:key|important|valued|essential)|counts?)\\b",
@@ -24,9 +25,13 @@
     "optional_modality_cues": [
       "nice to have",
       "nice bonus",
-      "bonus\\s*:",
+      "bonus\\s*(?::|-|—)",
+      "bonus\\s+(?:if|for|when|to)\\b",
       "a bonus",
-      "bonus\\s+(?:skill|point|points|qualification|qualifications)",
+      "added bonus",
+      "bonus\\s+(?:skill|skills|point|points|qualification|qualifications|experience|knowledge|familiarity)",
+      "is a bonus",
+      "are a bonus",
       "is a plus",
       "are a plus",
       "not essential\\s*,?\\s+but\\s+useful",
@@ -67,8 +72,7 @@
       "^.+?\\s+(?:is\\s+hiring|are\\s+hiring|needs|seeks|is\\s+looking\\s+for)\\s+(?:an?\\s+)?"
     ],
     "optional_modality_cues": [
-      "bonus if you have used",
-      "bonus if"
+      "bonus if you have used"
     ],
     "exact_boilerplate_clauses": [
       "good communication matters in this team."

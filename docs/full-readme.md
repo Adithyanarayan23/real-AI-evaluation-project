@@ -47,7 +47,7 @@ A student job-matching platform uses AI-generated skill tags to connect students
 
 ### Baseline vs. Candidate Metrics (`JD001`–`JD050` — Candidate Is an In-Sample Proof of Concept)
 
-> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** evaluated on the same 50 template-derived JDs used for error analysis—not held-out generalization evidence. Primary candidate metrics run with `dataset_specific_rules` **OFF**; set-level `TP/FP/FN` (`227/0/1`, `Micro-F1 = 0.9978`) are identical for **OFF** and **ON**, while internal tier mismatches among TPs are **`20 / 227` (`OFF`) vs. `0 / 227` (`ON`)** because the synthetic template phrase `"Bonus if you have used ..."` (`20` JDs) is isolated inside `dataset_specific_rules` (body clauses always override title skills in both modes, so `JD029` and `JD038` have `0` title-tier mismatches in both modes).
+> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** evaluated on the same 50 template-derived JDs used for error analysis—not held-out generalization evidence; out-of-sample performance remains untested until human-created examples are added to `data/heldout/`. Primary candidate metrics run with `dataset_specific_rules` **OFF**; set-level `TP/FP/FN` (`227/0/1`, `Micro-F1 = 0.9978`) and internal tier mismatches (`0 / 227`) now match between **OFF** and **ON** after general conditional/prepositional `"bonus"` patterns (`Bonus if/for/when/to ...`) resolved the `20 / 227` optional-tier mismatches seen under earlier narrow `"bonus"` rules (template-specific strings like `"Bonus if you have used"` remain isolated inside `dataset_specific_rules`, and body clauses override title skills in both modes).
 
 | Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General Rules (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -61,7 +61,7 @@ A student job-matching platform uses AI-generated skill tags to connect students
 | **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | `0.7528` (`134/178`) | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` |
 | **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` |
 | **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | `2 / 50` (`4.00%`) | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` (`+90.00 pp`) |
-| **Tier Mismatches Among TPs** | — | — | `20 / 227` | `0 / 227` | — |
+| **Tier Mismatches Among TPs** | — | — | `0 / 227` | `0 / 227` | — |
 
 ### Three Baseline Error Patterns (`88 / 88` Primary Errors)
 1. **Pattern 1 — Skill Under-Extraction & Optional-Skill Omission (`56 / 88` = `63.64%`; `56` FN):** Dropped `60.0%` (`30 / 50`) of optional skills (`73.3%` dropped when phrased as `"... is a plus, not a must."`, e.g., `JD001`, `JD010`) and omitted `25` explicit required skills in multi-skill clauses (e.g., `JD010`, `JD043`) plus `1` implicit duty FN (`JD024`).
@@ -96,7 +96,8 @@ SkillLens/
 │   ├── job-descriptions-tagged.csv                  # Immutable source: 50 JDs + baseline model_tags
 │   ├── skill-list.csv                               # Immutable source: 54 allowed canonical skills
 │   ├── gold-standard-annotations.json               # Model-blind ground truth (tiers, verbatim quotes, basis, notes)
-│   └── gold-standard-annotations.csv                # Tabular 50-row ground-truth summary
+│   ├── gold-standard-annotations.csv                # Tabular 50-row ground-truth summary
+│   └── heldout/                                     # Header-only templates for human-authored out-of-sample JDs
 ├── evaluation/                                      # Evaluation methodology, normalization map, and annotation log
 │   ├── README.md
 │   ├── evaluation-rubric.md                         # Locked Phase 3 TP/FP/FN, tier, ambiguity, and metric rules
@@ -113,15 +114,14 @@ SkillLens/
 │   ├── make_rater_sheet.py                          # Blank 10-JD second-rater sheet generator
 │   ├── agreement.py                                 # Inter-rater agreement & Cohen's kappa scorer
 │   └── templates/                                   # Markdown report templates populated from computed data
-├── analysis/                                        # Detailed audit and baseline evaluation reports
-│   ├── README.md
-│   ├── dataset-audit.md                             # Phase 2 dataset audit report
-│   └── evaluation-report.md                         # Phase 5 baseline metrics, error analysis & improvement proposal
 ├── results/                                         # Machine-readable baseline metrics, manifest, and label tables
 │   ├── README.md
 │   ├── manifest.json                                # Regenerated SHA-256 manifest of generated output files
 │   ├── audit_summary.json                           # JSON output from src/audit_datasets.py
 │   ├── metrics.json                                 # Baseline normalized & strict metrics + input SHA-256 hashes
+│   ├── required_only_metrics.json                   # Additive required-only scoring view
+│   ├── leakage_check.csv                            # Per-(skill, company) unsupported prediction counts
+│   ├── rater2-blank.csv                             # Blank 10-JD sheet for an independent second rater
 │   ├── labels.csv                                   # Per-JD right, wrong (P2/P3), and missing skill labels
 │   ├── per_jd_metrics.csv                           # Per-JD baseline scores across JD001–JD050
 │   ├── error_examples.csv                           # All 88 baseline errors categorized by pattern & subtype
@@ -131,15 +131,21 @@ SkillLens/
 │       ├── README.md
 │       ├── candidate_config.json                    # General modality rules, dataset_specific_rules & LLM prompt spec
 │       ├── run_candidate_experiment.py              # Clause-grounded two-tier extractor, validator & comparator
+│       ├── run_heldout.py                           # Held-out evaluation harness (refuses empty templates)
 │       ├── test_extractor.py                        # Stress tests for edge cases, context guards, and negations
 │       ├── candidate_predictions.json               # Validated two-tier predictions + verbatim evidence clauses
 │       ├── candidate_metrics.json                   # Candidate metrics (general & dataset-specific) + deltas
-│       ├── candidate_per_jd_metrics.csv             # Side-by-side per-JD baseline vs. candidate comparison
-│       └── comparison_report.md                     # Detailed candidate comparison, trade-offs & limitations
-└── report/                                          # Final submission reports
-    ├── README.md
+│       ├── candidate_tier_metrics.json              # Tier-level recall & mismatch breakdown (OFF vs. ON)
+│       └── candidate_per_jd_metrics.csv             # Side-by-side per-JD baseline vs. candidate comparison
+└── docs/                                            # Narrative audit, baseline, candidate, and guide documents
+    ├── full-readme.md                               # Detailed project documentation (this file)
+    ├── dataset-audit.md                             # Phase 2 dataset audit report
+    ├── evaluation-report.md                         # Phase 5 baseline metrics, error analysis & improvement proposal
+    ├── comparison_report.md                         # Phase 6 candidate comparison, trade-offs & limitations
     ├── results-overview.md                          # Concise 5-minute reviewer overview
-    └── final-evaluation-report.md                   # Complete submission report covering Phases 1–6
+    ├── final-evaluation-report.md                   # Complete technical report covering Phases 1–6
+    ├── heldout-guide.md                             # Instructions for creating & scoring unseen held-out JDs
+    └── rater-guide.md                               # Instructions for independent second-rater agreement
 ```
 
 ---

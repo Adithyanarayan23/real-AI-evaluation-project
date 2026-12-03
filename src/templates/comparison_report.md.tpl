@@ -14,7 +14,7 @@ Primary candidate numbers below use **general rules only (`dataset_specific_rule
 $comparison_metrics_table
 
 - **Per-JD Win / Tie / Loss Summary (General Rules `OFF`):** Improved on **`$jds_improved / $n_jds` JDs**, unchanged on **`$jds_unchanged / $n_jds` JDs**, and worsened on **`$jds_worsened / $n_jds` JDs** (`cand_strict` F1 = `$cand_strict_f1`).
-- **Effect of `dataset_specific_rules` (`OFF` vs. `ON`):** Set-level `TP/FP/FN` (`$cand_tp/$cand_fp/$cand_fn` vs. `$ds_tp/$ds_fp/$ds_fn`) and Micro-F1 (`$cand_f1` vs. `$ds_f1`) are shown above, while internal tier mismatches among TPs are **`$gen_tier_mismatches` (`OFF`) vs. `$ds_tier_mismatches` (`ON`)** (because `"Bonus if you have used ..."` is isolated inside `dataset_specific_rules.optional_modality_cues`, so with `OFF` those `20` skills are extracted into `required_skills` rather than `optional_skills`, while body clauses always override title skills in both modes).
+- **Effect of `dataset_specific_rules` (`OFF` vs. `ON`):** Set-level `TP/FP/FN` (`$cand_tp/$cand_fp/$cand_fn` vs. `$ds_tp/$ds_fp/$ds_fn`) and Micro-F1 (`$cand_f1` vs. `$ds_f1`) are shown above, while internal tier mismatches among TPs are **`$gen_tier_mismatches` (`OFF`) vs. `$ds_tier_mismatches` (`ON`)** (earlier general rules missed conditional/prepositional `"Bonus if/for/when/to ..."` clauses on `20` JDs until general `"bonus"` complement patterns were added alongside body-over-title precedence; template-specific strings like `"Bonus if you have used"` and synthetic opening announcements remain isolated inside `dataset_specific_rules`, and both modes are still evaluated in-sample on `JD001`–`JD050`).
 
 ---
 

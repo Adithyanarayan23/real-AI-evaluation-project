@@ -6,7 +6,7 @@ The 50-JD benchmark is in-sample for the candidate: its rules were designed afte
 - `data/heldout/heldout-jds.csv` with columns `jd_id,title,company,description`
 - `data/heldout/heldout-gold.csv` with columns `jd_id,skill,tier` (`tier` is `required` or `optional`; `skill` must be spelled exactly as in `data/skill-list.csv`)
 
-Both files ship with a header only and no rows.
+Both files ship with a header only and no rows, so **out-of-sample performance remains untested** until you supply manually written JDs and independent gold annotations.
 
 ## How to write the JDs (aim for about 15)
 1. **Reword the originals.** Start from an existing JD and change the sentence structure. Do not copy sentences. A verbatim copy of an original description is rejected.

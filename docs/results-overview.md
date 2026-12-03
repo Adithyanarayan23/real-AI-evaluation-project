@@ -8,7 +8,7 @@
 
 ## 2. Baseline vs. Candidate Summary (`JD001`–`JD050` — Candidate Is an In-Sample Regex Proof of Concept)
 
-> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** run on the same 50 template-derived JDs analyzed in Phase 5—not held-out generalization evidence. Set-level `TP/FP/FN` (`227/0/1`) are identical whether `dataset_specific_rules` are **OFF** (primary) or **ON**, while internal tier mismatches among TPs are **`20 / 227` (`OFF`) vs. `0 / 227` (`ON`)** because `"Bonus if you have used ..."` (`20` JDs) lives in `dataset_specific_rules` (body clauses override title skills in all modes).
+> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** run on the same 50 template-derived JDs analyzed in Phase 5—not held-out generalization evidence (out-of-sample performance remains untested until human-authored JDs are supplied in `data/heldout/`). Set-level `TP/FP/FN` (`227/0/1`) and internal tier mismatches (`0 / 227`) match whether `dataset_specific_rules` are **OFF** (primary) or **ON** after general prepositional/conditional `"bonus"` patterns (`Bonus if/for/when/to ...`) resolved the `20 / 227` optional-tier mismatches observed under earlier narrow `"bonus"` rules (body clauses override title skills in all modes).
 
 | Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -22,7 +22,7 @@
 | **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | `0.7528` (`134/178`) | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` |
 | **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` |
 | **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | `2 / 50` (`4.00%`) | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` (`+90.00 pp`) |
-| **Tier Mismatches Among TPs** | — | — | `20 / 227` | `0 / 227` | — |
+| **Tier Mismatches Among TPs** | — | — | `0 / 227` | `0 / 227` | — |
 
 ---
 
