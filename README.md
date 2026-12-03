@@ -58,8 +58,7 @@ Every script verifies line-ending-normalized SHA-256 checksums of locked inputs 
 - **Single annotator:** Gold labels come from one model-blind annotator ([`results/rater2-blank.csv`](./results/rater2-blank.csv) is provided for an independent second-rater check via `python -m src.agreement`).
 - **Unproven baseline causation:** Baseline failure explanations (e.g., company-name leakage) are observational hypotheses rather than model ablations.
 
-## 8. Project Structure
-- `SUBMISSION.md` / `SUBMISSION.pdf`: One-page (`<=450`-word) evaluation summary
+
 - `data/`: Locked source CSVs, model-blind gold annotations, and empty `heldout/` templates
 - `evaluation/`: Locked evaluation rubric, `6`-alias normalization map, and annotation log
 - `src/`: Audit, validation, baseline evaluation, report-rendering, and second-rater modules
