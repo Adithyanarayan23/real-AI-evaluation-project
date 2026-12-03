@@ -35,7 +35,7 @@ $p2_examples_md
 
 ### Pattern 3 — Candidate Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills)
 - **Magnitude:** **`$p3_total` error instances** (`$p3_fp` FP, `$p3_fn` FN) — **`$p3_share_all%` of all primary errors**, **`$p3_share_fp%` of all False Positives**, and **`$in_tax_fp_share_pct%` of all in-taxonomy False Positives**, affecting **`$p3_jds` of `$n_jds` JDs**.
-- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster by `(company, skill)` pair. This pattern is **consistent with company-name leakage; testing this causally would require an ablation that removes or swaps the `company` field** when running the baseline model. Recurring pairs (`>= 2` occurrences) derived from the data:
+- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster by `(company, skill)` pair. This pattern is **consistent with company-name leakage**, but **the baseline model was not re-run with the company field hidden**, so causation is unproven; testing it would need an ablation that removes or swaps `company`. Per-skill concentration counts are in `results/leakage_check.csv`. Recurring pairs (`>= 2` occurrences) derived from the data:
 $leakage_pairs_md
 - **Data-Derived JD Examples:**
 $p3_examples_md

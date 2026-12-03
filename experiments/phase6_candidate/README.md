@@ -4,7 +4,7 @@
 
 This directory contains an **isolated candidate experiment** implementing the single improvement proposed in Phase 5 (**Clause-Grounded Two-Tier Structured Skill Extraction**) to address **Pattern 1: Skill Under-Extraction** (`56 / 88` baseline errors).
 
-All Phase 1–5 baseline datasets, rubrics, annotations, and evaluation outputs in `data/`, `evaluation/`, `results/`, and `analysis/` remain **100% untouched** and SHA-256 verified before and after execution.
+All Phase 1–5 baseline datasets, rubrics, annotations, and evaluation outputs in `data/`, `evaluation/`, `results/`, and `docs/` remain **100% untouched** and SHA-256 verified before and after execution.
 
 ---
 
@@ -31,8 +31,10 @@ All Phase 1–5 baseline datasets, rubrics, annotations, and evaluation outputs 
 - **[`test_extractor.py`](./test_extractor.py)** — Plain-`assert` stress test suite covering verb `"excel"`, `"R&D"`, `"postgres sql"`, title-only skills, bullets/newlines, lowercase coordinated skills, `"preferred, not required"`, hard negations, and paraphrased duties.
 - **[`candidate_predictions.json`](./candidate_predictions.json)** — Structured two-tier output for `JD001`–`JD050` (`required_skills`, `optional_skills`, `title_only_skills`, `combined_canonical_skills`, per-skill `evidence` with `basis` in `clause | title_only`, `rejected_items`, and `validation_status`).
 - **[`candidate_metrics.json`](./candidate_metrics.json)** — Full candidate metrics, baseline-vs-candidate deltas, success-criteria checks, error breakdown, and upstream SHA-256 integrity hashes.
+- **[`candidate_tier_metrics.json`](./candidate_tier_metrics.json)** — Tier-level recall counting a hit only when the predicted tier (`required|optional`) equals the gold tier (`optional_recall_by_tier = 0.6000` [`30/50`] in general mode `OFF` vs. `1.0000` [`50/50`] with dataset rules `ON`).
 - **[`candidate_per_jd_metrics.csv`](./candidate_per_jd_metrics.csv)** — 50-row side-by-side per-JD comparison between the Phase 5 baseline and Phase 6 candidate.
-- **[`comparison_report.md`](./comparison_report.md)** — Detailed comparison of baseline vs. candidate metrics, error-pattern shifts, trade-offs, and limitations.
+- **[`run_heldout.py`](./run_heldout.py)** — Out-of-sample evaluation harness for human-created held-out JDs (`data/heldout/heldout-jds.csv` + `data/heldout/heldout-gold.csv`). Because the baseline model is not available for new JDs, only the candidate (general mode, `dataset_specific_rules` OFF) is evaluated, writing `results/heldout_metrics.json` without touching any 50-JD result (see [`docs/heldout-guide.md`](../../docs/heldout-guide.md)).
+- **[`comparison_report.md`](../../docs/comparison_report.md)** — Detailed comparison of baseline vs. candidate metrics, error-pattern shifts, trade-offs, and limitations.
 
 ---
 

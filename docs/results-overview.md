@@ -30,7 +30,7 @@
 
 1. **Skill Under-Extraction & Optional-Skill Omission (`56 / 88` = `63.64%`; `56` FN):** Dropped `60.0%` (`30 / 50`) of preferred/bonus skills (`73.3%` dropped on `"... is a plus, not a must."`) and omitted `25` explicit required skills in multi-skill clauses (`+1` implicit duty FN on `JD024`).
 2. **Unconstrained Vocabulary & Non-Canonical Drift (`20 / 88` = `22.73%`; `18` FP + `2` FN):** Generated `16` out-of-taxonomy soft skills (`Leadership`, `Teamwork`, `Problem Solving`, `Communication`, `Time Management`) and `2` overly broad truncated labels (`API` for `REST APIs`; `Social Media` for `Social Media Marketing`), plus `16` alias variants (`Excel`, `Financial Modeling`, `Node`, `JS`, `ML`, `Postgres`) that lose `-7.48 pp` F1 unless normalized.
-3. **Candidate Employer / Industry Context Leakage (`12 / 88` = `13.64%`; `12` FP — `100%` of in-taxonomy FPs):** Unsupported canonical tech skills cluster by company name (`Orbit Logistics` → `SAP` [4], `Lumen Cloud Systems` → `Kubernetes` [3], `Kosha Fintech` → `Blockchain` [3], `Nimbus AI Labs` → `Machine Learning` [2]), consistent with company-name leakage (confirming causation would require an ablation removing `company`).
+3. **Candidate Employer / Industry Context Leakage (`12 / 88` = `13.64%`; `12` FP — `100%` of in-taxonomy FPs):** Unsupported canonical tech skills cluster by company name (`Orbit Logistics` → `SAP` [4], `Lumen Cloud Systems` → `Kubernetes` [3], `Kosha Fintech` → `Blockchain` [3], `Nimbus AI Labs` → `Machine Learning` [2]), consistent with company-name leakage; the baseline model was not re-run with the company hidden, so causation is unproven (see `results/leakage_check.csv`).
 
 ---
 
@@ -54,9 +54,9 @@ Implemented in [`experiments/phase6_candidate/`](../experiments/phase6_candidate
 
 - **Start Here — One-Page Write-Up:** [`SUBMISSION.md`](../SUBMISSION.md) | [`SUBMISSION.pdf`](../SUBMISSION.pdf)
 - **Per-JD Right / Wrong / Missing Labels:** [`results/labels.csv`](../results/labels.csv)
-- **Full Submission Report:** [`report/final-evaluation-report.md`](./final-evaluation-report.md)
-- **Dataset Audit (Phase 2):** [`analysis/dataset-audit.md`](../analysis/dataset-audit.md) | [`src/audit_datasets.py`](../src/audit_datasets.py)
+- **Full Submission Report:** [`docs/final-evaluation-report.md`](./final-evaluation-report.md)
+- **Dataset Audit (Phase 2):** [`docs/dataset-audit.md`](./dataset-audit.md) | [`src/audit_datasets.py`](../src/audit_datasets.py)
 - **Evaluation Rubric & Alias Map (Phase 3):** [`evaluation/evaluation-rubric.md`](../evaluation/evaluation-rubric.md) | [`evaluation/normalization-map.json`](../evaluation/normalization-map.json)
 - **Model-Blind Gold Standard (Phase 4):** [`data/gold-standard-annotations.json`](../data/gold-standard-annotations.json) | [`evaluation/annotation-log.md`](../evaluation/annotation-log.md) | [`src/validate_annotations.py`](../src/validate_annotations.py)
-- **Baseline Evaluation & Errors (Phase 5):** [`analysis/evaluation-report.md`](../analysis/evaluation-report.md) | [`results/metrics.json`](../results/metrics.json) | [`results/error_examples.csv`](../results/error_examples.csv) | [`src/evaluate_model.py`](../src/evaluate_model.py)
-- **Candidate Experiment (Phase 6):** [`experiments/phase6_candidate/comparison_report.md`](../experiments/phase6_candidate/comparison_report.md) | [`experiments/phase6_candidate/run_candidate_experiment.py`](../experiments/phase6_candidate/run_candidate_experiment.py)
+- **Baseline Evaluation & Errors (Phase 5):** [`docs/evaluation-report.md`](./evaluation-report.md) | [`results/metrics.json`](../results/metrics.json) | [`results/error_examples.csv`](../results/error_examples.csv) | [`src/evaluate_model.py`](../src/evaluate_model.py)
+- **Candidate Experiment (Phase 6):** [`docs/comparison_report.md`](./comparison_report.md) | [`experiments/phase6_candidate/run_candidate_experiment.py`](../experiments/phase6_candidate/run_candidate_experiment.py)

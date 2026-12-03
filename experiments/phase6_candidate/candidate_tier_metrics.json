@@ -1,0 +1,148 @@
+{
+  "dataset_specific_rules_on": {
+    "optional_gold_total": 50,
+    "optional_hits_by_tier": 50,
+    "optional_recall_any_tier": 1.0,
+    "optional_recall_by_tier": 1.0,
+    "required_gold_total": 178,
+    "required_hits_by_tier": 177,
+    "required_recall_any_tier": 0.9944,
+    "required_recall_by_tier": 0.9944,
+    "tier_mismatch_count": 0,
+    "tier_mismatches": []
+  },
+  "definition": "Tier-level view: a hit counts only when the predicted tier (required|optional) equals the gold tier. `*_any_tier` fields reproduce the primary tier-agnostic recall for comparison.",
+  "general_rules_off": {
+    "optional_gold_total": 50,
+    "optional_hits_by_tier": 30,
+    "optional_recall_any_tier": 1.0,
+    "optional_recall_by_tier": 0.6,
+    "required_gold_total": 178,
+    "required_hits_by_tier": 177,
+    "required_recall_any_tier": 0.9944,
+    "required_recall_by_tier": 0.9944,
+    "tier_mismatch_count": 20,
+    "tier_mismatches": [
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD003",
+        "predicted_tier": "required",
+        "skill": "Python"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD004",
+        "predicted_tier": "required",
+        "skill": "SEO"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD005",
+        "predicted_tier": "required",
+        "skill": "Social Media Marketing"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD007",
+        "predicted_tier": "required",
+        "skill": "Tally"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD008",
+        "predicted_tier": "required",
+        "skill": "Pandas"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD009",
+        "predicted_tier": "required",
+        "skill": "Zendesk"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD011",
+        "predicted_tier": "required",
+        "skill": "Python"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD012",
+        "predicted_tier": "required",
+        "skill": "HTML"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD015",
+        "predicted_tier": "required",
+        "skill": "Social Media Marketing"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD017",
+        "predicted_tier": "required",
+        "skill": "GST"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD018",
+        "predicted_tier": "required",
+        "skill": "Statistics"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD019",
+        "predicted_tier": "required",
+        "skill": "Zendesk"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD023",
+        "predicted_tier": "required",
+        "skill": "PostgreSQL"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD028",
+        "predicted_tier": "required",
+        "skill": "Python"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD032",
+        "predicted_tier": "required",
+        "skill": "CSS"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD037",
+        "predicted_tier": "required",
+        "skill": "GST"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD038",
+        "predicted_tier": "required",
+        "skill": "Machine Learning"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD041",
+        "predicted_tier": "required",
+        "skill": "SQL"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD044",
+        "predicted_tier": "required",
+        "skill": "Research"
+      },
+      {
+        "gold_tier": "optional",
+        "jd_id": "JD048",
+        "predicted_tier": "required",
+        "skill": "PyTorch"
+      }
+    ]
+  }
+}

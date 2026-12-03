@@ -27,8 +27,9 @@ EXP_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = EXP_DIR / "candidate_config.json"
 CANDIDATE_PREDS_OUT = EXP_DIR / "candidate_predictions.json"
 CANDIDATE_METRICS_OUT = EXP_DIR / "candidate_metrics.json"
+CANDIDATE_TIER_METRICS_OUT = EXP_DIR / "candidate_tier_metrics.json"
 CANDIDATE_PER_JD_CSV_OUT = EXP_DIR / "candidate_per_jd_metrics.csv"
-COMPARISON_REPORT_MD_OUT = EXP_DIR / "comparison_report.md"
+COMPARISON_REPORT_MD_OUT = REPO_ROOT / "docs" / "comparison_report.md"
 
 MANIFEST_JSON_PATH = REPO_ROOT / "results" / "manifest.json"
 BASELINE_METRICS_PATH = REPO_ROOT / "results" / "metrics.json"
@@ -36,7 +37,7 @@ BASELINE_PER_JD_PATH = REPO_ROOT / "results" / "per_jd_metrics.csv"
 BASELINE_LABELS_PATH = REPO_ROOT / "results" / "labels.csv"
 BASELINE_ERR_MD_PATH = REPO_ROOT / "results" / "error_analysis.md"
 BASELINE_ERR_CSV_PATH = REPO_ROOT / "results" / "error_examples.csv"
-BASELINE_EVAL_REPORT_PATH = REPO_ROOT / "analysis" / "evaluation-report.md"
+BASELINE_EVAL_REPORT_PATH = REPO_ROOT / "docs" / "evaluation-report.md"
 
 REQUIRED_BASELINE_MANIFEST_OUTPUTS = [
     "results/metrics.json",
@@ -44,7 +45,7 @@ REQUIRED_BASELINE_MANIFEST_OUTPUTS = [
     "results/labels.csv",
     "results/error_analysis.md",
     "results/error_examples.csv",
-    "analysis/evaluation-report.md",
+    "docs/evaluation-report.md",
 ]
 
 # Ambiguous short aliases and single-word tokens that collide with ordinary English words
@@ -786,6 +787,45 @@ def render_comparison_report(
     )
 
 
+def compute_tier_metrics(validated_by_id: dict[str, dict], gold_records: list[dict]) -> dict:
+    """Tier-level view: a hit counts only when the predicted tier matches the gold tier."""
+    req_total = opt_total = 0
+    req_hits_any = opt_hits_any = req_hits_tier = opt_hits_tier = 0
+    mismatches: list[dict] = []
+    for rec in sorted(gold_records, key=lambda r: r["jd_id"]):
+        jid = rec["jd_id"]
+        gold_req = {a["canonical_skill"] for a in rec["skill_annotations"] if a["requirement_tier"] == "required"}
+        gold_opt = {a["canonical_skill"] for a in rec["skill_annotations"] if a["requirement_tier"] == "optional"} - gold_req
+        pred_req = set(validated_by_id[jid]["required_skills"])
+        pred_opt = set(validated_by_id[jid]["optional_skills"])
+        req_total += len(gold_req)
+        opt_total += len(gold_opt)
+        req_hits_any += len(gold_req & (pred_req | pred_opt))
+        opt_hits_any += len(gold_opt & (pred_req | pred_opt))
+        req_hits_tier += len(gold_req & pred_req)
+        opt_hits_tier += len(gold_opt & pred_opt)
+        for skill in sorted(gold_opt & pred_req):
+            mismatches.append({"jd_id": jid, "skill": skill, "gold_tier": "optional", "predicted_tier": "required"})
+        for skill in sorted(gold_req & pred_opt):
+            mismatches.append({"jd_id": jid, "skill": skill, "gold_tier": "required", "predicted_tier": "optional"})
+
+    def rate(hits: int, total: int) -> float:
+        return round(hits / total, 4) if total else 0.0
+
+    return {
+        "required_gold_total": req_total,
+        "optional_gold_total": opt_total,
+        "required_recall_any_tier": rate(req_hits_any, req_total),
+        "optional_recall_any_tier": rate(opt_hits_any, opt_total),
+        "required_recall_by_tier": rate(req_hits_tier, req_total),
+        "required_hits_by_tier": req_hits_tier,
+        "optional_recall_by_tier": rate(opt_hits_tier, opt_total),
+        "optional_hits_by_tier": opt_hits_tier,
+        "tier_mismatch_count": len(mismatches),
+        "tier_mismatches": mismatches,
+    }
+
+
 def main() -> int:
     """Run the read-only Phase 6 candidate experiment (both with and without dataset-specific rules)."""
     locked_files = [
@@ -876,6 +916,17 @@ def main() -> int:
         "locked_upstream_sha256": pre_hashes,
     }
 
+    tier_metrics_payload = {
+        "definition": (
+            "Tier-level view: a hit counts only when the predicted tier (required|optional) equals the gold tier. "
+            "`*_any_tier` fields reproduce the primary tier-agnostic recall for comparison."
+        ),
+        "general_rules_off": compute_tier_metrics(validated_by_id, gold_records),
+        "dataset_specific_rules_on": compute_tier_metrics(dataset_specific_run["validated_by_id"], gold_records),
+    }
+    CANDIDATE_TIER_METRICS_OUT.write_text(
+        json.dumps(tier_metrics_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
     CANDIDATE_PREDS_OUT.write_text(json.dumps(validated_predictions, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     CANDIDATE_METRICS_OUT.write_text(json.dumps(metrics_out_payload, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     write_per_jd_comparison_csv(BASELINE_PER_JD_PATH, cand_norm_per_jd, validated_by_id)
@@ -902,7 +953,7 @@ def main() -> int:
         update_output_manifest(
             MANIFEST_JSON_PATH,
             REPO_ROOT,
-            [CANDIDATE_PREDS_OUT, CANDIDATE_METRICS_OUT, CANDIDATE_PER_JD_CSV_OUT, COMPARISON_REPORT_MD_OUT],
+            [CANDIDATE_PREDS_OUT, CANDIDATE_METRICS_OUT, CANDIDATE_PER_JD_CSV_OUT, COMPARISON_REPORT_MD_OUT, CANDIDATE_TIER_METRICS_OUT],
         )
     except (FileNotFoundError, RuntimeError) as exc:
         print(f"EXPERIMENT STOPPED: {exc}", file=sys.stderr)

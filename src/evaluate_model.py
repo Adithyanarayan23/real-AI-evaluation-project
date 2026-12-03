@@ -35,8 +35,10 @@ PER_JD_CSV_OUT = REPO_ROOT / "results" / "per_jd_metrics.csv"
 LABELS_CSV_OUT = REPO_ROOT / "results" / "labels.csv"
 ERROR_EXAMPLES_CSV_OUT = REPO_ROOT / "results" / "error_examples.csv"
 ERROR_ANALYSIS_MD_OUT = REPO_ROOT / "results" / "error_analysis.md"
-EVAL_REPORT_MD_OUT = REPO_ROOT / "analysis" / "evaluation-report.md"
+EVAL_REPORT_MD_OUT = REPO_ROOT / "docs" / "evaluation-report.md"
 MANIFEST_JSON_OUT = REPO_ROOT / "results" / "manifest.json"
+REQUIRED_ONLY_JSON_OUT = REPO_ROOT / "results" / "required_only_metrics.json"
+LEAKAGE_CSV_OUT = REPO_ROOT / "results" / "leakage_check.csv"
 
 EXPECTED_LOCKED_INPUT_SHA256 = {
     "data/job-descriptions-tagged.csv": EXPECTED_SOURCE_SHA256["job-descriptions-tagged.csv"],
@@ -876,7 +878,7 @@ def build_evaluation_report_markdown(
     alias_map: dict[str, str],
     input_hashes: dict[str, str],
 ) -> str:
-    """Build `analysis/evaluation-report.md` from template using computed statistics."""
+    """Build `docs/evaluation-report.md` from template using computed statistics."""
     n_jds = len(records)
     delta_tp = normalized_metrics["tp"] - strict_metrics["tp"]
     delta_fp = normalized_metrics["fp"] - strict_metrics["fp"]
@@ -988,6 +990,104 @@ def build_evaluation_report_markdown(
     )
 
 
+# Section 6: Additive diagnostic views (never alter primary outputs).
+
+def evaluate_required_only(records: list[JDRecord]) -> dict:
+    """Score against required-tier gold only.
+
+    Gold per JD = required skills only. A normalized prediction that matches an
+    optional-tier gold skill is ignored (neither TP nor FP). Every other
+    prediction is TP if it is a required gold skill, otherwise FP.
+    """
+    tp = fp = fn = ignored = 0
+    per_jd = []
+    for record in records:
+        required = set(record.req_skills)
+        optional_only = set(record.opt_skills) - required
+        preds = list(dict.fromkeys(record.norm_preds))
+        jd_tp = [p for p in preds if p in required]
+        jd_ignored = [p for p in preds if p in optional_only]
+        jd_fp = [p for p in preds if p not in required and p not in optional_only]
+        jd_fn = [s for s in record.req_skills if s not in set(preds)]
+        tp += len(jd_tp)
+        fp += len(jd_fp)
+        fn += len(jd_fn)
+        ignored += len(jd_ignored)
+        per_jd.append({
+            "jd_id": record.jd_id,
+            "tp": len(jd_tp),
+            "fp": len(jd_fp),
+            "fn": len(jd_fn),
+            "ignored_optional_tier_matches": jd_ignored,
+            "missed_required": jd_fn,
+        })
+    precision, recall, f1 = safe_prf(tp, fp, fn)
+    required_gold_total = tp + fn
+    return {
+        "view": "required_only",
+        "definition": (
+            "Gold = required-tier skills only. Normalized predictions matching an optional-tier gold skill "
+            "are ignored (neither TP nor FP). Same normalization as the primary view."
+        ),
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "ignored_optional_tier_matches": ignored,
+        "required_gold_total": required_gold_total,
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+        "miss_rate": round(fn / required_gold_total, 4) if required_gold_total else 0.0,
+        "per_jd": per_jd,
+    }
+
+
+def compute_leakage_check(records: list[JDRecord], approved_skills: set[str]) -> list[dict]:
+    """Tabulate unsupported in-taxonomy predictions by (skill, company).
+
+    "Unsupported" means a normalized prediction that is a valid taxonomy skill but is not in the JD's gold
+    set. Rows show how concentrated each skill's unsupported predictions are on one company's JDs versus
+    other companies' JDs. This is descriptive only: the pattern is consistent with employer-name leakage,
+    but the baseline model was not re-run with the company field hidden, so causation is unproven.
+    """
+    jds_by_company: dict[str, list[str]] = {}
+    unsupported: dict[str, list[tuple[str, str]]] = {}
+    for record in records:
+        jds_by_company.setdefault(record.company, []).append(record.jd_id)
+        gold = set(record.gold_skills)
+        for pred in record.norm_preds:
+            if pred in approved_skills and pred not in gold:
+                unsupported.setdefault(pred, []).append((record.company, record.jd_id))
+
+    rows: list[dict] = []
+    for skill in sorted(unsupported):
+        hits = unsupported[skill]
+        for company in sorted({c for c, _ in hits}):
+            here = sorted(jd for c, jd in hits if c == company)
+            elsewhere = sum(1 for c, _ in hits if c != company)
+            rows.append({
+                "skill": skill,
+                "company": company,
+                "JDs_of_that_company": len(jds_by_company[company]),
+                "JDs_of_that_company_with_unsupported_prediction": len(here),
+                "unsupported_predictions_on_other_companies_JDs": elsewhere,
+                "jd_ids": "; ".join(here),
+            })
+    return rows
+
+
+def write_leakage_check(rows: list[dict]) -> None:
+    """Write `results/leakage_check.csv` deterministically."""
+    fields = [
+        "skill", "company", "JDs_of_that_company", "JDs_of_that_company_with_unsupported_prediction",
+        "unsupported_predictions_on_other_companies_JDs", "jd_ids",
+    ]
+    with LEAKAGE_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def run_unit_assertions() -> None:
     """Self-test edge-case arithmetic, case-insensitive alias lookup, and cue bucketing."""
     assert safe_prf(0, 0, 0) == (1.0, 1.0, 1.0)
@@ -1072,10 +1172,18 @@ def main() -> int:
         encoding="utf-8",
         newline="\n",
     )
+    # Additive diagnostic view (separate file; primary outputs above are unaffected)
+    required_only = evaluate_required_only(records)
+    REQUIRED_ONLY_JSON_OUT.write_text(
+        json.dumps(required_only, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
+    write_leakage_check(compute_leakage_check(records, approved_skills))
     update_output_manifest(
         MANIFEST_JSON_OUT,
         REPO_ROOT,
         [
+            LEAKAGE_CSV_OUT,
+            REQUIRED_ONLY_JSON_OUT,
             METRICS_JSON_OUT,
             PER_JD_CSV_OUT,
             LABELS_CSV_OUT,

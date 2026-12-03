@@ -1,0 +1,5 @@
+skill,company,JDs_of_that_company,JDs_of_that_company_with_unsupported_prediction,unsupported_predictions_on_other_companies_JDs,jd_ids
+Blockchain,Kosha Fintech,5,3,0,JD018; JD030; JD035
+Kubernetes,Lumen Cloud Systems,4,3,0,JD007; JD012; JD025
+Machine Learning,Nimbus AI Labs,2,2,0,JD005; JD041
+SAP,Orbit Logistics,5,4,0,JD004; JD040; JD044; JD047

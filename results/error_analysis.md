@@ -50,7 +50,7 @@ Across all `50` job descriptions under the locked Phase 3 normalized evaluation 
 
 ### Pattern 3 — Candidate Employer-Name / Industry Context Leakage (Unsupported In-Taxonomy Skills)
 - **Magnitude:** **`12` error instances** (`12` FP, `0` FN) — **`13.64%` of all primary errors**, **`40.00%` of all False Positives**, and **`100.0%` of all in-taxonomy False Positives**, affecting **`12` of `50` JDs**.
-- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster by `(company, skill)` pair. This pattern is **consistent with company-name leakage; testing this causally would require an ablation that removes or swaps the `company` field** when running the baseline model. Recurring pairs (`>= 2` occurrences) derived from the data:
+- **Observed Pattern (Hypothesis):** Unsupported in-taxonomy FPs cluster by `(company, skill)` pair. This pattern is **consistent with company-name leakage**, but **the baseline model was not re-run with the company field hidden**, so causation is unproven; testing it would need an ablation that removes or swaps `company`. Per-skill concentration counts are in `results/leakage_check.csv`. Recurring pairs (`>= 2` occurrences) derived from the data:
   - `Orbit Logistics` -> `SAP` (`4` FPs: `JD004`, `JD040`, `JD044`, `JD047`)
   - `Kosha Fintech` -> `Blockchain` (`3` FPs: `JD018`, `JD030`, `JD035`)
   - `Lumen Cloud Systems` -> `Kubernetes` (`3` FPs: `JD007`, `JD012`, `JD025`)

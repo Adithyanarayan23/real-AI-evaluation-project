@@ -1,0 +1,505 @@
+{
+  "definition": "Gold = required-tier skills only. Normalized predictions matching an optional-tier gold skill are ignored (neither TP nor FP). Same normalization as the primary view.",
+  "f1": 0.838,
+  "fn": 28,
+  "fp": 30,
+  "ignored_optional_tier_matches": 20,
+  "miss_rate": 0.1573,
+  "per_jd": [
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD001",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD002",
+      "missed_required": [
+        "React"
+      ],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD003",
+      "missed_required": [
+        "Git"
+      ],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "SEO"
+      ],
+      "jd_id": "JD004",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Social Media Marketing"
+      ],
+      "jd_id": "JD005",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD006",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD007",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD008",
+      "missed_required": [
+        "Machine Learning"
+      ],
+      "tp": 4
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Zendesk"
+      ],
+      "jd_id": "JD009",
+      "missed_required": [
+        "Microsoft Excel"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 2,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD010",
+      "missed_required": [
+        "Interviewing",
+        "HR Operations"
+      ],
+      "tp": 1
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Python"
+      ],
+      "jd_id": "JD011",
+      "missed_required": [],
+      "tp": 5
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD012",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD013",
+      "missed_required": [
+        "PostgreSQL"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD014",
+      "missed_required": [
+        "Content Writing"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD015",
+      "missed_required": [
+        "Canva"
+      ],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD016",
+      "missed_required": [
+        "Figma"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD017",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD018",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD019",
+      "missed_required": [
+        "Written English"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD020",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD021",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Git"
+      ],
+      "jd_id": "JD022",
+      "missed_required": [
+        "HTML"
+      ],
+      "tp": 4
+    },
+    {
+      "fn": 1,
+      "fp": 2,
+      "ignored_optional_tier_matches": [
+        "PostgreSQL"
+      ],
+      "jd_id": "JD023",
+      "missed_required": [
+        "REST APIs"
+      ],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD024",
+      "missed_required": [
+        "Content Writing"
+      ],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 2,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD025",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD026",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 2,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD027",
+      "missed_required": [
+        "GST",
+        "Accounting"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Python"
+      ],
+      "jd_id": "JD028",
+      "missed_required": [
+        "Machine Learning"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 1,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Customer Support"
+      ],
+      "jd_id": "JD029",
+      "missed_required": [
+        "Zendesk"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 0,
+      "fp": 2,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD030",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD031",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD032",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD033",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "SEO"
+      ],
+      "jd_id": "JD034",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Social Media Marketing"
+      ],
+      "jd_id": "JD035",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD036",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD037",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Machine Learning"
+      ],
+      "jd_id": "JD038",
+      "missed_required": [],
+      "tp": 5
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Zendesk"
+      ],
+      "jd_id": "JD039",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 0,
+      "fp": 2,
+      "ignored_optional_tier_matches": [
+        "HR Operations"
+      ],
+      "jd_id": "JD040",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD041",
+      "missed_required": [
+        "Power BI"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD042",
+      "missed_required": [],
+      "tp": 3
+    },
+    {
+      "fn": 2,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Git"
+      ],
+      "jd_id": "JD043",
+      "missed_required": [
+        "REST APIs",
+        "PostgreSQL"
+      ],
+      "tp": 1
+    },
+    {
+      "fn": 1,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Research"
+      ],
+      "jd_id": "JD044",
+      "missed_required": [
+        "Copy Editing"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 2,
+      "fp": 1,
+      "ignored_optional_tier_matches": [],
+      "jd_id": "JD045",
+      "missed_required": [
+        "Copywriting",
+        "Social Media Marketing"
+      ],
+      "tp": 1
+    },
+    {
+      "fn": 2,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Wireframing"
+      ],
+      "jd_id": "JD046",
+      "missed_required": [
+        "Design Systems",
+        "Figma"
+      ],
+      "tp": 2
+    },
+    {
+      "fn": 0,
+      "fp": 1,
+      "ignored_optional_tier_matches": [
+        "Accounting"
+      ],
+      "jd_id": "JD047",
+      "missed_required": [],
+      "tp": 4
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "PyTorch"
+      ],
+      "jd_id": "JD048",
+      "missed_required": [],
+      "tp": 5
+    },
+    {
+      "fn": 2,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Zendesk"
+      ],
+      "jd_id": "JD049",
+      "missed_required": [
+        "Microsoft Excel",
+        "Customer Support"
+      ],
+      "tp": 1
+    },
+    {
+      "fn": 0,
+      "fp": 0,
+      "ignored_optional_tier_matches": [
+        "Interviewing"
+      ],
+      "jd_id": "JD050",
+      "missed_required": [],
+      "tp": 3
+    }
+  ],
+  "precision": 0.8333,
+  "recall": 0.8427,
+  "required_gold_total": 178,
+  "tp": 150,
+  "view": "required_only"
+}

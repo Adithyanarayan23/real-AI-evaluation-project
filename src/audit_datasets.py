@@ -1,7 +1,7 @@
 """SkillLens Phase 2: Read-Only Dataset Audit.
 
 Audits `data/job-descriptions-tagged.csv` and `data/skill-list.csv` without
-modifying source files, then generates `analysis/dataset-audit.md` and
+modifying source files, then generates `docs/dataset-audit.md` and
 (optionally) `results/audit_summary.json`.
 """
 
@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 JD_CSV_PATH = REPO_ROOT / "data" / "job-descriptions-tagged.csv"
 SKILLS_CSV_PATH = REPO_ROOT / "data" / "skill-list.csv"
-REPORT_MD_PATH = REPO_ROOT / "analysis" / "dataset-audit.md"
+REPORT_MD_PATH = REPO_ROOT / "docs" / "dataset-audit.md"
 SUMMARY_JSON_PATH = REPO_ROOT / "results" / "audit_summary.json"
 MANIFEST_JSON_PATH = REPO_ROOT / "results" / "manifest.json"
 
