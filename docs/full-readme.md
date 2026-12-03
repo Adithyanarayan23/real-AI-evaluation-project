@@ -7,7 +7,7 @@
 > **Start Here — Primary Submission Entry Points:**
 > - **One-Page Submission Write-Up:** [`SUBMISSION.md`](../SUBMISSION.md) | [`SUBMISSION.pdf`](../SUBMISSION.pdf)
 > - **Per-JD Right / Wrong / Missing Labels:** [`results/labels.csv`](../results/labels.csv)
-> - **Supporting Material:** [`report/results-overview.md`](./results-overview.md) (5-minute overview) | [`report/final-evaluation-report.md`](./final-evaluation-report.md) (full technical report)
+> - **Supporting Material:** [`docs/results-overview.md`](./results-overview.md) (5-minute overview) | [`docs/final-evaluation-report.md`](./final-evaluation-report.md) (full technical report)
 
 ---
 
@@ -19,10 +19,10 @@ A student job-matching platform uses AI-generated skill tags to connect students
 - **Non-canonical formatting** (abbreviations, alternate spellings, or out-of-taxonomy soft skills) breaks deterministic profile-to-job matching even when the underlying concept is reasonable.
 
 ### Project Objectives
-1. **Audit** the raw job-description and skill-taxonomy datasets in strictly read-only mode ([`analysis/dataset-audit.md`](./dataset-audit.md)).
+1. **Audit** the raw job-description and skill-taxonomy datasets in strictly read-only mode ([`docs/dataset-audit.md`](./dataset-audit.md)).
 2. **Define** a locked evaluation rubric and 1:1 synonym normalization policy *before* labeling or scoring ([`evaluation/evaluation-rubric.md`](../evaluation/evaluation-rubric.md), [`evaluation/normalization-map.json`](../evaluation/normalization-map.json)).
 3. **Construct** an auditable, **model-blind** gold-standard benchmark across all 50 job descriptions with verbatim textual evidence ([`data/gold-standard-annotations.json`](../data/gold-standard-annotations.json)).
-4. **Quantify** baseline reliability across primary normalized and strict raw-string views and diagnose root-cause failure patterns ([`analysis/evaluation-report.md`](./evaluation-report.md), [`results/metrics.json`](../results/metrics.json)).
+4. **Quantify** baseline reliability across primary normalized and strict raw-string views and diagnose root-cause failure patterns ([`docs/evaluation-report.md`](./evaluation-report.md), [`results/metrics.json`](../results/metrics.json)).
 5. **Prototype & Benchmark** one isolated candidate improvement addressing the largest failure pattern without altering baseline artifacts ([`experiments/phase6_candidate/`](../experiments/phase6_candidate/)).
 
 ---
