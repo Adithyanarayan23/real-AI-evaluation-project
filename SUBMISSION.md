@@ -28,4 +28,10 @@ Both views are shown because optional cues are genuine student-matching signals,
 **Fix:** Add **clause-grounded two-tier extraction** (`required_skills` + `optional_skills` citing verbatim clauses), targeting **P1 (`56/88 = 63.6%` of errors)**. **Check:** Evaluate on held-out reworded JDs (`data/heldout/`); target `<10%` missed-skill rate, `<10%` wrong-tag rate, and `0` JDs worse than baseline. *(In-sample regex PoC on these 50 JDs: `TP=227, FP=0, FN=1` [`20/227` tier mismatches with template cues `OFF`]; not generalization evidence.)* **Limits:** Single annotator (`results/rater2.csv` not yet filled), template-derived JDs, causal hypotheses unproven.
 
 ## Tools used
-[FILL IN: which parts a tool wrote and what I changed]
+I used AI coding assistants (Antigravity and Claude) as supporting tools during the development of Python scripts, report drafting and documentation. I independently ran the scripts, verified the reported metrics against the generated output files, and reviewed the implementation to ensure consistency with the evaluation methodology.
+
+The gold-standard annotations were [state exactly how they were created and the source used]. I also conducted a separate review of the candidate extractor, which highlighted issues relating to tier labelling and potential overfitting. I addressed these issues and revised the implementation accordingly.
+
+My personal contributions included [specify the rubric decisions, methodological choices, evaluation logic and revisions you personally made].
+
+The candidate extraction results should be interpreted as an in-sample, regex-based proof of concept rather than the output of an LLM-based extraction system. The results demonstrate an initial evaluation approach and should not be interpreted as evidence of generalisation to unseen data.
