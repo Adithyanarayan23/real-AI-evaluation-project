@@ -195,23 +195,55 @@ def is_span_in_negation_scope(span: tuple[int, int], scopes: list[tuple[int, int
     return any(sc_start <= start and end <= sc_end for sc_start, sc_end in scopes)
 
 
-def resolve_local_skill_tier(
+_LIST_CONNECTOR_RE = re.compile(r"^\s*(?:,|/|\band\b|\bor\b|,\s*and\b|,\s*or\b)\s*$", re.IGNORECASE)
+
+
+def propagate_list_tiers(
     text: str,
-    hit_index: int,
     hits: list[dict],
     default_tier: str,
     optional_patterns: list[re.Pattern],
-) -> str:
-    """Resolve per-skill tier, handling inline parenthetical cues ('Python (preferred)') and 'and'/'or' list inheritance."""
-    hit = hits[hit_index]
-    end_pos = hit["end"]
-    tail = text[end_pos:]
+) -> list[str]:
+    """Resolve per-skill tiers across lists joined by 'or', 'and', '/' or commas.
 
-    # Direct parenthetical modifier immediately after the skill: e.g. "Python (preferred)" or "SQL (optional)"
-    paren_match = re.match(r"^\s*\(([^)]{1,60})\)", tail)
-    if paren_match and any(p.search(paren_match.group(1)) for p in optional_patterns):
-        return "optional"
-    return default_tier
+    - An inline parenthetical optional cue immediately after a single skill ('Python (preferred)')
+      applies only to that skill so earlier required items in 'SQL, Git, and Python (preferred)' stay required.
+    - Every connected run of taxonomy skills joined purely by ',', '/', 'and', or 'or' without
+      per-item parenthetical overrides inherits the shared clause tier (`default_tier`, whether
+      required or optional).
+    """
+    tiers: list[str] = []
+    local_override: list[bool] = []
+    for hit in hits:
+        tail = text[hit["end"] :]
+        paren_match = re.match(r"^\s*\(([^)]{1,60})\)", tail)
+        if paren_match and any(p.search(paren_match.group(1)) for p in optional_patterns):
+            tiers.append("optional")
+            local_override.append(True)
+        else:
+            tiers.append(default_tier)
+            local_override.append(False)
+
+    # Group contiguous taxonomy hits linked by "or", "and", "/" or "," and ensure non-overridden
+    # members in the same coordinated list inherit the shared list tier.
+    n = len(hits)
+    idx = 0
+    while idx < n:
+        end_idx = idx
+        while end_idx + 1 < n:
+            between = text[hits[end_idx]["end"] : hits[end_idx + 1]["start"]]
+            if _LIST_CONNECTOR_RE.match(between):
+                end_idx += 1
+            else:
+                break
+        if end_idx > idx:
+            non_overridden = [tiers[k] for k in range(idx, end_idx + 1) if not local_override[k]]
+            shared_tier = non_overridden[0] if non_overridden else default_tier
+            for k in range(idx, end_idx + 1):
+                if not local_override[k]:
+                    tiers[k] = shared_tier
+        idx = end_idx + 1
+    return tiers
 
 
 def classify_subclause_modality(
@@ -446,11 +478,8 @@ def extract_two_tier_raw(
                 h for h in scan_text_for_skills(sub, matcher)
                 if not is_span_in_negation_scope((h["start"], h["end"]), neg_scopes)
             ]
-            # Propagate inline parenthetical tier across coordinated "and"/"or" lists ONLY when the cue trails
-            # the list globally, whereas an inline "(preferred)" applies locally; all non-parenthetical list
-            # members ("Knowledge of React or TypeScript required", "Nice to have: SQL or Tableau") inherit `modality`.
-            for h_idx, hit in enumerate(hits):
-                item_tier = resolve_local_skill_tier(sub, h_idx, hits, modality, optional_patterns)
+            item_tiers = propagate_list_tiers(sub, hits, modality, optional_patterns)
+            for hit, item_tier in zip(hits, item_tiers):
                 body_items.append({
                     "skill": hit["skill"],
                     "tier": item_tier,

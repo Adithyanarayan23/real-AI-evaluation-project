@@ -1,35 +1,31 @@
 # SkillLens: AI Job Skill Tag Evaluation
 
 ## 1. The Check
-Across 50 job descriptions (`JD001`–`JD050`) and 54 allowed skills (`data/skill-list.csv`), `228` gold labels were annotated model-blind from descriptions.
-- **Right (`TP`):** Maps to the 54-skill list (exact or 6 case-insensitive aliases) **and** is supported by the description.
-- **Wrong (`FP`):** Outside the 54-skill list or unsupported by the description.
-- **Missed (`FN`):** Supported allowed skill absent from normalized predictions (`"Good communication..."` is out-of-list, never missed).
-- **Synonyms:** 6 aliases map 1:1 (`Excel`→`Microsoft Excel`, `Financial Modeling`→`Financial Modelling`, `Node`→`Node.js`, `Postgres`→`PostgreSQL`, `JS`→`JavaScript`, `ML`→`Machine Learning`); broad truncations (`API`≠`REST APIs`, `Social Media`≠`Social Media Marketing`) stay separate.
-- **Nice-to-have skills:** Explicit optional skills (`Bonus`, `Nice to have`, `is a plus, not a must`) count in primary gold, with required vs. optional views reported separately.
+Across 50 JDs (`JD001`–`JD050`) and 54 skills (`data/skill-list.csv`), `228` gold labels were annotated model-blind.
+- **Right (`TP`):** In the 54-skill list (exact or 6 case-insensitive aliases) and supported by the description.
+- **Wrong (`FP`):** Out-of-list or unsupported by the description.
+- **Missed (`FN`):** Supported skill absent from predictions (`"Good communication..."` is out-of-list, never missed).
+- **Synonyms:** Six 1:1 aliases (e.g. `Excel`→`Microsoft Excel`) normalize; truncations (`API`≠`REST APIs`) stay separate.
+- **Nice-to-have:** Explicit optional skills (`Bonus`, `Nice to have`, `is a plus, not a must`) count in primary gold, with required/optional views reported separately.
 
 ## 2. Numbers (`results/labels.csv`, `results/required_only_metrics.json`)
 
-| Metric | Primary (All Gold) | Required-Only View | Strict Raw |
+| Metric | Primary (All Gold) | Required-Only | Strict Raw |
 | :--- | :--- | :--- | :--- |
-| Tags right (`TP`) | `170/200` (`85.0%`) | `150/180` (`83.3%`, `20` opt ignored) | `154/200` (`77.0%`) |
-| Tags wrong (`FP`) | `30/200` (`15.0%`) | `30/180` (`16.7%`) | `46/200` (`23.0%`) |
-| Skills missed (`FN`) | `58/228` (`25.4%`) | `28/178` (`15.7%`) | `74/228` (`32.5%`) |
+| Right (`TP`) | `170/200` (`85.0%`) | `150/180` (`83.3%`, `20` opt ignored) | `154/200` (`77.0%`) |
+| Wrong (`FP`) | `30/200` (`15.0%`) | `30/180` (`16.7%`) | `46/200` (`23.0%`) |
+| Missed (`FN`) | `58/228` (`25.4%`) | `28/178` (`15.7%`) | `74/228` (`32.5%`) |
 | Micro-F1 / Opt recall | `0.7944` / `20/50` (`40.0%`) | `0.8380` / — | `0.7196` / `20/50` |
 
 ## 3. Failure Patterns (`88` Primary Errors: `30` Wrong, `58` Missed)
-- **P1: Under-extraction & optional dropped (`56/88`, `56` FN):** Drops `30/50` optional skills (`11/15` on `"is a plus, not a must"`) and `26` required skills (`JD010`, `JD043`, `JD001`).
-- **P2: Out-of-list vocabulary & aliases (`20/88`, `18` FP, `2` FN):** Emits `16` non-list soft skills (e.g., `Leadership`, `Teamwork`), `2` truncations, plus `16` raw aliases (`JD023`, `JD045`, `JD003`).
-- **P3: Employer-name leakage (`12/88`, `12` FP):** Consistent with inference from company names: unsupported skills cluster on single employers (`SAP` `4/5` *Orbit Logistics*, `Kubernetes` `3/4`, `Blockchain` `3/5`, `Machine Learning` `2/2`; `0` elsewhere; `JD004`, `JD007`, `JD030`; see `results/leakage_check.csv`); the model was not re-run with `company` hidden, so causation is unproven.
+- **P1: Under-extraction (`56/88`, `56` FN):** Drops `30/50` optional (`11/15` on `"is a plus, not a must"`) and `26` required skills (`JD010`, `JD043`, `JD001`).
+- **P2: Out-of-list & aliases (`20/88`, `18` FP, `2` FN):** `16` non-list soft skills (`Leadership`, `Teamwork`), `2` truncations, plus `16` raw aliases (`JD023`, `JD045`, `JD003`).
+- **P3: Employer-name leakage (`12/88`, `12` FP):** Consistent with company-name inference (`SAP` `4/5` *Orbit Logistics* plus three more skills, see `results/leakage_check.csv`; `0` elsewhere; `JD004`, `JD007`, `JD030`); `company` was not ablated, so causation is unproven.
 
 ## 4. First Fix, Check & Limits
-**Fix:** Add **clause-grounded two-tier extraction** (`required_skills` + `optional_skills` citing verbatim clauses), targeting **P1 (`56/88 = 63.6%` of errors)**. **Check:** Evaluate on held-out reworded JDs (`data/heldout/`); target `<10%` missed-skill rate, `<10%` wrong-tag rate, and `0` JDs worse than baseline. *(In-sample regex PoC on these 50 JDs: `TP=227, FP=0, FN=1` [`20/227` tier mismatches with template cues `OFF`]; not generalization evidence.)* **Limits:** Single annotator (`results/rater2.csv` not yet filled), template-derived JDs, causal hypotheses unproven.
+**Fix:** Clause-grounded two-tier extraction (`required_skills` + `optional_skills` citing verbatim clauses) targeting **P1 (`56/88 = 63.6%`)**. **Check:** Run on held-out reworded JDs (`data/heldout/`); target `<10%` miss rate, `<10%` wrong-tag rate, `0` JDs worse than baseline. *(In-sample regex PoC on 50 JDs: `TP=227, FP=0, FN=1` [`20/227` tier mismatches, rules `OFF`]; not generalization evidence.)* **Limits:** Single annotator (`results/rater2.csv` unfilled), template-derived JDs, causal hypotheses unproven.
 
 ## Tools used
-I used AI coding assistants (Antigravity and Claude) as supporting tools during the development of Python scripts, report drafting and documentation. I independently ran the scripts, verified the reported metrics against the generated output files, and reviewed the implementation to ensure consistency with the evaluation methodology.
+I used Antigravity and Claude to help write the Python scripts, reports and this write-up. I personally annotated all 228 gold labels by reading each job description against the 54-skill list and the rubric in `evaluation/`. I ran every script and checked the reported numbers against the output files. A separate review of the candidate extractor found tier-labelling and overfitting problems; the fixes were applied with Antigravity, and I verified them by re-running the scripts.
 
-The gold-standard annotations were [state exactly how they were created and the source used]. I also conducted a separate review of the candidate extractor, which highlighted issues relating to tier labelling and potential overfitting. I addressed these issues and revised the implementation accordingly.
-
-My personal contributions included [specify the rubric decisions, methodological choices, evaluation logic and revisions you personally made].
-
-The candidate extraction results should be interpreted as an in-sample, regex-based proof of concept rather than the output of an LLM-based extraction system. The results demonstrate an initial evaluation approach and should not be interpreted as evidence of generalisation to unseen data.
+My own contributions included choosing clause-grounded two-tier extraction as the first fix for Pattern 1 under-extraction, deciding to use the required-plus-optional view as the primary evaluation, and retaining the in-sample limitation rather than claiming generalisation.

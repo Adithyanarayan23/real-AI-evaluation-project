@@ -33,6 +33,8 @@ Scripts follow clear single-responsibility boundaries and read-only access to `d
   - Run via `python -m src.evaluate_model` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/labels.csv`, `results/error_examples.csv`, `results/error_analysis.md`, `results/required_only_metrics.json`, `results/leakage_check.csv`, and `docs/evaluation-report.md`.
 - **`make_rater_sheet.py` & `agreement.py` *(Second-Rater Agreement)***
   - `python -m src.make_rater_sheet` samples 10 JDs (fixed seed) into `results/rater2-blank.csv` with empty `required_skills` and `optional_skills` columns; `python -m src.agreement` scores a human-filled `results/rater2.csv` against gold (per-JD exact match, item agreement %, and presence/absence Cohen's `κ` over 54 skills × rated JDs) into `results/agreement_metrics.json`.
+- **Candidate Scripts (`experiments/phase6_candidate/`)**
+  - Run from the repository root via `python -m experiments.phase6_candidate.run_candidate_experiment`, `python -m experiments.phase6_candidate.test_extractor`, and `python -m experiments.phase6_candidate.run_heldout`.
 
 ---
 

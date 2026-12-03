@@ -100,18 +100,51 @@ def test_negation_scopes_exclude_negated_skills() -> None:
 
 
 def test_or_and_coordinated_lists_inherit_tier() -> None:
-    # Note: Angular is not in the 54-skill taxonomy, so test both (a) "React or Angular required"
-    # (extracts in-taxonomy React cleanly without crashing on out-of-taxonomy Angular) and
-    # (b) two in-taxonomy skills ("Knowledge of React or TypeScript required", "Nice to have: Looker or Tableau").
-    res_angular = _extract("Knowledge of React or Angular required.")
-    assert res_angular["required_skills"] == ["React"], res_angular
+    # Note: "Angular" is NOT in the 54-skill data/skill-list.csv taxonomy, so against the real
+    # 54-skill taxonomy only in-taxonomy "React" survives closed-taxonomy validation; when "Angular"
+    # is present in the passed-in taxonomy set, both "React" and "Angular" inherit tier="required".
+    res_angular_54 = _extract("Knowledge of React or Angular required.")
+    assert res_angular_54["required_skills"] == ["React"], res_angular_54
 
-    res_req_or = _extract("Knowledge of React or TypeScript required.")
-    assert res_req_or["required_skills"] == ["React", "TypeScript"], res_req_or
+    config = json.loads(cand.CONFIG_PATH.read_text(encoding="utf-8"))
+    _, approved_54, alias_map, _ = base_eval.load_evaluation_inputs()
+    augmented_tax = set(approved_54) | {"Angular"}
+    matcher_aug = cand.build_taxonomy_matcher(augmented_tax, alias_map)
+    d = "Knowledge of React or Angular required."
+    raw_aug = cand.extract_two_tier_raw(
+        {"jd_id": "T", "title": "Dev Intern", "company": "Acme", "description": "Acme wants a Dev Intern. " + d},
+        matcher_aug,
+        config,
+        use_dataset_specific_rules=False,
+    )
+    val_aug = cand.validate_structured_prediction(raw_aug, d, augmented_tax, alias_map, jd_title="Dev Intern")
+    assert val_aug["required_skills"] == ["React", "Angular"] and val_aug["optional_skills"] == [], val_aug
 
-    res_opt_or = _extract("Required: SQL. Familiarity with Looker or Tableau is welcome.")
-    assert res_opt_or["required_skills"] == ["SQL"], res_opt_or
-    assert res_opt_or["optional_skills"] == ["Looker", "Tableau"], res_opt_or
+
+def test_react_or_typescript_required_list() -> None:
+    res = _extract("Knowledge of React or TypeScript required.")
+    assert res["required_skills"] == ["React", "TypeScript"], res
+    assert res["optional_skills"] == [], res
+
+
+def test_comma_and_list_all_required() -> None:
+    res = _extract("SQL, Python and Git are required.")
+    assert res["required_skills"] == ["SQL", "Python", "Git"], res
+    assert res["optional_skills"] == [], res
+
+
+def test_or_list_is_a_plus_both_optional() -> None:
+    res = _extract("Looker or Tableau is a plus.")
+    assert res["required_skills"] == [], res
+    assert res["optional_skills"] == ["Looker", "Tableau"], res
+
+
+def test_slash_list_inherits_tier() -> None:
+    res_req = _extract("Experience with HTML/CSS/JavaScript is required.")
+    assert res_req["required_skills"] == ["HTML", "CSS", "JavaScript"], res_req
+
+    res_opt = _extract("Familiarity with Power BI / Tableau is a bonus.")
+    assert res_opt["optional_skills"] == ["Power BI", "Tableau"], res_opt
 
 
 def test_broadened_general_optional_cues_and_parenthetical() -> None:
@@ -199,6 +232,10 @@ def main() -> int:
         test_body_optional_overrides_title_skill_in_all_modes,
         test_negation_scopes_exclude_negated_skills,
         test_or_and_coordinated_lists_inherit_tier,
+        test_react_or_typescript_required_list,
+        test_comma_and_list_all_required,
+        test_or_list_is_a_plus_both_optional,
+        test_slash_list_inherits_tier,
         test_broadened_general_optional_cues_and_parenthetical,
         test_bulleted_newline_and_plural_text,
         test_lowercase_skills_and_coordinated_short_tokens,
