@@ -46,6 +46,7 @@
       "Statistics",
       "Microsoft Excel"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -104,6 +105,7 @@
       "CSS",
       "JavaScript"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -156,21 +158,21 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD003",
-    "optional_skills": [
-      "Python"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Docker",
       "REST APIs",
       "PostgreSQL",
       "Node.js",
-      "Git"
+      "Git",
+      "Python"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -207,19 +209,19 @@
         "canonical_skill": "SEO",
         "evidence_clause": "Bonus if you have used SEO.",
         "matched_text": "SEO",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD004",
-    "optional_skills": [
-      "SEO"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Content Writing",
       "Research",
-      "WordPress"
+      "WordPress",
+      "SEO"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -264,20 +266,20 @@
         "canonical_skill": "Social Media Marketing",
         "evidence_clause": "Bonus if you have used Social Media Marketing.",
         "matched_text": "Social Media Marketing",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD005",
-    "optional_skills": [
-      "Social Media Marketing"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Canva",
       "Email Marketing",
       "Copywriting",
-      "Google Analytics"
+      "Google Analytics",
+      "Social Media Marketing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -336,6 +338,7 @@
       "Figma",
       "Design Systems"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -380,46 +383,32 @@
         "canonical_skill": "Tally",
         "evidence_clause": "Bonus if you have used Tally.",
         "matched_text": "Tally",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD007",
-    "optional_skills": [
-      "Tally"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Financial Modelling",
       "Microsoft Excel",
       "Accounting",
-      "GST"
+      "GST",
+      "Tally"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Machine Learning",
       "PyTorch",
       "Python",
       "SQL",
+      "Machine Learning",
       "Statistics",
       "Pandas"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Machine Learning Intern",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Join Tarang Media as a Machine Learning Intern for 6 months (remote).",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "PyTorch",
@@ -460,21 +449,21 @@
         "canonical_skill": "Pandas",
         "evidence_clause": "Bonus if you have used Pandas.",
         "matched_text": "Pandas",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD008",
-    "optional_skills": [
-      "Pandas"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
-      "Machine Learning",
       "PyTorch",
       "Python",
       "SQL",
-      "Statistics"
+      "Machine Learning",
+      "Statistics",
+      "Pandas"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -485,20 +474,6 @@
       "Zendesk"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Customer Support Intern",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Saffron Foods is hiring a Customer Support Intern for 4 months (in Pune).",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Customer Support",
@@ -525,19 +500,19 @@
         "canonical_skill": "Zendesk",
         "evidence_clause": "Bonus if you have used Zendesk.",
         "matched_text": "Zendesk",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD009",
-    "optional_skills": [
-      "Zendesk"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Customer Support",
       "Microsoft Excel",
-      "Written English"
+      "Written English",
+      "Zendesk"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -587,6 +562,7 @@
       "Interviewing",
       "HR Operations"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -639,21 +615,21 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD011",
-    "optional_skills": [
-      "Python"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Data Cleaning",
       "SQL",
       "Tableau",
       "Microsoft Excel",
-      "Power BI"
+      "Power BI",
+      "Python"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -690,19 +666,19 @@
         "canonical_skill": "HTML",
         "evidence_clause": "Bonus if you have used HTML.",
         "matched_text": "HTML",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD012",
-    "optional_skills": [
-      "HTML"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "CSS",
       "TypeScript",
-      "Git"
+      "Git",
+      "HTML"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -752,6 +728,7 @@
       "PostgreSQL",
       "Python"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -801,6 +778,7 @@
       "SEO",
       "Content Writing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -845,20 +823,20 @@
         "canonical_skill": "Social Media Marketing",
         "evidence_clause": "Bonus if you have used Social Media Marketing.",
         "matched_text": "Social Media Marketing",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD015",
-    "optional_skills": [
-      "Social Media Marketing"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Email Marketing",
       "Copywriting",
       "Google Analytics",
-      "Canva"
+      "Canva",
+      "Social Media Marketing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -908,6 +886,7 @@
       "Figma",
       "Design Systems"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -944,19 +923,19 @@
         "canonical_skill": "GST",
         "evidence_clause": "Bonus if you have used GST.",
         "matched_text": "GST",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD017",
-    "optional_skills": [
-      "GST"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Tally",
       "Accounting",
-      "Financial Modelling"
+      "Financial Modelling",
+      "GST"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -968,20 +947,6 @@
       "Statistics"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Machine Learning Intern",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Kosha Fintech is hiring a Machine Learning Intern for 6 months (hybrid in Bengaluru).",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Machine Learning",
@@ -1015,44 +980,30 @@
         "canonical_skill": "Statistics",
         "evidence_clause": "Bonus if you have used Statistics.",
         "matched_text": "Statistics",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD018",
-    "optional_skills": [
-      "Statistics"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Machine Learning",
       "Pandas",
       "SQL",
-      "PyTorch"
+      "PyTorch",
+      "Statistics"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Customer Support",
       "Microsoft Excel",
+      "Customer Support",
       "Written English",
       "Zendesk"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Customer Support Intern",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Tarang Media is hiring a Customer Support Intern for 4 months (hybrid in Delhi NCR).",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Microsoft Excel",
@@ -1079,19 +1030,19 @@
         "canonical_skill": "Zendesk",
         "evidence_clause": "Bonus if you have used Zendesk.",
         "matched_text": "Zendesk",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD019",
-    "optional_skills": [
-      "Zendesk"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
-      "Customer Support",
       "Microsoft Excel",
-      "Written English"
+      "Customer Support",
+      "Written English",
+      "Zendesk"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1141,6 +1092,7 @@
       "Microsoft Excel",
       "Interviewing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1199,6 +1151,7 @@
       "Data Cleaning",
       "Statistics"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1266,6 +1219,7 @@
       "HTML",
       "JavaScript"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1310,20 +1264,20 @@
         "canonical_skill": "PostgreSQL",
         "evidence_clause": "Bonus if you have used PostgreSQL.",
         "matched_text": "PostgreSQL",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD023",
-    "optional_skills": [
-      "PostgreSQL"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Python",
       "Docker",
       "Node.js",
-      "REST APIs"
+      "REST APIs",
+      "PostgreSQL"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1373,6 +1327,7 @@
       "Copy Editing",
       "SEO"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1422,6 +1377,7 @@
       "Google Analytics",
       "Email Marketing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1471,6 +1427,7 @@
       "Design Systems",
       "Figma"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1529,6 +1486,7 @@
       "Tally",
       "Financial Modelling"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1539,20 +1497,6 @@
       "Python"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Machine Learning Intern",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Join Lumen Cloud Systems as a Machine Learning Intern for 4 months (hybrid in Delhi NCR).",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Machine Learning",
@@ -1579,43 +1523,29 @@
         "canonical_skill": "Python",
         "evidence_clause": "Bonus if you have used Python.",
         "matched_text": "Python",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD028",
-    "optional_skills": [
-      "Python"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Machine Learning",
       "Pandas",
-      "PyTorch"
+      "PyTorch",
+      "Python"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Customer Support",
       "Microsoft Excel",
       "Written English",
-      "Zendesk"
+      "Zendesk",
+      "Customer Support"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Customer Support Intern",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Kite Learning is hiring a Customer Support Intern for 3 months (remote).",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Microsoft Excel",
@@ -1646,14 +1576,16 @@
       }
     ],
     "jd_id": "JD029",
-    "optional_skills": [],
+    "optional_skills": [
+      "Customer Support"
+    ],
     "rejected_items": [],
     "required_skills": [
-      "Customer Support",
       "Microsoft Excel",
       "Written English",
       "Zendesk"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1703,6 +1635,7 @@
       "HR Operations",
       "Recruiting"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1761,6 +1694,7 @@
       "Python",
       "Statistics"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1805,20 +1739,20 @@
         "canonical_skill": "CSS",
         "evidence_clause": "Bonus if you have used CSS.",
         "matched_text": "CSS",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD032",
-    "optional_skills": [
-      "CSS"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "React",
       "HTML",
       "JavaScript",
-      "Git"
+      "Git",
+      "CSS"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1877,6 +1811,7 @@
       "PostgreSQL",
       "Git"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1926,6 +1861,7 @@
       "Research",
       "Content Writing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -1984,6 +1920,7 @@
       "Copywriting",
       "Canva"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2033,6 +1970,7 @@
       "Figma",
       "Wireframing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2069,45 +2007,31 @@
         "canonical_skill": "GST",
         "evidence_clause": "Bonus if you have used GST.",
         "matched_text": "GST",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD037",
-    "optional_skills": [
-      "GST"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Financial Modelling",
       "Tally",
-      "Accounting"
+      "Accounting",
+      "GST"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Machine Learning",
       "Pandas",
       "SQL",
       "Python",
       "PyTorch",
-      "Statistics"
+      "Statistics",
+      "Machine Learning"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Machine Learning Intern",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Pebble Health needs a Machine Learning Intern for 4 months, hybrid in Bengaluru.",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Pandas",
@@ -2148,44 +2072,31 @@
         "canonical_skill": "Machine Learning",
         "evidence_clause": "Bonus if you have used Machine Learning.",
         "matched_text": "Machine Learning",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD038",
     "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
-      "Machine Learning",
       "Pandas",
       "SQL",
       "Python",
       "PyTorch",
-      "Statistics"
+      "Statistics",
+      "Machine Learning"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Customer Support",
       "Microsoft Excel",
+      "Customer Support",
       "Written English",
       "Zendesk"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Customer Support Intern",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Brightlane Retail is hiring a Customer Support Intern for 6 months (in Pune).",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Microsoft Excel",
@@ -2221,10 +2132,11 @@
     ],
     "rejected_items": [],
     "required_skills": [
-      "Customer Support",
       "Microsoft Excel",
+      "Customer Support",
       "Written English"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2274,6 +2186,7 @@
       "Interviewing",
       "Microsoft Excel"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2310,19 +2223,19 @@
         "canonical_skill": "SQL",
         "evidence_clause": "Bonus if you have used SQL.",
         "matched_text": "SQL",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD041",
-    "optional_skills": [
-      "SQL"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "Power BI",
       "Data Cleaning",
-      "Microsoft Excel"
+      "Microsoft Excel",
+      "SQL"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2372,6 +2285,7 @@
       "React",
       "Git"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2421,6 +2335,7 @@
       "PostgreSQL",
       "Node.js"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2457,19 +2372,19 @@
         "canonical_skill": "Research",
         "evidence_clause": "Bonus if you have used Research.",
         "matched_text": "Research",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD044",
-    "optional_skills": [
-      "Research"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
       "SEO",
       "Content Writing",
-      "Copy Editing"
+      "Copy Editing",
+      "Research"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2519,6 +2434,7 @@
       "Email Marketing",
       "Social Media Marketing"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2577,6 +2493,7 @@
       "Figma",
       "Prototyping"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2635,32 +2552,19 @@
       "GST",
       "Microsoft Excel"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Machine Learning",
       "Pandas",
       "Python",
+      "Machine Learning",
       "SQL",
       "Statistics",
       "PyTorch"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Machine Learning Intern",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Machine Learning",
-        "evidence_clause": "Saffron Foods needs a Machine Learning Intern for 3 months, hybrid in Delhi NCR.",
-        "matched_text": "Machine Learning",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Pandas",
@@ -2701,45 +2605,31 @@
         "canonical_skill": "PyTorch",
         "evidence_clause": "Bonus if you have used PyTorch.",
         "matched_text": "PyTorch",
-        "requirement_tier": "optional"
+        "requirement_tier": "required"
       }
     ],
     "jd_id": "JD048",
-    "optional_skills": [
-      "PyTorch"
-    ],
+    "optional_skills": [],
     "rejected_items": [],
     "required_skills": [
-      "Machine Learning",
       "Pandas",
       "Python",
+      "Machine Learning",
       "SQL",
-      "Statistics"
+      "Statistics",
+      "PyTorch"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
     "combined_canonical_skills": [
-      "Customer Support",
       "Microsoft Excel",
+      "Customer Support",
       "Written English",
       "Zendesk"
     ],
     "evidence": [
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Customer Support Intern",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
-      {
-        "basis": "title",
-        "canonical_skill": "Customer Support",
-        "evidence_clause": "Pebble Health is hiring a Customer Support Intern for 3 months (in Pune).",
-        "matched_text": "Customer Support",
-        "requirement_tier": "required"
-      },
       {
         "basis": "clause",
         "canonical_skill": "Microsoft Excel",
@@ -2775,10 +2665,11 @@
     ],
     "rejected_items": [],
     "required_skills": [
-      "Customer Support",
       "Microsoft Excel",
+      "Customer Support",
       "Written English"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   },
   {
@@ -2828,6 +2719,7 @@
       "Microsoft Excel",
       "Recruiting"
     ],
+    "title_only_skills": [],
     "validation_status": "VALID"
   }
 ]

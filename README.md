@@ -45,7 +45,7 @@ A student job-matching platform uses AI-generated skill tags to connect students
 
 ### Baseline vs. Candidate Metrics (`JD001`–`JD050` — Candidate Is an In-Sample Proof of Concept)
 
-> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** evaluated on the same 50 template-derived JDs used for error analysis—not held-out generalization evidence. Primary candidate metrics run with `dataset_specific_rules` **OFF**; turning `dataset_specific_rules` **ON** yields identical set-level `TP/FP/FN` (`227/0/1`) and reduces internal tier mismatches among TPs from `2` (`JD029`, `JD038` title-extracted skills) to `0`.
+> **Important:** The candidate columns (`227/228` TP, `0` FP, `1` FN) are an **in-sample regex proof of concept** evaluated on the same 50 template-derived JDs used for error analysis—not held-out generalization evidence. Primary candidate metrics run with `dataset_specific_rules` **OFF**; set-level `TP/FP/FN` (`227/0/1`, `Micro-F1 = 0.9978`) are identical for **OFF** and **ON**, while internal tier mismatches among TPs are **`20 / 227` (`OFF`) vs. `0 / 227` (`ON`)** because the synthetic template phrase `"Bonus if you have used ..."` (`20` JDs) is isolated inside `dataset_specific_rules` (body clauses always override title skills in both modes, so `JD029` and `JD038` have `0` title-tier mismatches in both modes).
 
 | Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General Rules (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -59,7 +59,7 @@ A student job-matching platform uses AI-generated skill tags to connect students
 | **Required-Skill Recall (`178`)** | `0.8427` (`150/178`) | `0.7528` (`134/178`) | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` |
 | **Optional-Skill Recall (`50`)** | `0.4000` (`20/50`) | `0.4000` (`20/50`) | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` |
 | **Exact-Set Match (`50` JDs)** | `4 / 50` (`8.00%`) | `2 / 50` (`4.00%`) | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` (`+90.00 pp`) |
-| **Tier Mismatches Among TPs** | — | — | `2 / 227` | `0 / 227` | — |
+| **Tier Mismatches Among TPs** | — | — | `20 / 227` | `0 / 227` | — |
 
 ### Three Baseline Error Patterns (`88 / 88` Primary Errors)
 1. **Pattern 1 — Skill Under-Extraction & Optional-Skill Omission (`56 / 88` = `63.64%`; `56` FN):** Dropped `60.0%` (`30 / 50`) of optional skills (`73.3%` dropped when phrased as `"... is a plus, not a must."`, e.g., `JD001`, `JD010`) and omitted `25` explicit required skills in multi-skill clauses (e.g., `JD010`, `JD043`) plus `1` implicit duty FN (`JD024`).

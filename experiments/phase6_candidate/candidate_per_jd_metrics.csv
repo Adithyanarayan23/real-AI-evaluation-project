@@ -1,51 +1,51 @@
-jd_id,title,company,gold_count,base_tp,base_fp,base_fn,base_f1,cand_tp,cand_fp,cand_fn,cand_f1,f1_delta,cand_exact_match,cand_required_skills,cand_optional_skills,cand_fp_tags,cand_fn_skills,validation_status
-JD001,Data Analyst Intern,Kite Learning,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,Python; Statistics; Microsoft Excel,Data Cleaning,,,VALID
-JD002,Frontend Developer Intern,Orbit Logistics,5,3,0,2,0.7500,5,0,0,1.0000,+0.2500,True,React; TypeScript; CSS; JavaScript,HTML,,,VALID
-JD003,Backend Developer Intern,Vayu Mobility,6,4,1,2,0.7273,6,0,0,1.0000,+0.2727,True,Docker; REST APIs; PostgreSQL; Node.js; Git,Python,,,VALID
-JD004,Content Writer Intern,Orbit Logistics,4,4,1,0,0.8889,4,0,0,1.0000,+0.1111,True,Content Writing; Research; WordPress,SEO,,,VALID
-JD005,Marketing Intern,Nimbus AI Labs,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Canva; Email Marketing; Copywriting; Google Analytics,Social Media Marketing,,,VALID
-JD006,UI/UX Design Intern,Kite Learning,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,Wireframing; User Research; Figma; Design Systems,Prototyping,,,VALID
-JD007,Finance Intern,Lumen Cloud Systems,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Financial Modelling; Microsoft Excel; Accounting; GST,Tally,,,VALID
-JD008,Machine Learning Intern,Tarang Media,6,4,1,2,0.7273,6,0,0,1.0000,+0.2727,True,Machine Learning; PyTorch; Python; SQL; Statistics,Pandas,,,VALID
-JD009,Customer Support Intern,Saffron Foods,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Customer Support; Microsoft Excel; Written English,Zendesk,,,VALID
-JD010,HR Intern,Tarang Media,4,1,0,3,0.4000,4,0,0,1.0000,+0.6000,True,Recruiting; Interviewing; HR Operations,Microsoft Excel,,,VALID
-JD011,Data Analyst Intern,Vayu Mobility,6,6,1,0,0.9231,6,0,0,1.0000,+0.0769,True,Data Cleaning; SQL; Tableau; Microsoft Excel; Power BI,Python,,,VALID
-JD012,Frontend Developer Intern,Lumen Cloud Systems,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,CSS; TypeScript; Git,HTML,,,VALID
-JD013,Backend Developer Intern,Pebble Health,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Node.js; PostgreSQL; Python,Docker,,,VALID
-JD014,Content Writer Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Research; SEO; Content Writing,WordPress,,,VALID
-JD015,Marketing Intern,Saffron Foods,5,3,1,2,0.6667,5,0,0,1.0000,+0.3333,True,Email Marketing; Copywriting; Google Analytics; Canva,Social Media Marketing,,,VALID
-JD016,UI/UX Design Intern,Saffron Foods,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Prototyping; Figma; Design Systems,Wireframing,,,VALID
-JD017,Finance Intern,Kosha Fintech,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Tally; Accounting; Financial Modelling,GST,,,VALID
-JD018,Machine Learning Intern,Kosha Fintech,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Machine Learning; Pandas; SQL; PyTorch,Statistics,,,VALID
-JD019,Customer Support Intern,Tarang Media,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Customer Support; Microsoft Excel; Written English,Zendesk,,,VALID
-JD020,HR Intern,Pebble Health,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Recruiting; Microsoft Excel; Interviewing,HR Operations,,,VALID
-JD021,Data Analyst Intern,Brightlane Retail,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,SQL; Tableau; Data Cleaning; Statistics,Python,,,VALID
-JD022,Frontend Developer Intern,Kite Learning,6,5,0,1,0.9091,6,0,0,1.0000,+0.0909,True,TypeScript; CSS; React; HTML; JavaScript,Git,,,VALID
-JD023,Backend Developer Intern,Pebble Health,5,4,2,1,0.7273,5,0,0,1.0000,+0.2727,True,Python; Docker; Node.js; REST APIs,PostgreSQL,,,VALID
-JD024,Content Writer Intern,Kosha Fintech,5,3,0,2,0.7500,4,0,1,0.8889,+0.1389,False,WordPress; Copy Editing; SEO,Research,,Content Writing,VALID
-JD025,Marketing Intern,Lumen Cloud Systems,4,3,2,1,0.6667,4,0,0,1.0000,+0.3333,True,Canva; Google Analytics; Email Marketing,Social Media Marketing,,,VALID
-JD026,UI/UX Design Intern,Brightlane Retail,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,Wireframing; Design Systems; Figma,Prototyping,,,VALID
-JD027,Finance Intern,Tarang Media,5,2,1,3,0.5000,5,0,0,1.0000,+0.5000,True,GST; Accounting; Tally; Financial Modelling,Microsoft Excel,,,VALID
-JD028,Machine Learning Intern,Lumen Cloud Systems,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Machine Learning; Pandas; PyTorch,Python,,,VALID
-JD029,Customer Support Intern,Kite Learning,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Customer Support; Microsoft Excel; Written English; Zendesk,,,,VALID
-JD030,HR Intern,Kosha Fintech,4,3,2,1,0.6667,4,0,0,1.0000,+0.3333,True,Microsoft Excel; HR Operations; Recruiting,Interviewing,,,VALID
-JD031,Data Analyst Intern,Tarang Media,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Data Cleaning; Microsoft Excel; Python; Statistics,SQL,,,VALID
-JD032,Frontend Developer Intern,Vayu Mobility,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,React; HTML; JavaScript; Git,CSS,,,VALID
-JD033,Backend Developer Intern,Saffron Foods,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,Python; Node.js; PostgreSQL; Git,REST APIs,,,VALID
-JD034,Content Writer Intern,Pebble Health,4,4,0,0,1.0000,4,0,0,1.0000,+0.0000,True,WordPress; Research; Content Writing,SEO,,,VALID
-JD035,Marketing Intern,Kosha Fintech,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Email Marketing; Google Analytics; Copywriting; Canva,Social Media Marketing,,,VALID
-JD036,UI/UX Design Intern,Tarang Media,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,User Research; Figma; Wireframing,Design Systems,,,VALID
-JD037,Finance Intern,Kite Learning,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Financial Modelling; Tally; Accounting,GST,,,VALID
-JD038,Machine Learning Intern,Pebble Health,6,6,0,0,1.0000,6,0,0,1.0000,+0.0000,True,Machine Learning; Pandas; SQL; Python; PyTorch; Statistics,,,,VALID
-JD039,Customer Support Intern,Brightlane Retail,4,4,1,0,0.8889,4,0,0,1.0000,+0.1111,True,Customer Support; Microsoft Excel; Written English,Zendesk,,,VALID
-JD040,HR Intern,Orbit Logistics,4,4,2,0,0.8000,4,0,0,1.0000,+0.2000,True,Recruiting; Interviewing; Microsoft Excel,HR Operations,,,VALID
-JD041,Data Analyst Intern,Nimbus AI Labs,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Power BI; Data Cleaning; Microsoft Excel,SQL,,,VALID
-JD042,Frontend Developer Intern,Vayu Mobility,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,JavaScript; React; Git,CSS,,,VALID
-JD043,Backend Developer Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,REST APIs; PostgreSQL; Node.js,Git,,,VALID
-JD044,Content Writer Intern,Orbit Logistics,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,SEO; Content Writing; Copy Editing,Research,,,VALID
-JD045,Marketing Intern,Pebble Health,4,1,1,3,0.3333,4,0,0,1.0000,+0.6667,True,Copywriting; Email Marketing; Social Media Marketing,Canva,,,VALID
-JD046,UI/UX Design Intern,Kite Learning,5,3,1,2,0.6667,5,0,0,1.0000,+0.3333,True,User Research; Design Systems; Figma; Prototyping,Wireframing,,,VALID
-JD047,Finance Intern,Orbit Logistics,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Tally; Financial Modelling; GST; Microsoft Excel,Accounting,,,VALID
-JD048,Machine Learning Intern,Saffron Foods,6,6,0,0,1.0000,6,0,0,1.0000,+0.0000,True,Machine Learning; Pandas; Python; SQL; Statistics,PyTorch,,,VALID
-JD049,Customer Support Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Customer Support; Microsoft Excel; Written English,Zendesk,,,VALID
-JD050,HR Intern,Vayu Mobility,4,4,0,0,1.0000,4,0,0,1.0000,+0.0000,True,HR Operations; Microsoft Excel; Recruiting,Interviewing,,,VALID
+jd_id,title,company,gold_count,base_tp,base_fp,base_fn,base_f1,cand_tp,cand_fp,cand_fn,cand_f1,f1_delta,cand_exact_match,cand_required_skills,cand_optional_skills,cand_title_only_skills,cand_fp_tags,cand_fn_skills,validation_status
+JD001,Data Analyst Intern,Kite Learning,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,Python; Statistics; Microsoft Excel,Data Cleaning,,,,VALID
+JD002,Frontend Developer Intern,Orbit Logistics,5,3,0,2,0.7500,5,0,0,1.0000,+0.2500,True,React; TypeScript; CSS; JavaScript,HTML,,,,VALID
+JD003,Backend Developer Intern,Vayu Mobility,6,4,1,2,0.7273,6,0,0,1.0000,+0.2727,True,Docker; REST APIs; PostgreSQL; Node.js; Git; Python,,,,,VALID
+JD004,Content Writer Intern,Orbit Logistics,4,4,1,0,0.8889,4,0,0,1.0000,+0.1111,True,Content Writing; Research; WordPress; SEO,,,,,VALID
+JD005,Marketing Intern,Nimbus AI Labs,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Canva; Email Marketing; Copywriting; Google Analytics; Social Media Marketing,,,,,VALID
+JD006,UI/UX Design Intern,Kite Learning,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,Wireframing; User Research; Figma; Design Systems,Prototyping,,,,VALID
+JD007,Finance Intern,Lumen Cloud Systems,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Financial Modelling; Microsoft Excel; Accounting; GST; Tally,,,,,VALID
+JD008,Machine Learning Intern,Tarang Media,6,4,1,2,0.7273,6,0,0,1.0000,+0.2727,True,PyTorch; Python; SQL; Machine Learning; Statistics; Pandas,,,,,VALID
+JD009,Customer Support Intern,Saffron Foods,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Customer Support; Microsoft Excel; Written English; Zendesk,,,,,VALID
+JD010,HR Intern,Tarang Media,4,1,0,3,0.4000,4,0,0,1.0000,+0.6000,True,Recruiting; Interviewing; HR Operations,Microsoft Excel,,,,VALID
+JD011,Data Analyst Intern,Vayu Mobility,6,6,1,0,0.9231,6,0,0,1.0000,+0.0769,True,Data Cleaning; SQL; Tableau; Microsoft Excel; Power BI; Python,,,,,VALID
+JD012,Frontend Developer Intern,Lumen Cloud Systems,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,CSS; TypeScript; Git; HTML,,,,,VALID
+JD013,Backend Developer Intern,Pebble Health,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Node.js; PostgreSQL; Python,Docker,,,,VALID
+JD014,Content Writer Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Research; SEO; Content Writing,WordPress,,,,VALID
+JD015,Marketing Intern,Saffron Foods,5,3,1,2,0.6667,5,0,0,1.0000,+0.3333,True,Email Marketing; Copywriting; Google Analytics; Canva; Social Media Marketing,,,,,VALID
+JD016,UI/UX Design Intern,Saffron Foods,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Prototyping; Figma; Design Systems,Wireframing,,,,VALID
+JD017,Finance Intern,Kosha Fintech,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Tally; Accounting; Financial Modelling; GST,,,,,VALID
+JD018,Machine Learning Intern,Kosha Fintech,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Machine Learning; Pandas; SQL; PyTorch; Statistics,,,,,VALID
+JD019,Customer Support Intern,Tarang Media,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Microsoft Excel; Customer Support; Written English; Zendesk,,,,,VALID
+JD020,HR Intern,Pebble Health,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Recruiting; Microsoft Excel; Interviewing,HR Operations,,,,VALID
+JD021,Data Analyst Intern,Brightlane Retail,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,SQL; Tableau; Data Cleaning; Statistics,Python,,,,VALID
+JD022,Frontend Developer Intern,Kite Learning,6,5,0,1,0.9091,6,0,0,1.0000,+0.0909,True,TypeScript; CSS; React; HTML; JavaScript,Git,,,,VALID
+JD023,Backend Developer Intern,Pebble Health,5,4,2,1,0.7273,5,0,0,1.0000,+0.2727,True,Python; Docker; Node.js; REST APIs; PostgreSQL,,,,,VALID
+JD024,Content Writer Intern,Kosha Fintech,5,3,0,2,0.7500,4,0,1,0.8889,+0.1389,False,WordPress; Copy Editing; SEO,Research,,,Content Writing,VALID
+JD025,Marketing Intern,Lumen Cloud Systems,4,3,2,1,0.6667,4,0,0,1.0000,+0.3333,True,Canva; Google Analytics; Email Marketing,Social Media Marketing,,,,VALID
+JD026,UI/UX Design Intern,Brightlane Retail,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,Wireframing; Design Systems; Figma,Prototyping,,,,VALID
+JD027,Finance Intern,Tarang Media,5,2,1,3,0.5000,5,0,0,1.0000,+0.5000,True,GST; Accounting; Tally; Financial Modelling,Microsoft Excel,,,,VALID
+JD028,Machine Learning Intern,Lumen Cloud Systems,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Machine Learning; Pandas; PyTorch; Python,,,,,VALID
+JD029,Customer Support Intern,Kite Learning,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Microsoft Excel; Written English; Zendesk,Customer Support,,,,VALID
+JD030,HR Intern,Kosha Fintech,4,3,2,1,0.6667,4,0,0,1.0000,+0.3333,True,Microsoft Excel; HR Operations; Recruiting,Interviewing,,,,VALID
+JD031,Data Analyst Intern,Tarang Media,5,4,1,1,0.8000,5,0,0,1.0000,+0.2000,True,Data Cleaning; Microsoft Excel; Python; Statistics,SQL,,,,VALID
+JD032,Frontend Developer Intern,Vayu Mobility,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,React; HTML; JavaScript; Git; CSS,,,,,VALID
+JD033,Backend Developer Intern,Saffron Foods,5,4,0,1,0.8889,5,0,0,1.0000,+0.1111,True,Python; Node.js; PostgreSQL; Git,REST APIs,,,,VALID
+JD034,Content Writer Intern,Pebble Health,4,4,0,0,1.0000,4,0,0,1.0000,+0.0000,True,WordPress; Research; Content Writing,SEO,,,,VALID
+JD035,Marketing Intern,Kosha Fintech,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Email Marketing; Google Analytics; Copywriting; Canva,Social Media Marketing,,,,VALID
+JD036,UI/UX Design Intern,Tarang Media,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,User Research; Figma; Wireframing,Design Systems,,,,VALID
+JD037,Finance Intern,Kite Learning,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,Financial Modelling; Tally; Accounting; GST,,,,,VALID
+JD038,Machine Learning Intern,Pebble Health,6,6,0,0,1.0000,6,0,0,1.0000,+0.0000,True,Pandas; SQL; Python; PyTorch; Statistics; Machine Learning,,,,,VALID
+JD039,Customer Support Intern,Brightlane Retail,4,4,1,0,0.8889,4,0,0,1.0000,+0.1111,True,Microsoft Excel; Customer Support; Written English,Zendesk,,,,VALID
+JD040,HR Intern,Orbit Logistics,4,4,2,0,0.8000,4,0,0,1.0000,+0.2000,True,Recruiting; Interviewing; Microsoft Excel,HR Operations,,,,VALID
+JD041,Data Analyst Intern,Nimbus AI Labs,4,2,1,2,0.5714,4,0,0,1.0000,+0.4286,True,Power BI; Data Cleaning; Microsoft Excel; SQL,,,,,VALID
+JD042,Frontend Developer Intern,Vayu Mobility,4,3,0,1,0.8571,4,0,0,1.0000,+0.1429,True,JavaScript; React; Git,CSS,,,,VALID
+JD043,Backend Developer Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,REST APIs; PostgreSQL; Node.js,Git,,,,VALID
+JD044,Content Writer Intern,Orbit Logistics,4,3,1,1,0.7500,4,0,0,1.0000,+0.2500,True,SEO; Content Writing; Copy Editing; Research,,,,,VALID
+JD045,Marketing Intern,Pebble Health,4,1,1,3,0.3333,4,0,0,1.0000,+0.6667,True,Copywriting; Email Marketing; Social Media Marketing,Canva,,,,VALID
+JD046,UI/UX Design Intern,Kite Learning,5,3,1,2,0.6667,5,0,0,1.0000,+0.3333,True,User Research; Design Systems; Figma; Prototyping,Wireframing,,,,VALID
+JD047,Finance Intern,Orbit Logistics,5,5,1,0,0.9091,5,0,0,1.0000,+0.0909,True,Tally; Financial Modelling; GST; Microsoft Excel,Accounting,,,,VALID
+JD048,Machine Learning Intern,Saffron Foods,6,6,0,0,1.0000,6,0,0,1.0000,+0.0000,True,Pandas; Python; Machine Learning; SQL; Statistics; PyTorch,,,,,VALID
+JD049,Customer Support Intern,Pebble Health,4,2,0,2,0.6667,4,0,0,1.0000,+0.3333,True,Microsoft Excel; Customer Support; Written English,Zendesk,,,,VALID
+JD050,HR Intern,Vayu Mobility,4,4,0,0,1.0000,4,0,0,1.0000,+0.0000,True,HR Operations; Microsoft Excel; Recruiting,Interviewing,,,,VALID

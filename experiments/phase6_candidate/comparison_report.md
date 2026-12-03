@@ -23,10 +23,10 @@ Primary candidate numbers below use **general rules only (`dataset_specific_rule
 | **Required-Skill Recall** | `0.8427` (`150/178`) | `0.7528` | **`0.9944` (`177/178`)** | `0.9944` (`177/178`) | `+15.17 pp` |
 | **Optional-Skill Recall** | `0.4000` (`20/50`) | `0.4000` | **`1.0000` (`50/50`)** | `1.0000` (`50/50`) | `+60.00 pp` |
 | **Exact-Set Match (`N=50`)** | `4 / 50` (`8.00%`) | `2 / 50` | **`49 / 50` (`98.00%`)** | `49 / 50` (`98.00%`) | `+45 JDs` |
-| **Tier Mismatches Among TPs** | — | — | `2` | `0` | — |
+| **Tier Mismatches Among TPs** | — | — | `20` | `0` | — |
 
 - **Per-JD Win / Tie / Loss Summary (General Rules `OFF`):** Improved on **`46 / 50` JDs**, unchanged on **`4 / 50` JDs**, and worsened on **`0 / 50` JDs** (`cand_strict` F1 = `0.9978`).
-- **Effect of `dataset_specific_rules` (`OFF` vs. `ON`):** Set-level `TP/FP/FN` (`227/0/1` vs. `227/0/1`) and Micro-F1 (`0.9978` vs. `0.9978`) are shown above. With `OFF`, title-skill extraction (`basis="title"`, `tier="required"`) produces `2` tier-label differences among TPs vs. `0` with `ON`.
+- **Effect of `dataset_specific_rules` (`OFF` vs. `ON`):** Set-level `TP/FP/FN` (`227/0/1` vs. `227/0/1`) and Micro-F1 (`0.9978` vs. `0.9978`) are shown above, while internal tier mismatches among TPs are **`20` (`OFF`) vs. `0` (`ON`)** (because `"Bonus if you have used ..."` is isolated inside `dataset_specific_rules.optional_modality_cues`, so with `OFF` those `20` skills are extracted into `required_skills` rather than `optional_skills`, while body clauses always override title skills in both modes).
 
 ---
 

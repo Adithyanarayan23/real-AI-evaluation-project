@@ -54,25 +54,48 @@ def test_postgres_sql_single_canonical_match() -> None:
     assert res["required_skills"] == ["PostgreSQL", "Docker"], res
 
 
-def test_skill_only_in_title_and_opening_header() -> None:
-    # Case A: skill appears in opening announcement clause and title, nowhere else in body
+def test_title_only_skill_gets_required_and_title_only_basis() -> None:
     res_header = _extract(
         "Join Orbit Logistics as a Python Developer Intern for 3 months (remote). You will maintain backend services.",
         title="Python Developer Intern",
         company="Orbit Logistics",
     )
-    assert "Python" in res_header["required_skills"], res_header
+    assert res_header["required_skills"] == ["Python"], res_header
+    assert res_header["title_only_skills"] == ["Python"], res_header
     assert "SAP" not in res_header["combined_canonical_skills"], res_header
-    assert any(ev["canonical_skill"] == "Python" and ev["basis"] == "title" for ev in res_header["evidence"]), res_header
+    assert any(ev["canonical_skill"] == "Python" and ev["basis"] == "title_only" for ev in res_header["evidence"]), res_header
 
-    # Case B: skill appears only in `title` field while description uses generic wording
     res_title_only = _extract(
         "We are looking for an intern to build interactive user interfaces.",
         title="React Developer Intern",
         company="Kite Learning",
     )
     assert res_title_only["required_skills"] == ["React"], res_title_only
-    assert res_title_only["evidence"][0]["basis"] == "title", res_title_only
+    assert res_title_only["title_only_skills"] == ["React"], res_title_only
+    assert res_title_only["evidence"][0]["basis"] == "title_only", res_title_only
+
+
+def test_body_optional_overrides_title_skill_in_all_modes() -> None:
+    for ds_mode in (False, True):
+        res = _extract(
+            "Pebble Health needs a Machine Learning Intern for 4 months. Required: Python and Statistics. Nice to have: Machine Learning.",
+            title="Machine Learning Intern",
+            company="Pebble Health",
+            use_dataset_specific_rules=ds_mode,
+        )
+        assert res["required_skills"] == ["Python", "Statistics"], (ds_mode, res)
+        assert res["optional_skills"] == ["Machine Learning"], (ds_mode, res)
+        assert res["title_only_skills"] == [], (ds_mode, res)
+
+
+def test_broadened_general_optional_cues() -> None:
+    res_extra = _extract("Required: Python and SQL. Extra credit for Pandas.")
+    assert res_extra["required_skills"] == ["Python", "SQL"], res_extra
+    assert res_extra["optional_skills"] == ["Pandas"], res_extra
+
+    res_adv = _extract("Required: SQL and Microsoft Excel. Familiarity with Tableau would be an advantage.")
+    assert res_adv["required_skills"] == ["SQL", "Microsoft Excel"], res_adv
+    assert res_adv["optional_skills"] == ["Tableau"], res_adv
 
 
 def test_bulleted_newline_and_plural_text() -> None:
@@ -104,7 +127,6 @@ def test_hard_negation_and_without_clause_handling() -> None:
     assert res_neg["required_skills"] == ["Python"], res_neg
     assert "Docker" not in res_neg["combined_canonical_skills"], res_neg
 
-    # A clause containing "without " must NOT blindly drop valid required skills in that sentence
     res_without = _extract("You will deploy services with Python and Docker without manual intervention.")
     assert res_without["required_skills"] == ["Python", "Docker"], res_without
 
@@ -116,8 +138,6 @@ def test_mixed_sentence_subclause_tiering() -> None:
 
 
 def test_paraphrase_not_extracted_known_limitation() -> None:
-    # Known limitation: purely lexical/regex extractor does not infer unstated canonical skills
-    # from paraphrased duties (same reason JD024 'Content Writing' is missed).
     res = _extract(
         "You will write guides, blog posts, and product pages for customers.",
         title="Editorial Intern",
@@ -130,7 +150,9 @@ def main() -> int:
         test_verb_excel_does_not_match_microsoft_excel,
         test_r_and_d_does_not_match_r,
         test_postgres_sql_single_canonical_match,
-        test_skill_only_in_title_and_opening_header,
+        test_title_only_skill_gets_required_and_title_only_basis,
+        test_body_optional_overrides_title_skill_in_all_modes,
+        test_broadened_general_optional_cues,
         test_bulleted_newline_and_plural_text,
         test_lowercase_skills_and_coordinated_short_tokens,
         test_preferred_not_required_stays_optional,

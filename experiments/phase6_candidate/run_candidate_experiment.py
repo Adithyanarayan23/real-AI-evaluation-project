@@ -93,17 +93,24 @@ def split_into_clauses(description: str) -> list[str]:
     return clauses
 
 
-def strip_opening_scaffolding(clause: str, company: str, rules: dict) -> str:
-    """Remove company name and 'Join X as / X is hiring / needs' scaffolding without dropping role title skills."""
+def redact_company_and_title_echo(clause: str, company: str, title: str) -> str:
+    """Remove company name and verbatim role-title echo from an opening sentence without template regexes."""
     remainder = clause.strip()
     if company.strip():
         remainder = re.sub(rf"\b{re.escape(company.strip())}\b", " ", remainder, flags=re.IGNORECASE)
-    for pat in rules["header_scaffolding_patterns"]:
+    if title.strip():
+        remainder = re.sub(rf"\b{re.escape(title.strip())}\b", " ", remainder, flags=re.IGNORECASE)
+    return remainder
+
+
+def strip_dataset_opening_scaffolding(clause: str, company: str, title: str, header_patterns: list[str]) -> str:
+    """Strip dataset-specific opening announcement scaffolding ('Join X as...', 'X is hiring/needs...') when enabled."""
+    remainder = redact_company_and_title_echo(clause, company, title)
+    for pat in header_patterns:
         updated = re.sub(pat, "", remainder, count=1, flags=re.IGNORECASE)
         if updated != remainder:
             remainder = updated
             break
-    # Strip trailing duration/location tail after role title ("for 3 months (remote)", ", remote")
     remainder = re.sub(r"\s+for\s+\d+\s+(?:months?|weeks?)\b.*$", "", remainder, flags=re.IGNORECASE)
     remainder = re.sub(r",\s*(?:remote|hybrid|in\s+[A-Za-z ]+)\.?$", "", remainder, flags=re.IGNORECASE)
     return remainder.strip(" .,-;:")
@@ -278,7 +285,12 @@ def extract_two_tier_raw(
     config: dict,
     use_dataset_specific_rules: bool = False,
 ) -> dict:
-    """Extract two-tier clause-grounded skill candidates from `title` and `description` (`company` excluded)."""
+    """Extract two-tier clause-grounded skill candidates from `title` and `description` (`company` excluded).
+
+    Body clauses always determine the tier (`required` vs. `optional`) in ALL modes whenever a skill
+    appears in the body. A skill found ONLY in the role title receives `tier="required"` and
+    `basis="title_only"`.
+    """
     jid = jd_row["jd_id"]
     title = jd_row.get("title", "").strip()
     company = jd_row.get("company", "").strip()
@@ -286,39 +298,61 @@ def extract_two_tier_raw(
     rules = config["clause_classification_rules"]
     dataset_rules = config.get("dataset_specific_rules", {})
 
-    optional_patterns = [compile_word_boundary_phrase(p) for p in rules["optional_modality_cues"]]
+    active_optional_cues = list(rules["optional_modality_cues"])
+    header_patterns: list[str] = []
+    if use_dataset_specific_rules:
+        active_optional_cues.extend(dataset_rules.get("optional_modality_cues", []))
+        header_patterns = list(dataset_rules.get("header_scaffolding_patterns", []))
+
+    optional_patterns = [compile_word_boundary_phrase(p) for p in active_optional_cues]
     negation_patterns = [compile_word_boundary_phrase(p) for p in rules["hard_negation_cues"]]
 
-    extracted_items: list[dict] = []
-
-    # 1. Extract skills appearing in the role title itself (tier="required", basis="title")
+    title_candidates: list[dict] = []
     if title:
         for hit in scan_text_for_skills(title, matcher):
-            extracted_items.append({
+            title_candidates.append({
                 "skill": hit["skill"],
                 "tier": "required",
-                "basis": "title",
+                "basis": "title_only",
                 "matched_text": hit["matched_text"],
                 "evidence_clause": title,
             })
 
-    # 2. Segment description into clauses; strip company/announcement scaffolding on clause 0 instead of dropping it
+    body_items: list[dict] = []
     clauses = split_into_clauses(description)
     for idx, clause in enumerate(clauses):
-        if idx == 0 and any(re.search(p, clause, flags=re.IGNORECASE) for p in rules["header_scaffolding_patterns"]):
-            remainder = strip_opening_scaffolding(clause, company, rules)
-            if remainder:
-                for hit in scan_text_for_skills(remainder, matcher):
-                    extracted_items.append({
-                        "skill": hit["skill"],
-                        "tier": "required",
-                        "basis": "title",
-                        "matched_text": hit["matched_text"],
-                        "evidence_clause": clause,
-                    })
+        if idx == 0:
+            if header_patterns and any(re.search(p, clause, flags=re.IGNORECASE) for p in header_patterns):
+                scannable_clause = strip_dataset_opening_scaffolding(clause, company, title, header_patterns)
+            else:
+                # General rule: redact employer name and verbatim role-title echo on clause 0 so an opening
+                # role announcement does not masquerade as a body requirement when the body later marks X optional.
+                scannable_clause = redact_company_and_title_echo(clause, company, title)
+                # If no `title` field was supplied, salvage any title-embedded skill before "Intern"/"Developer"
+                if not title:
+                    role_phrase_match = re.search(
+                        r"\b([A-Za-z0-9+#./ ]+?\s+(?:Intern|Internship|Developer|Engineer|Analyst|Designer|Writer))\b",
+                        scannable_clause,
+                        flags=re.IGNORECASE,
+                    )
+                    if role_phrase_match:
+                        role_phrase = role_phrase_match.group(1)
+                        for hit in scan_text_for_skills(role_phrase, matcher):
+                            title_candidates.append({
+                                "skill": hit["skill"],
+                                "tier": "required",
+                                "basis": "title_only",
+                                "matched_text": hit["matched_text"],
+                                "evidence_clause": clause,
+                            })
+                        scannable_clause = scannable_clause.replace(role_phrase, " ")
+        else:
+            scannable_clause = redact_company_and_title_echo(clause, company, "")
+
+        if not scannable_clause.strip():
             continue
 
-        subclauses = split_mixed_modality_subclauses(clause, optional_patterns, negation_patterns)
+        subclauses = split_mixed_modality_subclauses(scannable_clause, optional_patterns, negation_patterns)
         for sub in subclauses:
             modality = classify_subclause_modality(
                 sub,
@@ -332,7 +366,7 @@ def extract_two_tier_raw(
             if modality.startswith("excluded_"):
                 continue
             for hit in scan_text_for_skills(sub, matcher):
-                extracted_items.append({
+                body_items.append({
                     "skill": hit["skill"],
                     "tier": modality,
                     "basis": "clause",
@@ -340,26 +374,13 @@ def extract_two_tier_raw(
                     "evidence_clause": clause,
                 })
 
-    if use_dataset_specific_rules and dataset_rules.get("suppress_title_skill_when_explicitly_optional_in_body", False):
-        explicit_optional_in_body = {
-            it["skill"] for it in extracted_items if it.get("basis") == "clause" and it["tier"] == "optional"
-        }
-        explicit_required_in_body = {
-            it["skill"] for it in extracted_items if it.get("basis") == "clause" and it["tier"] == "required"
-        }
-        extracted_items = [
-            it
-            for it in extracted_items
-            if not (
-                it.get("basis") == "title"
-                and it["skill"] in explicit_optional_in_body
-                and it["skill"] not in explicit_required_in_body
-            )
-        ]
+    # Body clauses decide the tier in ALL modes; title candidates survive ONLY when absent from body_items.
+    body_skills = {item["skill"] for item in body_items}
+    title_only_items = [item for item in title_candidates if item["skill"] not in body_skills]
 
     return {
         "jd_id": jid,
-        "extracted_items": extracted_items,
+        "extracted_items": body_items + title_only_items,
     }
 
 
@@ -380,6 +401,7 @@ def validate_structured_prediction(
             "jd_id": raw_output.get("jd_id", "<malformed>") if isinstance(raw_output, dict) else "<malformed>",
             "required_skills": [],
             "optional_skills": [],
+            "title_only_skills": [],
             "combined_canonical_skills": [],
             "evidence": [],
             "rejected_items": [{"reason": "malformed_payload_structure", "raw": str(raw_output)[:200]}],
@@ -389,9 +411,12 @@ def validate_structured_prediction(
     jid = str(raw_output["jd_id"])
     req_skills: list[str] = []
     opt_skills: list[str] = []
+    title_only_skills: list[str] = []
     evidence_records: list[dict] = []
     rejected_items: list[dict] = []
 
+    # First pass: validate entries and identify all body-clause canonical skills so body tier always wins
+    valid_entries: list[tuple[str, str, str, str, str]] = []
     for entry in raw_output["extracted_items"]:
         if not isinstance(entry, dict) or not {"skill", "tier", "evidence_clause"} <= set(entry.keys()):
             rejected_items.append({"reason": "malformed_item_schema", "item": entry})
@@ -408,12 +433,12 @@ def validate_structured_prediction(
             rejected_items.append({"reason": f"invalid_tier:{tier}", "skill": raw_skill})
             continue
 
-        if basis not in {"clause", "title"}:
+        if basis not in {"clause", "title_only"}:
             rejected_items.append({"reason": f"invalid_basis:{basis}", "skill": raw_skill})
             continue
 
         grounded_in_desc = bool(clause) and clause in jd_description
-        grounded_in_title = basis == "title" and bool(clause) and bool(jd_title) and clause in jd_title
+        grounded_in_title = basis == "title_only" and bool(clause) and bool(jd_title) and clause in jd_title
         if not (grounded_in_desc or grounded_in_title):
             rejected_items.append({"reason": "ungrounded_or_non_verbatim_clause", "skill": raw_skill, "clause": clause})
             continue
@@ -426,6 +451,20 @@ def validate_structured_prediction(
         if normalized not in approved_skills:
             rejected_items.append({"reason": "unmapped_out_of_taxonomy_skill", "skill": raw_skill})
             continue
+
+        valid_entries.append((normalized, tier, basis, matched_text if has_matched_text else raw_skill, clause))
+
+    body_canonical_skills = {norm for norm, _, basis, _, _ in valid_entries if basis == "clause"}
+
+    for normalized, tier, basis, final_matched_text, clause in valid_entries:
+        if basis == "title_only" and normalized in body_canonical_skills:
+            # Body clause decides the tier whenever a skill appears in both title and body
+            continue
+
+        if basis == "title_only":
+            tier = "required"
+            if normalized not in title_only_skills:
+                title_only_skills.append(normalized)
 
         if tier == "required":
             if normalized not in req_skills:
@@ -440,7 +479,7 @@ def validate_structured_prediction(
             "canonical_skill": normalized,
             "requirement_tier": tier,
             "basis": basis,
-            "matched_text": matched_text if has_matched_text else raw_skill,
+            "matched_text": final_matched_text,
             "evidence_clause": clause,
         })
 
@@ -450,6 +489,7 @@ def validate_structured_prediction(
         "jd_id": jid,
         "required_skills": req_skills,
         "optional_skills": opt_skills,
+        "title_only_skills": title_only_skills,
         "combined_canonical_skills": combined,
         "evidence": evidence_records,
         "rejected_items": rejected_items,
@@ -564,6 +604,8 @@ def evaluate_candidate_mode(
         "criteria_results": criteria_results,
         "tier_alignment": {
             "exact_tier_matches_among_tp": gold_tier_matches,
+            "tier_mismatch_count_among_tp": len(gold_tier_mismatches),
+            "title_only_extracted_count": sum(len(v["title_only_skills"]) for v in validated_by_id.values()),
             "tier_mismatches_among_tp": gold_tier_mismatches,
         },
     }
@@ -603,7 +645,7 @@ def write_per_jd_comparison_csv(
         "jd_id", "title", "company", "gold_count",
         "base_tp", "base_fp", "base_fn", "base_f1",
         "cand_tp", "cand_fp", "cand_fn", "cand_f1", "f1_delta",
-        "cand_exact_match", "cand_required_skills", "cand_optional_skills",
+        "cand_exact_match", "cand_required_skills", "cand_optional_skills", "cand_title_only_skills",
         "cand_fp_tags", "cand_fn_skills", "validation_status",
     ]
     with CANDIDATE_PER_JD_CSV_OUT.open("w", encoding="utf-8", newline="\n") as fh:
@@ -631,6 +673,7 @@ def write_per_jd_comparison_csv(
                 "cand_exact_match": c_row["exact_match"],
                 "cand_required_skills": "; ".join(cand["required_skills"]),
                 "cand_optional_skills": "; ".join(cand["optional_skills"]),
+                "cand_title_only_skills": "; ".join(cand.get("title_only_skills", [])),
                 "cand_fp_tags": "; ".join(c_row["fp_tags"]),
                 "cand_fn_skills": "; ".join(c_row["fn_skills"]),
                 "validation_status": cand["validation_status"],
