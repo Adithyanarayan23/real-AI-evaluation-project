@@ -12,17 +12,12 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-from string import Template
-
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.append(str(REPO_ROOT))
 
 from src import evaluate_model as base_eval
 from src.integrity import update_output_manifest, verify_outputs_against_manifest
+from src.reports import render_comparison_report
 
-TEMPLATES_DIR = REPO_ROOT / "src" / "templates"
-
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 EXP_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = EXP_DIR / "candidate_config.json"
 CANDIDATE_PREDS_OUT = EXP_DIR / "candidate_predictions.json"
@@ -118,18 +113,21 @@ def strip_dataset_opening_scaffolding(clause: str, company: str, title: str, hea
 
 
 def split_mixed_modality_subclauses(clause: str, optional_patterns: list[re.Pattern], negation_patterns: list[re.Pattern]) -> list[str]:
-    """Split a compound sentence on ';', ',', or 'but' when followed by an optional or negation cue."""
+    """Split a compound sentence on ';', ',', or 'but' when followed by an optional, negation, or 'not/excluding/without' cue."""
     parts = re.split(r"(?:;\s*|,\s+(?=(?:but\s+)?)|(?:\s+but\s+))", clause)
     if len(parts) <= 1:
         return [clause]
 
-    # Only keep splits where a later segment introduces a distinct optional or negation cue;
-    # otherwise preserve coordinated skill lists like "Python, SQL, and Git" intact.
-    has_cue_shift = any(
-        any(p.search(seg) for p in optional_patterns) or any(p.search(seg) for p in negation_patterns)
-        for seg in parts[1:]
-    )
-    if not has_cue_shift:
+    neg_lead_re = re.compile(r"^\s*(?:not|no|without|excluding)\b", re.IGNORECASE)
+
+    def has_shift_cue(segment: str) -> bool:
+        return (
+            any(p.search(segment) for p in optional_patterns)
+            or any(p.search(segment) for p in negation_patterns)
+            or bool(neg_lead_re.search(segment))
+        )
+
+    if not any(has_shift_cue(seg) for seg in parts[1:]):
         return [clause]
 
     rebuilt: list[str] = []
@@ -137,14 +135,83 @@ def split_mixed_modality_subclauses(clause: str, optional_patterns: list[re.Patt
         seg = seg.strip()
         if not seg:
             continue
-        if rebuilt and not (
-            any(p.search(seg) for p in optional_patterns) or any(p.search(seg) for p in negation_patterns)
-        ):
-            # Keep continuation of prior modality attached unless it carries its own cue
+        if rebuilt and not has_shift_cue(seg):
             rebuilt[-1] = f"{rebuilt[-1]}, {seg}"
         else:
             rebuilt.append(seg)
     return rebuilt
+
+
+def find_negation_scopes(text: str, optional_patterns: list[re.Pattern]) -> list[tuple[int, int]]:
+    """Return character-span intervals inside a negation scope ('not X', 'no X', 'without X', 'excluding X', 'X is not required/needed').
+
+    Scope runs from a leading negator ('not', 'no', 'without', 'excluding') up to the next ',', ';', '.',
+    or word 'but' (unless the negation phrase itself is part of a hedged optional cue like 'not essential, but useful'
+    or 'is a plus, not a must'). Post-nominal 'X is/are not required/needed' marks the subject span preceding 'is/are'.
+    """
+    if any(p.search(text) for p in optional_patterns):
+        # Still block explicit contrastively negated targets like "not JavaScript" or "excluding Docker",
+        # while allowing hedged optional idioms ("is a plus, not a must", "not essential, but useful", "preferred, not required").
+        hedged_neg_re = re.compile(
+            r"\bnot\s+(?:a\s+must|required|essential|mandatory|strictly\s+required)\b",
+            re.IGNORECASE,
+        )
+    else:
+        hedged_neg_re = None
+
+    scopes: list[tuple[int, int]] = []
+    lead_neg_re = re.compile(r"\b(?:not|no|without|excluding)\b", re.IGNORECASE)
+    boundary_re = re.compile(r"[,;.]|\bbut\b", re.IGNORECASE)
+
+    for match in lead_neg_re.finditer(text):
+        word_low = match.group(0).lower()
+        if hedged_neg_re and any(
+            hm.start() <= match.start() < hm.end() for hm in hedged_neg_re.finditer(text)
+        ):
+            continue
+        scope_start = match.end()
+        if word_low == "no" and re.match(r"^\s+prior\b", text[scope_start:], re.IGNORECASE):
+            # Handled as full-subclause hard negation ("no prior experience with X") unless hedged
+            pass
+        bound = boundary_re.search(text, pos=scope_start)
+        scope_end = bound.start() if bound else len(text)
+        scopes.append((match.start(), scope_end))
+
+    # Post-nominal negation: e.g. "Docker is not required" / "Java and C++ are not needed"
+    post_neg_re = re.compile(r"\b(?:is|are)\s+not\s+(?:required|needed|necessary)\b", re.IGNORECASE)
+    for match in post_neg_re.finditer(text):
+        if hedged_neg_re and any(p.search(text[: match.start()]) for p in optional_patterns):
+            continue
+        prev_bounds = list(boundary_re.finditer(text, 0, match.start()))
+        subj_start = prev_bounds[-1].end() if prev_bounds else 0
+        scopes.append((subj_start, match.end()))
+
+    return scopes
+
+
+def is_span_in_negation_scope(span: tuple[int, int], scopes: list[tuple[int, int]]) -> bool:
+    """Return True if a matched skill span falls inside any negation scope."""
+    start, end = span
+    return any(sc_start <= start and end <= sc_end for sc_start, sc_end in scopes)
+
+
+def resolve_local_skill_tier(
+    text: str,
+    hit_index: int,
+    hits: list[dict],
+    default_tier: str,
+    optional_patterns: list[re.Pattern],
+) -> str:
+    """Resolve per-skill tier, handling inline parenthetical cues ('Python (preferred)') and 'and'/'or' list inheritance."""
+    hit = hits[hit_index]
+    end_pos = hit["end"]
+    tail = text[end_pos:]
+
+    # Direct parenthetical modifier immediately after the skill: e.g. "Python (preferred)" or "SQL (optional)"
+    paren_match = re.match(r"^\s*\(([^)]{1,60})\)", tail)
+    if paren_match and any(p.search(paren_match.group(1)) for p in optional_patterns):
+        return "optional"
+    return default_tier
 
 
 def classify_subclause_modality(
@@ -274,6 +341,7 @@ def scan_text_for_skills(text: str, matcher: list[tuple[str, str, re.Pattern]]) 
             continue
         accepted.append({
             "start": start,
+            "end": end,
             "skill": canonical,
             "matched_text": matched_text,
         })
@@ -355,8 +423,15 @@ def extract_two_tier_raw(
 
         subclauses = split_mixed_modality_subclauses(scannable_clause, optional_patterns, negation_patterns)
         for sub in subclauses:
-            modality = classify_subclause_modality(
+            # Strip parenthetical optional annotations temporarily when computing the subclause's base tier
+            # so "Required: SQL and Python (preferred)" keeps SQL as required while Python becomes optional.
+            sub_without_opt_parens = re.sub(
+                r"\([^)]{1,60}\)",
+                lambda m: "" if any(p.search(m.group(0)) for p in optional_patterns) else m.group(0),
                 sub,
+            )
+            modality = classify_subclause_modality(
+                sub_without_opt_parens,
                 clause,
                 rules,
                 dataset_rules,
@@ -366,10 +441,19 @@ def extract_two_tier_raw(
             )
             if modality.startswith("excluded_"):
                 continue
-            for hit in scan_text_for_skills(sub, matcher):
+            neg_scopes = find_negation_scopes(sub, optional_patterns)
+            hits = [
+                h for h in scan_text_for_skills(sub, matcher)
+                if not is_span_in_negation_scope((h["start"], h["end"]), neg_scopes)
+            ]
+            # Propagate inline parenthetical tier across coordinated "and"/"or" lists ONLY when the cue trails
+            # the list globally, whereas an inline "(preferred)" applies locally; all non-parenthetical list
+            # members ("Knowledge of React or TypeScript required", "Nice to have: SQL or Tableau") inherit `modality`.
+            for h_idx, hit in enumerate(hits):
+                item_tier = resolve_local_skill_tier(sub, h_idx, hits, modality, optional_patterns)
                 body_items.append({
                     "skill": hit["skill"],
-                    "tier": modality,
+                    "tier": item_tier,
                     "basis": "clause",
                     "matched_text": hit["matched_text"],
                     "evidence_clause": clause,
@@ -679,112 +763,6 @@ def write_per_jd_comparison_csv(
                 "cand_fn_skills": "; ".join(c_row["fn_skills"]),
                 "validation_status": cand["validation_status"],
             })
-
-
-def render_comparison_report(
-    config: dict,
-    base_metrics: dict,
-    general_run: dict,
-    dataset_specific_run: dict,
-    gold_records: list[dict],
-    jds_improved: int,
-    jds_worsened: int,
-    jds_unchanged: int,
-) -> str:
-    """Render `comparison_report.md` from `src/templates/comparison_report.md.tpl`."""
-    baseline_norm_metrics = base_metrics["primary_normalized_metrics"]
-    baseline_strict_metrics = base_metrics["strict_raw_string_metrics"]
-    baseline_error_summary = base_metrics["error_pattern_summary"]
-
-    cand_norm_metrics = general_run["norm_metrics"]
-    cand_strict_metrics = general_run["strict_metrics"]
-    cand_error_summary = general_run["err_summary"]
-    cand_err_rows = general_run["err_rows"]
-    criteria_results = general_run["criteria_results"]
-    ds_norm_metrics = dataset_specific_run["norm_metrics"]
-
-    n_jds = len(gold_records)
-    explicit_gold_count = sum(
-        1 for rec in gold_records for a in rec["skill_annotations"] if a["annotation_basis"] == "explicit"
-    )
-
-    p1_key = base_eval.PatternId.P1.value
-    p2_key = base_eval.PatternId.P2.value
-    p3_key = base_eval.PatternId.P3.value
-
-    baseline_p1_errors = baseline_error_summary["patterns"][p1_key]["total_error_instances"]
-    baseline_p2_errors = baseline_error_summary["patterns"][p2_key]["total_error_instances"]
-    baseline_p3_errors = baseline_error_summary["patterns"][p3_key]["total_error_instances"]
-
-    candidate_p1_errors = cand_error_summary["patterns"][p1_key]["total_error_instances"]
-    candidate_p2_errors = cand_error_summary["patterns"][p2_key]["total_error_instances"]
-    candidate_p3_errors = cand_error_summary["patterns"][p3_key]["total_error_instances"]
-
-    gen_tier_mis = len(general_run["tier_alignment"]["tier_mismatches_among_tp"])
-    ds_tier_mis = len(dataset_specific_run["tier_alignment"]["tier_mismatches_among_tp"])
-
-    comparison_metrics_table = "\n".join([
-        "| Metric | Baseline (Normalized) | Baseline (Strict Raw) | Candidate — General Rules (`OFF`) | Candidate — Dataset Rules (`ON`) | Delta (General − Baseline Norm) |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: |",
-        f"| **True Positives (`TP`)** | `{baseline_norm_metrics['tp']}` | `{baseline_strict_metrics['tp']}` | **`{cand_norm_metrics['tp']}`** | `{ds_norm_metrics['tp']}` | `{cand_norm_metrics['tp'] - baseline_norm_metrics['tp']:+d}` |",
-        f"| **False Positives (`FP`)** | `{baseline_norm_metrics['fp']}` | `{baseline_strict_metrics['fp']}` | **`{cand_norm_metrics['fp']}`** | `{ds_norm_metrics['fp']}` | `{cand_norm_metrics['fp'] - baseline_norm_metrics['fp']:+d}` |",
-        f"| **False Negatives (`FN`)** | `{baseline_norm_metrics['fn']}` | `{baseline_strict_metrics['fn']}` | **`{cand_norm_metrics['fn']}`** | `{ds_norm_metrics['fn']}` | `{cand_norm_metrics['fn'] - baseline_norm_metrics['fn']:+d}` |",
-        f"| **Micro-Precision** | `{baseline_norm_metrics['micro_precision']:.4f}` | `{baseline_strict_metrics['micro_precision']:.4f}` | **`{cand_norm_metrics['micro_precision']:.4f}`** | `{ds_norm_metrics['micro_precision']:.4f}` | `{(cand_norm_metrics['micro_precision'] - baseline_norm_metrics['micro_precision'])*100:+.2f} pp` |",
-        f"| **Micro-Recall** | `{baseline_norm_metrics['micro_recall']:.4f}` | `{baseline_strict_metrics['micro_recall']:.4f}` | **`{cand_norm_metrics['micro_recall']:.4f}`** | `{ds_norm_metrics['micro_recall']:.4f}` | `{(cand_norm_metrics['micro_recall'] - baseline_norm_metrics['micro_recall'])*100:+.2f} pp` |",
-        f"| **Micro-F1** | `{baseline_norm_metrics['micro_f1']:.4f}` | `{baseline_strict_metrics['micro_f1']:.4f}` | **`{cand_norm_metrics['micro_f1']:.4f}`** | `{ds_norm_metrics['micro_f1']:.4f}` | `{(cand_norm_metrics['micro_f1'] - baseline_norm_metrics['micro_f1'])*100:+.2f} pp` |",
-        f"| **Macro-F1 ({n_jds} JDs)** | `{baseline_norm_metrics['macro_f1']:.4f}` | `{baseline_strict_metrics['macro_f1']:.4f}` | **`{cand_norm_metrics['macro_f1']:.4f}`** | `{ds_norm_metrics['macro_f1']:.4f}` | `{(cand_norm_metrics['macro_f1'] - baseline_norm_metrics['macro_f1'])*100:+.2f} pp` |",
-        f"| **Required-Skill Recall** | `{baseline_norm_metrics['required_skill_recall']:.4f}` (`{baseline_norm_metrics['required_skill_hits']}/{baseline_norm_metrics['required_skill_total']}`) | `{baseline_strict_metrics['required_skill_recall']:.4f}` | **`{cand_norm_metrics['required_skill_recall']:.4f}` (`{cand_norm_metrics['required_skill_hits']}/{cand_norm_metrics['required_skill_total']}`)** | `{ds_norm_metrics['required_skill_recall']:.4f}` (`{ds_norm_metrics['required_skill_hits']}/{ds_norm_metrics['required_skill_total']}`) | `{(cand_norm_metrics['required_skill_recall'] - baseline_norm_metrics['required_skill_recall'])*100:+.2f} pp` |",
-        f"| **Optional-Skill Recall** | `{baseline_norm_metrics['optional_skill_recall']:.4f}` (`{baseline_norm_metrics['optional_skill_hits']}/{baseline_norm_metrics['optional_skill_total']}`) | `{baseline_strict_metrics['optional_skill_recall']:.4f}` | **`{cand_norm_metrics['optional_skill_recall']:.4f}` (`{cand_norm_metrics['optional_skill_hits']}/{cand_norm_metrics['optional_skill_total']}`)** | `{ds_norm_metrics['optional_skill_recall']:.4f}` (`{ds_norm_metrics['optional_skill_hits']}/{ds_norm_metrics['optional_skill_total']}`) | `{(cand_norm_metrics['optional_skill_recall'] - baseline_norm_metrics['optional_skill_recall'])*100:+.2f} pp` |",
-        f"| **Exact-Set Match (`N={n_jds}`)** | `{baseline_norm_metrics['exact_set_match_count']} / {n_jds}` (`{baseline_norm_metrics['exact_set_match_accuracy']*100:.2f}%`) | `{baseline_strict_metrics['exact_set_match_count']} / {n_jds}` | **`{cand_norm_metrics['exact_set_match_count']} / {n_jds}` (`{cand_norm_metrics['exact_set_match_accuracy']*100:.2f}%`)** | `{ds_norm_metrics['exact_set_match_count']} / {n_jds}` (`{ds_norm_metrics['exact_set_match_accuracy']*100:.2f}%`) | `+{cand_norm_metrics['exact_set_match_count'] - baseline_norm_metrics['exact_set_match_count']} JDs` |",
-        f"| **Tier Mismatches Among TPs** | — | — | `{gen_tier_mis}` | `{ds_tier_mis}` | — |",
-    ])
-
-    crit_lines = "\n".join(
-        f"| `{k}` | `≥ {v['target_min']:.4f}` | `{baseline_norm_metrics[k]:.4f}` | **`{v['observed']:.4f}`** | `{v['margin']:+.4f}` | **{'ACHIEVED' if v['achieved'] else 'NOT MET'}** |"
-        for k, v in criteria_results.items()
-    )
-    rem_err_lines = "\n".join(
-        f"- **`{r['jd_id']}` ({r['title']}):** `{r['error_type']}` on `{r['gold_skill'] or r['predicted_tag']}` (`{r['subtype']}`) — {r['explanation']} Supporting text: `\"{r['supporting_text_or_context']}\"`"
-        for r in cand_err_rows
-    ) or "- None"
-
-    tpl = Template((TEMPLATES_DIR / "comparison_report.md.tpl").read_text(encoding="utf-8"))
-    return tpl.substitute(
-        n_jds=n_jds,
-        execution_mode=config["execution_mode"],
-        comparison_metrics_table=comparison_metrics_table,
-        jds_improved=jds_improved,
-        jds_unchanged=jds_unchanged,
-        jds_worsened=jds_worsened,
-        cand_strict_f1=f"{cand_strict_metrics['micro_f1']:.4f}",
-        cand_tp=cand_norm_metrics["tp"],
-        cand_fp=cand_norm_metrics["fp"],
-        cand_fn=cand_norm_metrics["fn"],
-        cand_f1=f"{cand_norm_metrics['micro_f1']:.4f}",
-        ds_tp=ds_norm_metrics["tp"],
-        ds_fp=ds_norm_metrics["fp"],
-        ds_fn=ds_norm_metrics["fn"],
-        ds_f1=f"{ds_norm_metrics['micro_f1']:.4f}",
-        gen_tier_mismatches=gen_tier_mis,
-        ds_tier_mismatches=ds_tier_mis,
-        criteria_rows=crit_lines,
-        base_p1=baseline_p1_errors,
-        cand_p1=candidate_p1_errors,
-        delta_p1=f"{candidate_p1_errors - baseline_p1_errors:+d}",
-        base_p2=baseline_p2_errors,
-        cand_p2=candidate_p2_errors,
-        delta_p2=f"{candidate_p2_errors - baseline_p2_errors:+d}",
-        base_p3=baseline_p3_errors,
-        cand_p3=candidate_p3_errors,
-        delta_p3=f"{candidate_p3_errors - baseline_p3_errors:+d}",
-        base_total_err=baseline_error_summary["total_primary_errors"],
-        cand_total_err=cand_error_summary["total_primary_errors"],
-        delta_total_err=f"{cand_error_summary['total_primary_errors'] - baseline_error_summary['total_primary_errors']:+d}",
-        rem_err_count=len(cand_err_rows),
-        rem_err_lines=rem_err_lines,
-        explicit_gold_count=explicit_gold_count,
-        total_gold=cand_norm_metrics["total_gold_skills"],
-    )
 
 
 def compute_tier_metrics(validated_by_id: dict[str, dict], gold_records: list[dict]) -> dict:

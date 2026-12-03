@@ -46,6 +46,6 @@ To guarantee reproducibility and auditability across all project phases:
 
 ## Component Workflow
 
-1. **Phase 2 Read-Only Audit:** [`src/audit_datasets.py`](../src/audit_datasets.py) inspects `job-descriptions-tagged.csv` and `skill-list.csv` in byte-read mode and writes [`analysis/dataset-audit.md`](../analysis/dataset-audit.md) and [`results/audit_summary.json`](../results/audit_summary.json).
+1. **Phase 2 Read-Only Audit:** [`src/audit_datasets.py`](../src/audit_datasets.py) inspects `job-descriptions-tagged.csv` and `skill-list.csv` in byte-read mode and writes [`docs/dataset-audit.md`](../docs/dataset-audit.md) and [`results/audit_summary.json`](../results/audit_summary.json).
 2. **Phase 4 Model-Blind Ground Truth:** Human-curated annotations in `gold-standard-annotations.json` and `gold-standard-annotations.csv` are verified against `job-descriptions-tagged.csv` and `skill-list.csv` via [`src/validate_annotations.py`](../src/validate_annotations.py).
 3. **Phase 5 & Phase 6 Evaluation:** [`src/evaluate_model.py`](../src/evaluate_model.py) and [`experiments/phase6_candidate/run_candidate_experiment.py`](../experiments/phase6_candidate/run_candidate_experiment.py) open files in `data/` strictly in read-only mode and assert zero byte changes upon completion.

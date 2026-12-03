@@ -1,9 +1,9 @@
 {
-  "experiment_id": "phase6_clause_grounded_two_tier_v3",
+  "experiment_id": "phase6_clause_grounded_two_tier_v4",
   "experiment_name": "Clause-Grounded Two-Tier Structured Skill Extraction",
   "benchmark_scope": "JD001-JD050 development/regression benchmark (not an independent held-out test set)",
   "execution_mode": "offline_deterministic_clause_extractor",
-  "execution_mode_rationale": "No external LLM API credentials or baseline model weights exist in the offline workspace (baseline model_tags were pre-computed in data/job-descriptions-tagged.csv). This candidate implements the deterministic offline Clause-Grounded Two-Tier Extractor using general English clause-modality regexes, company-name redaction, context-guarded longest-span taxonomy matching, locked Phase 3 alias normalization, and strict output schema validation, with template-specific phrases isolated under dataset_specific_rules.",
+  "execution_mode_rationale": "No external LLM API credentials or baseline model weights exist in the offline workspace (baseline model_tags were pre-computed in data/job-descriptions-tagged.csv). This candidate implements the deterministic offline Clause-Grounded Two-Tier Extractor using general English clause-modality regexes, span-level negation scopes, coordinated list tier inheritance, company-name redaction, context-guarded longest-span taxonomy matching, locked Phase 3 alias normalization, and strict output schema validation, with template-specific phrases isolated under dataset_specific_rules.",
   "input_fields_used": [
     "jd_id",
     "title",
@@ -23,11 +23,14 @@
     ],
     "optional_modality_cues": [
       "nice to have",
+      "nice bonus",
       "bonus\\s*:",
       "a bonus",
       "bonus\\s+(?:skill|point|points|qualification|qualifications)",
       "is a plus",
       "are a plus",
+      "not essential\\s*,?\\s+but\\s+useful",
+      "useful",
       "preferred",
       "preferably",
       "optional",
@@ -37,9 +40,11 @@
       "would be an advantage",
       "is an advantage",
       "are an advantage",
+      "an advantage",
       "helpful(?:\\s*,?\\s+but\\s+not\\s+required)?",
       "familiarity\\s+with\\s+.+?\\s+is\\s+welcome",
       "is\\s+welcome",
+      "welcome",
       "ideally"
     ],
     "hard_negation_cues": [
@@ -82,6 +87,6 @@
       "temperature": 0.0,
       "response_format": "json_schema (strict: true)"
     },
-    "system_prompt": "You extract canonical job skills from internship descriptions using ONLY the allowed skill enum. Read the job title and each sentence of the description sequentially. Ignore employer names, company industry associations, compensation lines, and generic soft-skill team boilerplate. When a skill appears in a body clause, classify it into `required_skills` or `optional_skills` according to that body clause's modality; if a skill appears only in the job title, classify it into `required_skills` (`title_only`). Every extracted item must include an exact verbatim `evidence_clause` substring and an exact skill from the allowed enum."
+    "system_prompt": "You extract canonical job skills from internship descriptions using ONLY the allowed skill enum. Read the job title and each sentence of the description sequentially. Ignore employer names, company industry associations, compensation lines, negated skills ('not X', 'without X', 'excluding X', 'X is not required'), and generic soft-skill team boilerplate. When a skill appears in a body clause, classify it into `required_skills` or `optional_skills` according to that body clause's modality; if a skill appears only in the job title, classify it into `required_skills` (`title_only`). Every extracted item must include an exact verbatim `evidence_clause` substring and an exact skill from the allowed enum."
   }
 }

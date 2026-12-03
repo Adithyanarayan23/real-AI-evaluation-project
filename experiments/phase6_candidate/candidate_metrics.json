@@ -641,7 +641,7 @@
     }
   },
   "execution_mode": "offline_deterministic_clause_extractor",
-  "experiment_id": "phase6_clause_grounded_two_tier_v3",
+  "experiment_id": "phase6_clause_grounded_two_tier_v4",
   "locked_upstream_sha256": {
     "data/gold-standard-annotations.csv": "e86a417d9a98676a5470b4bdcf207e35f34b00cfa989c39d28159d3dd471c967",
     "data/gold-standard-annotations.json": "1b181d08a9eedd0c33ea9f88192b933a59e8d9a3b297628e20414fe89da549cd",

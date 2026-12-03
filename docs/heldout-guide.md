@@ -22,7 +22,7 @@ Both files ship with a header only and no rows.
 
 ## Run
 ```bash
-python experiments/phase6_candidate/run_heldout.py
+python -m experiments.phase6_candidate.run_heldout
 ```
 The script refuses to run unless both files exist, there is at least one JD, every gold `jd_id` exists in the JD sheet, every gold skill is in the 54-skill taxonomy, and every tier is valid. It writes `results/heldout_metrics.json` and prints every missed skill, wrong skill and tier mismatch with its `jd_id`.
 

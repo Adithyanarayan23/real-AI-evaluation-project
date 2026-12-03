@@ -1,6 +1,6 @@
 # SkillLens — Evaluating the Reliability of AI-Generated Job Skill Tags
 
-> **Note:** This is the detailed README. The short entry-point README is at the repository root. Narrative reports formerly in `report/`, `analysis/`, and `experiments/phase6_candidate/*.md` now live in `docs/`.
+> **Note:** This is the detailed README. The short entry-point README is at the repository root. Narrative reports formerly in `report/`, `analysis/`, and `experiments/phase6_candidate/*.md` now live in `docs/`. Because [`evaluation/evaluation-rubric.md`](../evaluation/evaluation-rubric.md) is SHA-256 hash-locked, its internal link to `../analysis/dataset-audit.md` predates the move to `docs/` and is intentionally left untouched (the target file is now at [`docs/dataset-audit.md`](./dataset-audit.md)).
 
 **SkillLens** is a reproducible, end-to-end AI evaluation study examining how reliably an AI skill-tagging model extracts canonical skills from internship job descriptions for a student job-matching platform.
 
@@ -106,9 +106,12 @@ SkillLens/
 │   ├── __init__.py
 │   ├── README.md
 │   ├── integrity.py                                 # Shared LF-normalized SHA-256 & manifest helpers
+│   ├── reports.py                                   # Markdown report builders (baseline & candidate)
 │   ├── audit_datasets.py                            # Phase 2 read-only dataset & vocabulary audit
 │   ├── validate_annotations.py                      # Phase 4 read-only, model-blind annotation validator
 │   ├── evaluate_model.py                            # Phase 5 baseline metric scorer & 3-pattern error analyzer
+│   ├── make_rater_sheet.py                          # Blank 10-JD second-rater sheet generator
+│   ├── agreement.py                                 # Inter-rater agreement & Cohen's kappa scorer
 │   └── templates/                                   # Markdown report templates populated from computed data
 ├── analysis/                                        # Detailed audit and baseline evaluation reports
 │   ├── README.md
@@ -149,19 +152,22 @@ Run the complete read-only verification and evaluation suite from the repository
 
 ```bash
 # 1. Re-run the Phase 2 read-only dataset & vocabulary audit
-python src/audit_datasets.py
+python -m src.audit_datasets
 
 # 2. Validate Phase 4 model-blind ground-truth annotations & source SHA-256 hashes
-python src/validate_annotations.py
+python -m src.validate_annotations
 
 # 3. Recompute Phase 5 baseline metrics & 3-pattern error analysis
-python src/evaluate_model.py
+python -m src.evaluate_model
 
 # 4. Run the isolated Phase 6 Clause-Grounded Two-Tier candidate experiment
-python experiments/phase6_candidate/run_candidate_experiment.py
+python -m experiments.phase6_candidate.run_candidate_experiment
 
 # 5. Run candidate extractor stress tests (edge cases, short-token guards, negations)
-python experiments/phase6_candidate/test_extractor.py
+python -m experiments.phase6_candidate.test_extractor
+
+# 6. Score human-labeled held-out JDs once data/heldout/ is filled
+python -m experiments.phase6_candidate.run_heldout
 ```
 
 Every script verifies line-ending-normalized SHA-256 checksums (`\r\n` normalized to `\n`) of locked input files in `data/` and `evaluation/`, tracks generated output digests in [`results/manifest.json`](../results/manifest.json), exits non-zero on any integrity failure, and produces deterministic outputs across CRLF and LF checkouts.

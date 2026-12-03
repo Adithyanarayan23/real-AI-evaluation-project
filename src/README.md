@@ -16,21 +16,23 @@ Scripts follow clear single-responsibility boundaries and read-only access to `d
 
 - **`integrity.py` *(Shared Helper)***
   - Provides `sha256_normalized(path)`, `EXPECTED_SOURCE_SHA256`, `update_output_manifest()`, and `verify_outputs_against_manifest()` so locked input hashes stay fixed while generated output digests are tracked in `results/manifest.json`.
+- **`reports.py` *(Markdown Report Builders)***
+  - Houses `render_error_sections()`, `build_error_analysis_markdown()`, `build_evaluation_report_markdown()`, and `render_comparison_report()` so Markdown formatting is separated cleanly from metric computation in `evaluate_model.py` and `run_candidate_experiment.py`.
 - **`templates/` *(Report Markdown Templates)***
   - `string.Template` Markdown files (`dataset_audit.md.tpl`, `error_analysis_section.md.tpl`, `error_analysis.md.tpl`, `evaluation_report.md.tpl`, `comparison_report.md.tpl`) populated dynamically from computed statistics without hard-coded report numbers.
 - **`audit_datasets.py` *(Phase 2 — Implemented)***
   - Organized into six self-documented sections: (1) Dataset Loading, (2) Data Quality Analysis, (3) Model Tag Analysis, (4) Vocabulary Comparison, (5) File Integrity, and (6) Report Generation.
   - Performs a strictly read-only inspection of `data/job-descriptions-tagged.csv` and `data/skill-list.csv`, verifying line-ending-normalized SHA-256 hashes before and after execution and refusing to overwrite outputs if integrity fails.
-  - Run from the repository root via `python src/audit_datasets.py` (or `python src/audit_datasets.py --no-json`) to deterministically generate `docs/dataset-audit.md` and `results/audit_summary.json`.
+  - Run from the repository root via `python -m src.audit_datasets` (or `python -m src.audit_datasets --no-json`) to deterministically generate `docs/dataset-audit.md` and `results/audit_summary.json`.
 - **`validate_annotations.py` *(Phase 4 — Implemented)***
   - Read-only, model-blind validator checking `data/gold-standard-annotations.json` and `data/gold-standard-annotations.csv` against `data/job-descriptions-tagged.csv` (`jd_id`, `title`, `description`) and `data/skill-list.csv`.
-  - Verifies 50 unique JDs (`JD001`–`JD050`), canonical taxonomy membership, non-empty verbatim `evidence_span` traceability, valid `requirement_tier` and `annotation_basis` values, per-JD uniqueness, JSON/CSV agreement, and unchanged line-ending-normalized source SHA-256 digests without silently modifying annotations.
+  - Run from the repository root via `python -m src.validate_annotations`. Verifies 50 unique JDs (`JD001`–`JD050`), canonical taxonomy membership, non-empty verbatim `evidence_span` traceability, valid `requirement_tier` and `annotation_basis` values, per-JD uniqueness, JSON/CSV agreement, and unchanged line-ending-normalized source SHA-256 digests without silently modifying annotations.
 - **`evaluate_model.py` *(Phase 5 — Implemented)***
-  - Organized into five self-documented sections: (1) Input Integrity & Data Loading, (2) Tag Normalization & Set Preparation, (3) Metric Calculation (Primary & Supplemental), (4) Error Pattern Classification & Quantification, and (5) Artifact & Report Generation.
+  - Organized into self-documented sections: (1) Input Integrity & Data Loading, (2) Tag Normalization & Set Preparation, (3) Metric Calculation (Primary & Supplemental), (4) Error Pattern Classification & Quantification, (5) CSV/JSON Artifact Export (delegating Markdown report rendering to `src/reports.py`), and (6) Additive Diagnostic Views.
   - Compares `model_tags` against `data/gold-standard-annotations.json` under `evaluation/evaluation-rubric.md` and `evaluation/normalization-map.json`, verifying line-ending-normalized upstream SHA-256 hashes before and after execution.
-  - Run via `python src/evaluate_model.py` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/labels.csv`, `results/error_examples.csv`, `results/error_analysis.md`, `results/required_only_metrics.json`, `results/leakage_check.csv`, and `docs/evaluation-report.md`.
+  - Run via `python -m src.evaluate_model` from the repository root to deterministically generate `results/metrics.json`, `results/per_jd_metrics.csv`, `results/labels.csv`, `results/error_examples.csv`, `results/error_analysis.md`, `results/required_only_metrics.json`, `results/leakage_check.csv`, and `docs/evaluation-report.md`.
 - **`make_rater_sheet.py` & `agreement.py` *(Second-Rater Agreement)***
-  - `make_rater_sheet.py` samples 10 JDs (fixed seed) into `results/rater2-blank.csv` with empty `required_skills` and `optional_skills` columns; `agreement.py` scores a human-filled `results/rater2.csv` against gold (per-JD exact match, item agreement %, and presence/absence Cohen's `κ` over 54 skills × rated JDs) into `results/agreement_metrics.json`.
+  - `python -m src.make_rater_sheet` samples 10 JDs (fixed seed) into `results/rater2-blank.csv` with empty `required_skills` and `optional_skills` columns; `python -m src.agreement` scores a human-filled `results/rater2.csv` against gold (per-JD exact match, item agreement %, and presence/absence Cohen's `κ` over 54 skills × rated JDs) into `results/agreement_metrics.json`.
 
 ---
 

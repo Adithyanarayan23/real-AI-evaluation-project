@@ -23,8 +23,8 @@ A different person is best. If no one else is available, re-label the sheet your
 
 ## Steps
 ```bash
-python src/make_rater_sheet.py      # writes results/rater2-blank.csv (fixed seed, 10 JDs)
+python -m src.make_rater_sheet      # writes results/rater2-blank.csv (fixed seed, 10 JDs)
 # the rater fills the two skill columns and saves the file as results/rater2.csv
-python src/agreement.py             # refuses to run if results/rater2.csv is missing
+python -m src.agreement             # refuses to run if results/rater2.csv is missing
 ```
 `src/agreement.py` reports per-JD exact match, percent agreement on (jd, skill, tier) items, Cohen's kappa for presence/absence over 54 skills x rated JDs, and every disagreement, and writes `results/agreement_metrics.json`. With 10 JDs the figures are noisy, so report counts too.

@@ -43,5 +43,7 @@ All Phase 1–5 baseline datasets, rubrics, annotations, and evaluation outputs 
 From the repository root, run:
 
 ```bash
-python experiments/phase6_candidate/run_candidate_experiment.py
+python -m experiments.phase6_candidate.run_candidate_experiment
+python -m experiments.phase6_candidate.test_extractor
+python -m experiments.phase6_candidate.run_heldout
 ```

@@ -12,12 +12,13 @@ SkillLens evaluates how reliably an AI model tags 50 fictional job descriptions 
 - `experiments/phase6_candidate/`: candidate extractor, tests, held-out runner
 - `docs/`: reports and guides ([full README](./docs/full-readme.md))
 
-## Run (Python 3.10+, stdlib only)
+## Run from repo root (Python 3.10+, stdlib only)
 ```bash
-python src/audit_datasets.py
-python src/validate_annotations.py
-python src/evaluate_model.py
-python experiments/phase6_candidate/run_candidate_experiment.py
-python experiments/phase6_candidate/test_extractor.py
+python -m src.audit_datasets
+python -m src.validate_annotations
+python -m src.evaluate_model
+python -m experiments.phase6_candidate.run_candidate_experiment
+python -m experiments.phase6_candidate.test_extractor
+python -m experiments.phase6_candidate.run_heldout
 ```
-Each script checks line-ending-normalized file hashes and exits non-zero on failure.
+Each script checks line-ending-normalized file hashes and exits non-zero on failure (`run_heldout` refuses until `data/heldout/` is filled).

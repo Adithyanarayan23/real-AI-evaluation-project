@@ -6,7 +6,7 @@ model is not available for new JDs), and writes `results/heldout_metrics.json`. 
 50-JD result file.
 
 Usage:
-    python experiments/phase6_candidate/run_heldout.py
+    python -m experiments.phase6_candidate.run_heldout
 """
 
 import argparse
@@ -15,12 +15,10 @@ import json
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.append(str(REPO_ROOT))
-
 from experiments.phase6_candidate import run_candidate_experiment as cand
 from src import evaluate_model as base_eval
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 DEFAULT_JDS = REPO_ROOT / "data" / "heldout" / "heldout-jds.csv"
 DEFAULT_GOLD = REPO_ROOT / "data" / "heldout" / "heldout-gold.csv"
